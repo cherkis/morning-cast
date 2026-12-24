@@ -354,8 +354,10 @@ def story(used, day):
     """Returns (on-this-day lines, story paragraphs, sources, what the day is about)."""
     cs = candidates(used, day)
     kinds = used.setdefault("story_kinds", [])
-    turn = "This week has had enough anniversaries: choose all four from our own list." if len(kinds) >= 5 and "ours" not in kinds[-5:] else \
-           "Prefer today's anniversaries, above all round ones such as 50, 100 or 200 years, if the tale is good. A magazine story or a subject from our own list may win if it is clearly better."
+    ours = len(kinds) >= 3 and "ours" not in kinds[-3:]  # every fourth day belongs to our own list, with its koans and legends
+    if not ours and any(c["kind"] == "day" for c in cs): cs = [c for c in cs if c["kind"] != "ours"]
+    turn = "Today choose all four stories from our own list." if ours else \
+           "Prefer today's anniversaries, above all round ones such as 50, 100 or 200 years. A magazine story may win only if it is clearly better."
     listing = "\n".join(f"{i}. {c['text']}" + (f" {{articles: {'; '.join(c['pages'])}}}" if len(c.get("pages", [])) > 1 else "") for i, c in enumerate(cs))
     question = f"""A morning radio show in the spirit of an old-fashioned literary almanac tells one true story or legend a day, chosen so that the listener can retell it at lunch or at work. Today is {day:%B} {day.day}.
 Choose the four entries most likely to hold such a story: a surprise that fits in one sentence, one scene with a person, a place and a decision, and a line or a number that is easy to remember.
@@ -380,14 +382,15 @@ Answer with one flat JSON list of seven objects, the four stories first, best fi
         except Exception as x: print("  candidate skipped:", p, x)
         if len(shelves) == 3: break
     if not shelves:
-        c = next(c for c in cs if c["kind"] == "ours"); shelves = [(*[c["topic"][0]], c, library(c["topic"]))]
+        t = next(t for t in topics() if t[0] not in used["stories"])
+        c = {"kind": "ours", "text": "", "topic": t}; shelves = [(t[0], c, library(t))]
     also = [cs[i] for i in dict.fromkeys(p["entry"] for p in picks if p.get("use") == "mention") if cs[i]["kind"] == "day" and cs[i]["pages"][0] not in [n for n, _, _ in shelves]][:3]
     material = "\n\n".join(f"##### CANDIDATE {i}: {name}. {c['text'] if c['kind'] == 'day' else ''}\n" + "\n\n".join(f"### {s['source']}: {s['title']}\n{t}" for s, t in shelf)
                            for i, (name, c, shelf) in enumerate(shelves))
     question = f"""Write the story part of a morning radio show in the spirit of an old-fashioned literary almanac. Today is {day:%B} {day.day}, {day.year}.
 Of the candidates below, take the one whose material holds the best tale to retell at lunch: a surprise, one scene, a line or a number that is easy to remember. Tell only that one, in 180 to 250 words, or 120 to 180 if the material is short.
 Do not summarise a life or a book. Set the scene quickly, tell it in order, keep the best fact or line for the end, and stop there: no moral, no reflection, no summing up. The last sentence must be a concrete fact, an action or a quotation from the material.
-If the candidate is tied to today's date, say so early, with the number of years if it is a round one.
+When two are about equally good, take the one with the rounder anniversary. If the candidate is tied to today's date, say so early, with the number of years if it is a round one.
 If it is a legend, or historians doubt it, say so gracefully. If it is a Zen koan, retell it, say a little about the teacher if the material does, and do not explain it. If the material is a magazine article, name the magazine once.
 No padding: every sentence tells something. Never comment on what the record leaves out, and use at most one simile.
 Old books can be out of date or unkind: where the material disagrees, trust the newer source, and leave out prejudice.
