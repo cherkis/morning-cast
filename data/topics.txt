@@ -1,44 +1,65 @@
-# One Wikipedia article title per line. Birthdays and death days are used first; otherwise the next unused line.
+# Subjects for the story. A line is a Wikipedia article title, or: name | Wikisource page | words to start reading from.
+# Birthdays and death days come first; otherwise the next unused line.
 Zhaozhou Congshen
 Emily Dickinson
+the koan of Joshu's dog | The Gateless Gate/Joshu's Dog
 Diogenes
 Erik Satie
+the Japanese ghost story Mujina | Kwaidan: Stories and Studies of Strange Things/Mujina
 Orpheus
 Anton Chekhov
+Diogenes the Cynic, as Diogenes Laertius tells it | Lives of the Eminent Philosophers/Book VI | Diogenes was a native of Sinope
 Bashō
 Baruch Spinoza
+the koan called Bells and Robes | The Gateless Gate/Bells And Robes
 Joseph Haydn
 Hakuin Ekaku
+the Japanese legend Yuki-Onna, the Snow Woman | Kwaidan: Stories and Studies of Strange Things/Yuki-Onna
 Artemisia Gentileschi
 Mark Twain
+Aesop's fable The Fox and the Grapes | The Fables of Æsop (Jacobs)/The Fox and the Grapes
 Ryōkan
 Michel de Montaigne
+Thales, as Diogenes Laertius tells it | Lives of the Eminent Philosophers/Book I | Thales
 Clara Schumann
 Baucis and Philemon
+the koan Tozan's Three Pounds | The Gateless Gate/Tozan's Three Pounds
 Jorge Luis Borges
 Hokusai
+the Japanese story of Oshidori, the mandarin ducks | Kwaidan: Stories and Studies of Strange Things/Oshidori
 Socrates
 Glenn Gould
+the koan Without Words, Without Silence | The Gateless Gate/Without Words, Without Silence
 Bodhidharma
 Jane Austen
+the Japanese story Diplomacy | Kwaidan: Stories and Studies of Strange Things/Diplomacy
 Epicurus
 Antonín Dvořák
+Giotto, as Vasari tells it | Lives of the Most Excellent Painters, Sculptors, and Architects/Giotto
 Nasreddin
 Vincent van Gogh
+the koan Meeting a Zen Master on the Road | The Gateless Gate/Meeting A Zen Master On The Road
 Rainer Maria Rilke
 Marcus Aurelius
+the Japanese story A Dead Secret | Kwaidan: Stories and Studies of Strange Things/A Dead Secret
 Hildegard of Bingen
 Zhuang Zhou
+Pythagoras, as Diogenes Laertius tells it | Lives of the Eminent Philosophers/Book VIII | Pythagoras
 William Blake
 Immanuel Kant
+the koan of the buffalo and the enclosure | The Gateless Gate/A Buffalo Passes Through The Enclosure
 Gioachino Rossini
 Sengai
+the cherry tree of the sixteenth day, a Japanese legend | Kwaidan: Stories and Studies of Strange Things/Jiu-Roku-Zakura
 Leo Tolstoy
 Hypatia
+the koan Keichu's Wheel | The Gateless Gate/Keichu's Wheel
 Franz Schubert
 King Midas
+Aristippus, as Diogenes Laertius tells it | Lives of the Eminent Philosophers/Book II | Aristippus
 Anna Akhmatova
 Ludwig Wittgenstein
+the Japanese story The Dream of Akinosuke | Kwaidan: Stories and Studies of Strange Things/The Dream of Akinosuke
 Johannes Vermeer
 Ikkyū
 Miguel de Cervantes

@@ -1,29 +1,30 @@
 # Morning Cast
 
-Makes a podcast episode every morning on GitHub's servers: a few news stories, one story from the arts or philosophy, and a poem. It does not use a Claude plan.
+A short podcast to wake up to: a few important news stories, a story from the arts or philosophy, and a poem. A new episode comes out every morning at about 5 AM Phoenix time and runs about six minutes.
 
-| Step | Done by | Cost |
-| --- | --- | --- |
-| Run each morning at 4:37 AM Phoenix time | GitHub Actions | Free for public repositories |
-| Read the news | BBC, NPR, Guardian and Al Jazeera feeds | Free |
-| Write the script | GitHub Copilot, on your own plan | Copilot AI credits; each run prints how many |
-| Find the story and the poem | Wikipedia and poetrydb.org | Free |
-| Read it aloud | Kokoro, an open-source voice | Free |
-| Host the podcast | GitHub Pages | Free |
+No celebrity gossip and no sports.
 
-## Set up
-1. Make a token at https://github.com/settings/personal-access-tokens/new. Your own account is the resource owner. Under Account permissions, add "Copilot Requests". Give it no other permission. When it expires, make a new one and replace the secret.
-2. In this repository: Settings > Secrets and variables > Actions > New repository secret. Name it `COPILOT_GITHUB_TOKEN` and paste the token.
-3. Actions tab > Morning cast > Run workflow. Wait for the green tick.
-4. Settings > Pages > Source: Deploy from a branch > `gh-pages`, `/ (root)` > Save.
-5. On the iPhone: Apple Podcasts > Library > "..." > Add a Show by URL > `https://OWNER.github.io/REPOSITORY/feed.xml`.
+## How to listen
 
-## Change things
-- `settings.json`: news feeds, number of stories, voices, how many episodes to keep, the Copilot model (`auto` lets Copilot choose, and is the only choice on Copilot Free), and respellings for names the voice gets wrong.
-- `data/topics.txt`: subjects for the story, as Wikipedia article titles.
-- `data/poems_wanted.txt`: poems to use. The first run stores their texts in `data/poems.json`, where you can add your own. Use only poems out of copyright.
-- `.github/workflows/daily.yml`: the start time, in UTC.
+Add this address to your podcast app:
 
-Optional backup: a free Gemini key from https://aistudio.google.com/apikey, saved as the secret `GEMINI_API_KEY`, is used when Copilot fails or its credits run out.
+```
+https://cherkis.github.io/morning-cast/feed.xml
+```
 
-If no writer answers, the episode reads news summaries as published and skips the story. If the run fails, GitHub emails you.
+- **Apple Podcasts on iPhone:** Library > "..." > Add a Show by URL, paste the address, tap Follow.
+- **Other apps:** look for "Add by URL" or "Add RSS feed". Spotify does not offer this.
+
+It is free, and you need no account.
+
+## What goes into an episode
+
+- **News:** The Wall Street Journal, The Christian Science Monitor, The Hill, CNBC, BBC, Fox News, Washington Examiner, ScienceDaily and NASA. The outlets were chosen to span political outlooks, and the script is written to be neutral. Each episode's notes link its sources.
+- **The story:** Wikipedia, the Stanford Encyclopedia of Philosophy, and old books on Wikisource, among them *The Gateless Gate*, Lafcadio Hearn's *Kwaidan*, Diogenes Laertius, Vasari and the 1911 *Encyclopaedia Britannica*.
+- **The poem:** poems out of copyright, from PoetryDB and Wikisource.
+
+## How it is made
+
+A scheduled job in this repository gathers the material, an AI model (GitHub Copilot) writes the script, and a synthetic voice ([Kokoro](https://github.com/thewh1teagle/kokoro-onnx)) reads it. No person checks an episode before it is published, so mistakes are possible. Follow the links in the notes for anything that matters.
+
+The music is the Minuet in G by Christian Petzold.

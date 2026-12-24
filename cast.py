@@ -8,13 +8,13 @@ from zoneinfo import ZoneInfo
 import feedparser, requests
 from bs4 import BeautifulSoup
 
-import voice
-
 HERE = pathlib.Path(__file__).parent
 DATA, SITE = HERE / "data", HERE / "site"
 CFG = json.loads((HERE / "settings.json").read_text())
 UA = {"User-Agent": "MorningCast/1.0 (personal podcast)"}
-WIKI = "https://en.wikipedia.org"
+WIKI, SOURCE = "https://en.wikipedia.org", "https://en.wikisource.org"
+OLD_BOOKS = {"1911 Encyclopædia Britannica", "A Dictionary of Music and Musicians", "Catholic Encyclopedia (1913)",
+             "Dictionary of National Biography, 1885-1900", "A Short Biographical Dictionary of English Literature"}
 
 
 def load(name): return json.loads((DATA / name).read_text())
@@ -23,7 +23,10 @@ def lines(name): return [l.strip() for l in (DATA / name).read_text().splitlines
 
 
 def get(url, **kw):
-    r = requests.get(url, headers=UA, timeout=25, **kw)
+    for wait in (5, 20, 0):  # some sites ask for a pause between requests
+        r = requests.get(url, headers=UA, timeout=25, **kw)
+        if r.status_code != 429 or not wait: break
+        time.sleep(wait)
     r.raise_for_status()
     return r
 
@@ -131,6 +134,7 @@ def news(used):
         listing = "\n".join(f"{i}. [{h['source']}] {h['title']}: {h['summary']}" for i, h in enumerate(heads))
         picks = ask(f"""Choose the {n} most important stories for a short morning news bulletin.
 Prefer events with wide consequences: world affairs, economy, science, health, climate. Take US or other politics only when the outcome affects many people.
+The outlets differ in political outlook. For a political story, choose entries from outlets of different outlooks when more than one covers it.
 Never choose celebrity news, sports, crime stories of local interest, opinion pieces, live blogs or product news.
 If there is a good story from science or exploration, make it the last one. Do not repeat a story already covered unless something major changed.
 Already covered: {used['headlines'][-12:]}
@@ -148,6 +152,7 @@ Answer as JSON: [{{"headline": "...", "entries": [3, 17]}}]
         material = "\n\n".join(packs)
         draft = ask(f"""Write the news part of a morning radio show, one item per story, in the order given, 60 to 100 words each.
 Tell what happened, who says so, and what is confirmed or disputed. Then stop.
+Be politically neutral: use plain words that neither side would object to, attribute every claim that is contested, and where sources differ, give both accounts equal room. Do not adopt any outlet's framing or loaded terms.
 Do not explain why a story matters, do not analyse, do not predict, do not add a moral or a "what to watch".
 The tone is that of a well-read friend. At most one line in the whole bulletin may be dryly witty, and never in a story where people are hurt, hungry or afraid.
 {VOICE_RULES}
@@ -155,6 +160,7 @@ Answer as JSON: ["item one", "item two"]
 
 {material}""")
         checked = ask(f"""Check this news script against its sources. Correct any statement the sources do not support, or remove it.
+Replace any wording that favours one political side with neutral wording.
 Remove any sentence that explains why a story matters. Change nothing else.
 Answer as JSON, a list of the same length: ["item one", "item two"]
 
@@ -169,7 +175,8 @@ SOURCES
         return items, [e for _, es in src for e in es]
     except Exception as x:
         print("  news read as published, no writer available:", x)
-        top = [h for h in heads if h["source"] == "BBC"][:5] or heads[:5]
+        top = [next((h for h in heads if h["source"] == name), None) for name in CFG["feeds"]]
+        top = [h for h in top if h][:5]
         return [f"From {h['source']}. {h['title']}. {h['summary']}" for h in top], top
 
 
@@ -177,43 +184,115 @@ SOURCES
 def plain(s): return unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()
 
 
+def topics():
+    """Each line of topics.txt: a Wikipedia title, or "name | Wikisource page", or "name | Wikisource page | words to start from"."""
+    return [([x.strip() for x in l.split("|")] + ["", ""])[:3] for l in lines("topics.txt")]
+
+
 def pick_topic(used, day):
-    topics = [t for t in lines("topics.txt") if t not in used["stories"]]
-    if not topics: used["stories"].clear(); topics = lines("topics.txt")
+    left = [t for t in topics() if t[0] not in used["stories"]]
+    if not left: used["stories"].clear(); left = topics()
     try:
         for kind in ("births", "deaths"):
             ev = get(f"{WIKI}/api/rest_v1/feed/onthisday/{kind}/{day:%m/%d}").json()[kind]
             names = {plain(p["titles"]["normalized"]) for e in ev for p in e.get("pages", [])[:1]}
-            for t in topics:
-                if plain(t) in names: return t, f"Today is the anniversary of this person's {kind[:-1]}. Mention it."
+            for t in left:
+                if plain(t[0]) in names: return t, f"Today is the anniversary of this person's {kind[:-1]}. Mention it."
     except Exception as x: print("  anniversaries skipped:", type(x).__name__)
-    return topics[0], ""
+    return left[0], ""
+
+
+def source_html(page):
+    q = {"action": "parse", "page": page, "prop": "text", "redirects": 1, "format": "json", "formatversion": 2}
+    j = get(f"{SOURCE}/w/api.php", params=q).json()
+    if "parse" not in j: raise ValueError(f"no Wikisource page {page}")
+    soup = BeautifulSoup(j["parse"]["text"], "html.parser")
+    for x in soup.select("style, script, .pagenum, .ws-pagenum, .reference, .references, .ws-noexport, .noprint, .mw-editsection, .wst-linenum, .linenum"): x.decompose()
+    return soup
+
+
+def source_search(query, n=10):
+    q = {"action": "query", "list": "search", "srsearch": query, "srlimit": n, "format": "json"}
+    return [x["title"] for x in get(f"{SOURCE}/w/api.php", params=q).json().get("query", {}).get("search", [])]
+
+
+def link(name, title, base): return {"source": name, "title": title, "url": f"{base}/wiki/{quote(title.replace(' ', '_'))}"}
+
+
+def library(topic):
+    """Everything to be read about a topic: [(source, text)]."""
+    name, page, start = topic
+    if page:
+        text = source_html(page).get_text(" ", strip=True)
+        i = max(0, text.find(start)) if start else 0
+        return [(link("Wikisource", page, SOURCE), text[i:i + 14000])]
+    q = {"action": "query", "prop": "extracts", "explaintext": 1, "redirects": 1, "format": "json", "titles": name}
+    wiki = next(iter(get(f"{WIKI}/w/api.php", params=q).json()["query"]["pages"].values())).get("extract", "")
+    if not wiki: raise ValueError(f"no Wikipedia article {name}")
+    out = [(link("Wikipedia", name, WIKI), wiki[:16000])]
+    last = re.sub(r" \(.*", "", name).split()[-1]
+    try:  # old encyclopedias, often richer in anecdote
+        for t in source_search(f'intitle:"{last}"', 20):
+            work, _, entry = t.partition("/")
+            if work in OLD_BOOKS and plain(entry).startswith(plain(last)) and len(out) < 3:
+                text = source_html(t).get_text(" ", strip=True)
+                if plain(name).split()[0] in plain(text[:400] + entry): out.append((link("Wikisource", t, SOURCE), text[:5000]))
+    except Exception as x: print("  old books skipped:", type(x).__name__)
+    for slug in dict.fromkeys((plain(last), plain(name).replace(" ", "-"))):  # philosophers
+        try: page = get(f"https://plato.stanford.edu/entries/{slug}/")
+        except requests.RequestException: continue
+        soup = BeautifulSoup(page.content, "html.parser")
+        if soup.select_one("#main-text"):
+            text = " ".join(p.get_text(" ", strip=True) for p in soup.select("#preamble p, #main-text p"))
+            out.append(({"source": "Stanford Encyclopedia of Philosophy", "title": soup.h1.get_text(strip=True), "url": page.url}, text[:5000])); break
+    return out
 
 
 def story(used, day):
     topic, note = pick_topic(used, day)
-    q = {"action": "query", "prop": "extracts", "explaintext": 1, "redirects": 1, "format": "json", "titles": topic}
-    page = next(iter(get(f"{WIKI}/w/api.php", params=q).json()["query"]["pages"].values()))
-    r = ask(f"""Write the story part of a morning radio show in the spirit of an old-fashioned literary almanac: 280 to 380 words about {topic}.
+    try: shelf = library(topic)
+    except Exception as x:
+        print("  topic skipped:", topic[0], x); used["stories"].append(topic[0])
+        topic, note = pick_topic(used, day); shelf = library(topic)
+    material = "\n\n".join(f"### {s['source']}: {s['title']}\n{text}" for s, text in shelf)
+    r = ask(f"""Write the story part of a morning radio show in the spirit of an old-fashioned literary almanac: 280 to 380 words about {topic[0]}.
 {note}
-Do not summarise a life. Choose one scene, one oddity or one idea, tell it well, and let it end on a quiet thought, not a lesson.
-If it is a legend, or historians doubt it, say so gracefully. If the subject is a Zen teacher, you may retell a koan the article gives, and do not explain it.
-Classy, dry humor is welcome, once or twice, never at the expense of someone's suffering.
+Do not summarise a life or a book. Choose one scene, one oddity or one idea, tell it well, and let it end on a quiet thought, not a lesson.
+If it is a legend, or historians doubt it, say so gracefully. If it is a Zen koan, retell it, say a little about the teacher if the material does, and do not explain it.
+Old books can be out of date or unkind: where the material disagrees, trust the newer source, and leave out prejudice.
+Classy, dry humor is welcome, once or twice, never at the expense of someone's suffering. Say in your own words what the material says.
 {VOICE_RULES}
 Answer as JSON, a list of paragraphs: ["first", "second"]
 
 STYLE SAMPLE, for tone only; do not reuse its content or jokes
 {(DATA / 'style.txt').read_text()}
 
-MATERIAL: Wikipedia, {topic}
-{page.get('extract', '')[:20000]}""")
+MATERIAL
+{material}""")
     paras = [p.strip() for p in r if isinstance(p, str) and p.strip()]
     if not paras: raise ValueError("empty story")
-    used["stories"].append(topic)
-    return paras, {"source": "Wikipedia", "title": topic, "url": f"{WIKI}/wiki/{quote(topic.replace(' ', '_'))}"}
+    used["stories"].append(topic[0])
+    return paras, [s for s, _ in shelf]
 
 
 # ---------- the poem ----------
+def source_poem(author, title):
+    """A poem's lines from Wikisource, or None. The page must name the author."""
+    last = plain(author).split()[-1]
+    for t in source_search(f'intitle:"{title}" {last}', 6):
+        soup = source_html(t)
+        if last not in plain(soup.get_text(" ")): continue
+        for box in soup.select(".ws-poem, .poem"):
+            for br in box.find_all("br"): br.replace_with("\n")
+            for st in box.select(".ws-poem-stanza, .stanza, p"): st.append("\n\n")
+            for l in box.select(".ws-poem-line"): l.append("\n")
+            text = re.sub(r"\n{2,}", "\n\n", re.sub(r"[ \t\xa0\u2003]+", " ", re.sub(r"\n[ \t]+", "\n", box.get_text())))
+            ls = [l.strip() for l in text.strip().split("\n")]
+            n = sum(map(bool, ls))
+            if 3 <= n <= 40 and max(map(len, ls)) < 110: return ls
+    return None
+
+
 def build_poems(used):
     """Looks up each wanted poem once and stores its text in the repository."""
     have, tried = load("poems.json"), used.setdefault("poems_tried", [])
@@ -231,8 +310,12 @@ def build_poems(used):
                 s = max(difflib.SequenceMatcher(None, norm(title), norm(x)).ratio() for x in (p["title"], first))
                 if s > best: best, hit = s, p
             if best > .8: break
-        else:
-            if best <= .8: print("  poem not found:", row)
+        if best <= .8:
+            try: got = source_poem(author, title)
+            except Exception as x: print("  Wikisource lookup failed:", row, type(x).__name__); got = None
+            if got: best, hit = 1, {"title": title, "lines": got}
+            else: print("  poem not found:", row)
+            time.sleep(1)
         if best > .8 and sum(bool(l.strip()) for l in hit["lines"]) <= 40 and hit["title"] not in [h["title"] for h in have]:
             have.append({"author": author.replace("George Gordon, ", "").replace("Lord Alfred", "Alfred, Lord"),
                          "title": hit["title"], "lines": [l.strip() for l in hit["lines"]]})
@@ -287,7 +370,7 @@ def main():
     try:
         paras, src = story(used, day)
         seq += [("say", H, "That is the news. Let us go somewhere quieter."), ("music", "mid")]
-        seq += [("say", H, p) for p in paras]; sources.append(src)
+        seq += [("say", H, p) for p in paras]; sources += src
     except Exception as x: 
         print("::warning::No writer answered, so there is no story today:", x)
         seq.append(("say", H, "There is no story today, because the writer did not answer. The log on GitHub says why."))
@@ -295,6 +378,7 @@ def main():
     seq += [("music", "short"), ("say", H, intro), ("pause", 1)]
     for l in p["lines"]: seq.append(("verse", P, l) if l else ("pause", .8))
     seq += [("pause", 1.8), ("say", H, f"{p['author']}. That is your morning. Go gently."), ("music", "outro")]
+    import voice
     print("voice"); name = f"{day:%Y-%m-%d}.mp3"
     seconds = voice.record(seq, SITE / name, f"{CFG['title']}, {spoken}", CFG)
     (SITE / "cover.png").write_bytes((HERE / "cover.png").read_bytes())

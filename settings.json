@@ -6,14 +6,27 @@
   "news_items": 4,
   "keep_episodes": 14,
   "copilot_model": "auto",
-  "gemini_models": ["gemini-4-hydrogen", "gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite"],
+  "gemini_models": [
+    "gemini-4-hydrogen",
+    "gemini-3.8-flash",
+    "gemini-3.6-flash",
+    "gemini-3.5-flash-lite"
+  ],
   "feeds": {
+    "The Wall Street Journal": "https://feeds.content.dowjones.io/public/rss/RSSWorldNews",
+    "The Christian Science Monitor": "https://rss.csmonitor.com/feeds/world",
+    "The Hill": "https://thehill.com/homenews/feed/",
+    "CNBC": "https://www.cnbc.com/id/100727362/device/rss/rss.html",
     "BBC": "https://feeds.bbci.co.uk/news/world/rss.xml",
-    "BBC Business": "https://feeds.bbci.co.uk/news/business/rss.xml",
-    "BBC Science": "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml",
-    "NPR": "https://feeds.npr.org/1001/rss.xml",
-    "The Guardian": "https://www.theguardian.com/world/rss",
-    "Al Jazeera": "https://www.aljazeera.com/xml/rss/all.xml"
+    "Fox News": "https://moxie.foxnews.com/google-publisher/world.xml",
+    "Washington Examiner": "https://www.washingtonexaminer.com/section/world/feed",
+    "ScienceDaily": "https://www.sciencedaily.com/rss/top/science.xml",
+    "NASA": "https://www.nasa.gov/news-release/feed/"
   },
-  "say": {"Oberndorf": "Ohberndorf", "Wagrain": "Vahg-rhine", "coomb": "koom", "Axios": "Axeeos"}
+  "say": {
+    "Oberndorf": "Ohberndorf",
+    "Wagrain": "Vahg-rhine",
+    "coomb": "koom",
+    "Axios": "Axeeos"
+  }
 }

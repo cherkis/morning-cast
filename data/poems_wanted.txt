@@ -1,4 +1,5 @@
-# Author | title (or first line). Texts come from poetrydb.org; anything it lacks is skipped.
+# Author | title (or first line). Texts come from poetrydb.org, then Wikisource; anything neither has is skipped.
+# Use only poems that are out of copyright.
 Emily Dickinson | Hope is the thing with feathers
 Percy Bysshe Shelley | Ozymandias
 Emily Dickinson | I'm nobody! Who are you?
@@ -39,7 +40,6 @@ John Donne | Death, be not proud
 Robert Burns | A Red, Red Rose
 William Wordsworth | The World Is Too Much with Us
 Emily Dickinson | I taste a liquor never brewed
-Robinson | Richard Cory
 Christina Rossetti | Who Has Seen the Wind?
 William Blake | The Sick Rose
 Emily Dickinson | Success is counted sweetest
@@ -116,3 +116,23 @@ Ralph Waldo Emerson | The Snow-Storm
 Percy Bysshe Shelley | Love's Philosophy
 Percy Bysshe Shelley | Mutability
 Christina Rossetti | A Better Resurrection
+William Butler Yeats | The Lake Isle of Innisfree
+Robert Frost | Fire and Ice
+Sara Teasdale | There Will Come Soft Rains
+Thomas Hardy | The Darkling Thrush
+A. E. Housman | When I was one-and-twenty
+Ezra Pound | The River-Merchant's Wife: A Letter
+Carl Sandburg | Fog
+John Masefield | Sea-Fever
+Edna St. Vincent Millay | First Fig
+William Butler Yeats | An Irish Airman foresees his Death
+Walter de la Mare | The Listeners
+Edwin Arlington Robinson | Miniver Cheevy
+Edwin Arlington Robinson | Richard Cory
+Thomas Hardy | The Man He Killed
+Robert Frost | Stopping by Woods on a Snowy Evening
+Sara Teasdale | Barter
+William Butler Yeats | He Wishes for the Cloths of Heaven
+Robert Frost | Dust of Snow
+Adelaide Crapsey | November Night
+Edna St. Vincent Millay | Recuerdo
