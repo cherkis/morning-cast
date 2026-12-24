@@ -24,7 +24,10 @@ def lines(name): return [l.strip() for l in (DATA / name).read_text().splitlines
 
 def get(url, **kw):
     for wait in (5, 20, 0):  # some sites ask for a pause between requests
-        r = requests.get(url, headers=UA, timeout=25, **kw)
+        try: r = requests.get(url, headers=UA, timeout=25, **kw)
+        except requests.Timeout:
+            if wait != 5: raise
+            continue  # one more try
         if r.status_code != 429 or not wait: break
         time.sleep(min(60, int(r.headers["Retry-After"])) if r.headers.get("Retry-After", "").isdigit() else wait)
     r.raise_for_status()
