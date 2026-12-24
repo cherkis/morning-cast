@@ -1,11 +1,18 @@
 {
  "stories": [
-  "Silent Night"
+  "Silent Night",
+  "Zhaozhou Congshen"
  ],
  "poems": [
-  "The Oxen"
+  "The Oxen",
+  "Nothing Gold Can Stay"
  ],
- "headlines": [],
+ "headlines": [
+  "Russian strikes kill civilians across Ukraine hours before Christmas ceasefire",
+  "Iran-linked attacks raise risks to Middle East oil and shipping",
+  "U.S. and China extend trade truce for six months",
+  "SpaceX makes historic double catch of Starship rocket"
+ ],
  "poems_tried": [
   "Emily Dickinson | Hope is the thing with feathers",
   "Percy Bysshe Shelley | Ozymandias",
@@ -86,6 +93,14 @@
   "Robert Louis Stevenson | Bed in Summer",
   "Percy Bysshe Shelley | Love's Philosophy",
   "Percy Bysshe Shelley | Mutability",
-  "Christina Rossetti | A Better Resurrection"
+  "Christina Rossetti | A Better Resurrection",
+  "Robert Louis Stevenson | Requiem",
+  "Christina Rossetti | Remember",
+  "William Wordsworth | Composed upon Westminster Bridge",
+  "Percy Bysshe Shelley | Music, when Soft Voices Die",
+  "Robert Browning | Meeting at Night",
+  "Lord Alfred Tennyson | The Eagle",
+  "Emily Dickinson | Tell all the truth but tell it slant",
+  "Christina Rossetti | Up-Hill"
  ]
 }
