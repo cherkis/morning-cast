@@ -3,15 +3,22 @@
   "Silent Night",
   "Zhaozhou Congshen",
   "Emily Dickinson",
-  "the koan of Joshu's dog"
+  "the koan of Joshu's dog",
+  "Diogenes"
  ],
  "poems": [
   "The Oxen",
   "Nothing Gold Can Stay",
   "Loveliest of trees, the cherry now",
-  "When You Are Old"
+  "When You Are Old",
+  "Hope is the thing with feathers"
  ],
- "headlines": [],
+ "headlines": [
+  "Attacks spread across Persian Gulf, raising oil and shipping risks",
+  "US and China extend trade truce by six months",
+  "Russia strikes Ukraine ahead of Christmas ceasefire",
+  "SpaceX recovers both stages of Starship in test flight"
+ ],
  "poems_tried": [
   "Emily Dickinson | Hope is the thing with feathers",
   "Percy Bysshe Shelley | Ozymandias",
@@ -116,6 +123,14 @@
   "Walt Whitman | A Noiseless Patient Spider",
   "Emma Lazarus | The New Colossus",
   "John Keats | When I have fears that I may cease to be",
-  "George Gordon, Lord Byron | So, we'll go no more a roving"
+  "George Gordon, Lord Byron | So, we'll go no more a roving",
+  "Gerard Manley Hopkins | God's Grandeur",
+  "John Keats | Bright Star",
+  "Lewis Carroll | Jabberwocky",
+  "Gerard Manley Hopkins | The Windhover",
+  "Robert Herrick | Delight in Disorder",
+  "John Keats | On the Grasshopper and Cricket",
+  "Edgar Allan Poe | Alone",
+  "Robert Herrick | Upon Julia's Clothes"
  ]
 }
