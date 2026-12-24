@@ -4,7 +4,7 @@ import sys, time
 import cast
 
 bad = 0
-for name, url in cast.CFG["feeds"].items():
+for name, url in (cast.CFG["feeds"] | cast.CFG["dev_feeds"]).items():
     try: n = len(cast.feedparser.parse(cast.get(url).content).entries)
     except Exception as x: n = 0; print(type(x).__name__, end=" ")
     bad += not n
