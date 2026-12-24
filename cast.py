@@ -214,32 +214,36 @@ MATERIAL: Wikipedia, {topic}
 
 
 # ---------- the poem ----------
-def build_poems():
-    """Runs once: fetches the wanted poems and stores them in the repository."""
-    have, byauthor = load("poems.json"), {}
-    if len(have) > 20: return have
+def build_poems(used):
+    """Looks up each wanted poem once and stores its text in the repository."""
+    have, tried = load("poems.json"), used.setdefault("poems_tried", [])
+    norm = lambda s: " ".join(re.sub(r"[^a-z0-9 ]", " ", plain(s.replace("'", ""))).split())
     for row in lines("poems_wanted.txt"):
+        if row in tried: continue
         author, title = [x.strip() for x in row.split("|", 1)]
-        try:
-            if author not in byauthor:
-                j = get("https://poetrydb.org/author/" + quote(author)).json()
-                byauthor[author] = j if isinstance(j, list) else []
-            norm = lambda s: re.sub(r"[^a-z0-9 ]", "", plain(s))
-            best, hit = 0, None
-            for p in byauthor[author]:
+        best, hit = 0, None
+        # The server matches part of a title, so ask for its first words and compare the rest here.
+        for ask_for in (title, " ".join(title.split()[:3])):
+            try: found = get("https://poetrydb.org/author,title/" + quote(f"{author};{ask_for}")).json()
+            except (requests.RequestException, ValueError) as x: print("  poem lookup failed:", row, type(x).__name__); break
+            for p in found if isinstance(found, list) else []:
                 first = next((l for l in p["lines"] if l.strip()), "")
                 s = max(difflib.SequenceMatcher(None, norm(title), norm(x)).ratio() for x in (p["title"], first))
                 if s > best: best, hit = s, p
-            if best > .8 and len(hit["lines"]) <= 40 and hit["title"] not in [h["title"] for h in have]:
-                have.append({"author": author, "title": hit["title"], "lines": [l.strip() for l in hit["lines"]]})
-            else: print("  poem not found:", row)
-        except Exception as x: print("  poem skipped:", row, type(x).__name__)
+            if best > .8: break
+        else:
+            if best <= .8: print("  poem not found:", row)
+        if best > .8 and sum(bool(l.strip()) for l in hit["lines"]) <= 40 and hit["title"] not in [h["title"] for h in have]:
+            have.append({"author": author.replace("George Gordon, ", "").replace("Lord Alfred", "Alfred, Lord"),
+                         "title": hit["title"], "lines": [l.strip() for l in hit["lines"]]})
+        tried.append(row); time.sleep(.3)
     save("poems.json", have)
+    print("  poems in the collection:", len(have))
     return have
 
 
 def poem(used, day):
-    all_ = build_poems()
+    all_ = build_poems(used)
     pool = [p for p in all_ if p["title"] not in used["poems"] and (p["title"] != "The Oxen" or (day.month, day.day) == (12, 24))]
     if not pool: used["poems"].clear(); pool = [p for p in all_ if p["title"] != "The Oxen"] or all_
     p = pool[0]
@@ -284,7 +288,9 @@ def main():
         paras, src = story(used, day)
         seq += [("say", H, "That is the news. Let us go somewhere quieter."), ("music", "mid")]
         seq += [("say", H, p) for p in paras]; sources.append(src)
-    except Exception as x: print("  no story today:", x)
+    except Exception as x: 
+        print("::warning::No writer answered, so there is no story today:", x)
+        seq.append(("say", H, "There is no story today, because the writer did not answer. The log on GitHub says why."))
     print("poem"); intro, p = poem(used, day)
     seq += [("music", "short"), ("say", H, intro), ("pause", 1)]
     for l in p["lines"]: seq.append(("verse", P, l) if l else ("pause", .8))
