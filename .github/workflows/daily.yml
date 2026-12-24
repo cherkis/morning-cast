@@ -1,14 +1,33 @@
 name: Morning cast
 on:
   schedule:
-    # 4:37 AM Phoenix time. Phoenix has no daylight saving, so UTC is steady.
-    - cron: "37 11 * * *"
+    # 3:23, 4:13 and 5:07 AM Phoenix time, which has no daylight saving. GitHub can start late or skip a run,
+    # so the later ones are backups. They stop at once if the day's episode exists.
+    - cron: "23 10 * * *"
+    - cron: "13 11 * * *"
+    - cron: "7 12 * * *"
   workflow_dispatch:
 permissions:
   contents: write
 concurrency: morning-cast
 jobs:
+  needed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      go: ${{ steps.look.outputs.go }}
+    steps:
+      - id: look
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          today=$(TZ=America/Phoenix date +%F).mp3
+          if [ "$GITHUB_EVENT_NAME" = schedule ] && gh api "repos/$GITHUB_REPOSITORY/contents/?ref=gh-pages" --jq '.[].name' | grep -qx "$today"
+          then echo "$today is already published"; echo go=false >> "$GITHUB_OUTPUT"
+          else echo "$today is needed"; echo go=true >> "$GITHUB_OUTPUT"; fi
   episode:
+    needs: needed
+    if: needs.needed.outputs.go == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
