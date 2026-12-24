@@ -194,14 +194,25 @@ SOURCES
         return [f"From {h['source']}. {h['title']}. {h['summary']}" for h in top], top
 
 
+def site(url): return (urlparse(url).hostname or "").removeprefix("www.")
+
+
+def hacker_news(points, days):
+    """Posts of the last days with more than so many votes that link to another site, most voted first."""
+    hits = get("https://hn.algolia.com/api/v1/search", params={"tags": "story", "hitsPerPage": 1000,
+               "numericFilters": f"created_at_i>{int(time.time() - days * 86400)},points>{points}"}).json()["hits"]
+    return sorted((h for h in hits if h.get("url")), key=lambda h: -h["points"])
+
+
 def dev_news(used, day):
     """Now and then, one item from the world of software: (paragraph or None, sources)."""
     recent = {d for d in used.setdefault("dev_days", []) if 0 < (day - dt.date.fromisoformat(d)).days < 7}
     if len(recent) >= CFG["dev_items_a_week"]: print("  enough software news this week"); return None, []
     heads = headlines(CFG["dev_feeds"])
-    for h in heads:  # Hacker News only points to other sites, so name the site
-        if h["source"] == "Hacker News": h["source"], h["summary"] = urlparse(h["url"]).netloc.removeprefix("www."), "(widely discussed on Hacker News)"
-    heads = [h for h in heads if h["source"] != "news.ycombinator.com"]
+    try:
+        for h in hacker_news(CFG["hacker_news_points"], 1.5)[:40]:
+            heads.append({"source": site(h["url"]), "title": h["title"], "summary": f"({h['points']} votes on Hacker News)", "url": h["url"]})
+    except Exception as x: print("  Hacker News skipped:", type(x).__name__)
     if not heads: return None, []
     listing = "\n".join(f"{i}. [{h['source']}] {h['title']}: {h['summary']}" for i, h in enumerate(heads))
     picks = ask(f"""A general morning radio show has room for one item of software development news, but only when something is major or especially interesting. Most days nothing is.

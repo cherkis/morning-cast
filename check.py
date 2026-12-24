@@ -9,6 +9,10 @@ for name, url in (cast.CFG["feeds"] | cast.CFG["dev_feeds"]).items():
     except Exception as x: n = 0; print(type(x).__name__, end=" ")
     bad += not n
     print("feed", "ok " if n else "BAD", name, n)
+try: n = len(cast.hacker_news(cast.CFG["hacker_news_points"], 1.5))
+except Exception as x: n = 0; print(type(x).__name__, end=" ")
+bad += not n
+print("feed", "ok " if n else "BAD", "Hacker News", n)
 def look(t):
     try: return t[0], [(s["source"], s["title"], len(x)) for s, x in cast.library(t)]
     except Exception as x: return t[0], f"{type(x).__name__} {x}"

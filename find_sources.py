@@ -15,7 +15,7 @@ NOT_A_SOURCE = ("ycombinator.com", "github.com", "github.io", "youtube.com", "tw
 
 
 def clean(s, n=160): return re.sub(r"[^\w\s.,:;'’′″()&/–-]", "", " ".join(str(s).split()))[:n].rstrip(". ")
-def site(url): return (urlparse(url).hostname or "").removeprefix("www.")
+site = cast.site
 
 
 def working_feed(home, guess=""):
@@ -38,10 +38,7 @@ def working_feed(home, guess=""):
 
 def dev_sites(known):
     """Sites that Hacker News readers voted up several times in the last month."""
-    since = int(time.time()) - 31 * 86400
-    hits = cast.get("https://hn.algolia.com/api/v1/search", params={"tags": "story", "hitsPerPage": 1000,
-                    "numericFilters": f"created_at_i>{since},points>200"}).json()["hits"]
-    n = collections.Counter(site(h["url"]) for h in hits if h.get("url"))
+    n = collections.Counter(site(h["url"]) for h in cast.hacker_news(200, 31))
     return [(s, c) for s, c in n.most_common(40) if c >= 3 and s not in known and not any(s == x or s.endswith("." + x) for x in NOT_A_SOURCE)]
 
 
