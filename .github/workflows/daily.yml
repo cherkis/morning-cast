@@ -40,6 +40,7 @@ jobs:
         env:
           COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          LISTENER_NOTES: ${{ secrets.LISTENER_NOTES }}
         run: python cast.py
       - name: Publish the feed
         env:

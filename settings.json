@@ -22,6 +22,11 @@
     "ScienceDaily": "https://www.sciencedaily.com/rss/top/science.xml",
     "NASA": "https://www.nasa.gov/news-release/feed/"
   },
+  "dev_feeds": {
+    "Hacker News": "https://hnrss.org/frontpage?points=250&count=60",
+    "InfoQ": "https://feed.infoq.com/development/news/"
+  },
+  "dev_items_a_week": 3,
   "say": {
     "Oberndorf": "Ohberndorf",
     "Wagrain": "Vahg-rhine",
