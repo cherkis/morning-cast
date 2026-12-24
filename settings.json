@@ -28,5 +28,10 @@
     "coomb": "koom",
     "Axios": "Axeeos"
   },
-  "copilot_writing_tier": "intelligence"
+  "copilot_writers": [
+    "gpt-6-sol",
+    "gpt-5.6-sol",
+    "gpt-6.1-terra",
+    "gpt-5.6-terra"
+  ]
 }

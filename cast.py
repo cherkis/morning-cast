@@ -47,7 +47,7 @@ def copilot(prompt, model):
         usage = pathlib.Path(d) / "usage.json"
         (pathlib.Path(d) / "work").mkdir()
         r = subprocess.run(
-            ["copilot", "--silent", "--no-color", "--model", "auto", *(["--auto-tier", model] if model else []), "--no-ask-user", "--no-custom-instructions",
+            ["copilot", "--silent", "--no-color", "--model", model, "--no-ask-user", "--no-custom-instructions",
              "--disable-builtin-mcps", "--available-tools=", "--deny-tool=shell", "--deny-tool=write", "--deny-tool=read", "--deny-tool=url",
              "--secret-env-vars=COPILOT_GITHUB_TOKEN", "--max-ai-credits", "30", "--usage-output-file", str(usage)],
             input=prompt, capture_output=True, text=True, timeout=420, cwd=pathlib.Path(d) / "work", env=env)
@@ -84,15 +84,17 @@ CREDITS, DOWN = [], set()
 
 
 def ask(prompt, best=False):
-    """Copilot first (its stronger models for the writing, then its default choice), then Gemini if a key is set. A writer that fails is not tried again today."""
+    """Copilot first (the first model in settings.json that the plan offers, then Copilot's own choice), then Gemini if a key is set. A writer that fails is not tried again today."""
     err = "neither COPILOT_GITHUB_TOKEN nor GEMINI_API_KEY is set"
-    for name, writer, secret, tries in (("Copilot", copilot, "COPILOT_GITHUB_TOKEN", [CFG["copilot_writing_tier"]] * best + ["", ""]), ("Gemini", gemini, "GEMINI_API_KEY", [""])):
+    for name, writer, secret, tries in (("Copilot", copilot, "COPILOT_GITHUB_TOKEN", CFG["copilot_writers"] * best + ["auto", "auto"]), ("Gemini", gemini, "GEMINI_API_KEY", [""])):
         if not os.environ.get(secret) or name in DOWN: continue
         for model in tries:
+            if model in DOWN: continue
             try:
                 out = writer(prompt, model); return out
             except (RuntimeError, ValueError, OSError, subprocess.TimeoutExpired) as e:
                 err = str(e)[:300]; print(f"  {name} {model} failed:", err)
+                if "not available" in err: DOWN.add(model)
         DOWN.add(name)
     raise RuntimeError(err)
 
@@ -144,7 +146,7 @@ Already covered: {used['headlines'][-12:]}
 For each story, list the numbers of all entries that cover it, best first, at most two.
 Answer as JSON: [{{"headline": "...", "entries": [3, 17]}}]
 
-{listing}""")[:n]
+{listing}""", best=True)[:n]
         packs, src = [], []
         for p in picks:
             es = [heads[i] for i in p["entries"][:2] if 0 <= i < len(heads)]
@@ -235,7 +237,7 @@ def library(topic):
     out = [(link("Wikipedia", name, WIKI), wiki[:16000])]
     last = re.sub(r" \(.*", "", name).split()[-1]
     try:  # old encyclopedias, often richer in anecdote
-        for t in source_search(f'intitle:"{last}"', 20):
+        for t in source_search(f'intitle:"{last}"', 20) if " and " not in name else []:
             work, _, entry = t.partition("/")
             if work in OLD_BOOKS and plain(re.split(r",| \(", entry)[0]) == plain(last) and len(out) < 3:
                 if "," in entry and plain(name).split()[0] not in plain(entry): continue
@@ -259,7 +261,7 @@ def story(used, day):
         print("  topic skipped:", topic[0], x); used["stories"].append(topic[0])
         topic, note = pick_topic(used, day); shelf = library(topic)
     material = "\n\n".join(f"### {s['source']}: {s['title']}\n{text}" for s, text in shelf)
-    r = ask(f"""Write the story part of a morning radio show in the spirit of an old-fashioned literary almanac: 280 to 380 words about {topic[0]}.
+    r = ask(f"""Write the story part of a morning radio show in the spirit of an old-fashioned literary almanac: {"120 to 200" if len(material) < 3000 else "280 to 380"} words about {topic[0]}.
 {note}
 Do not summarise a life or a book. Choose one scene, one oddity or one idea, tell it well, and let it end on a quiet thought, not a lesson.
 If it is a legend, or historians doubt it, say so gracefully. If it is a Zen koan, retell it, say a little about the teacher if the material does, and do not explain it.
