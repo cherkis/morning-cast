@@ -260,11 +260,17 @@ def pick_topic(used, day):
     return left[0], ""
 
 
-def source_html(page):
+def source_page(page):
     q = {"action": "parse", "page": page, "prop": "text", "redirects": 1, "format": "json", "formatversion": 2}
     j = get(f"{SOURCE}/w/api.php", params=q).json()
     if "parse" not in j: raise ValueError(f"no Wikisource page {page}")
-    soup = BeautifulSoup(j["parse"]["text"], "html.parser")
+    return BeautifulSoup(j["parse"]["text"], "html.parser")
+
+
+def source_html(page): return tidy(source_page(page))
+
+
+def tidy(soup):
     for x in soup.select("style, script, .pagenum, .ws-pagenum, .reference, .references, .ws-noexport, .noprint, .mw-editsection, .wst-linenum, .linenum"): x.decompose()
     return soup
 
@@ -340,9 +346,10 @@ def source_poem(author, title):
     """A poem's lines from Wikisource, or None. The page must name the author."""
     last = plain(author).split()[-1]
     for t in source_search(f'intitle:"{title}" {last}', 6):
-        soup = source_html(t)
-        if last not in plain(soup.get_text(" ")): continue
-        for box in soup.select(".ws-poem, .poem"):
+        soup = source_page(t)
+        if last not in plain(t + " " + soup.get_text(" ")): continue  # the author is often named only in the header
+        tidy(soup)
+        for box in soup.select(".ws-poem, .poem") or soup.select(".wst-block-center"):
             for br in box.find_all("br"): br.replace_with("\n")
             for st in box.select(".ws-poem-stanza, .stanza, p"): st.append("\n\n")
             for l in box.select(".ws-poem-line"): l.append("\n")

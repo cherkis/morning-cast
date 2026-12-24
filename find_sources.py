@@ -14,11 +14,11 @@ NOT_A_SOURCE = ("ycombinator.com", "github.com", "github.io", "youtube.com", "tw
                 "archive.org", "archive.ph", "medium.com", "substack.com", "google.com", "arxiv.org")
 
 
-def clean(s, n=160): return re.sub(r"[^\w\s.,:;'’()&/–-]", "", " ".join(str(s).split()))[:n]
+def clean(s, n=160): return re.sub(r"[^\w\s.,:;'’′″()&/–-]", "", " ".join(str(s).split()))[:n].rstrip(". ")
 def site(url): return (urlparse(url).hostname or "").removeprefix("www.")
 
 
-def working_feed(home):
+def working_feed(home, guess=""):
     """(feed address, whether its articles can be read) for a site with a feed that was updated this week, or None."""
     if urlparse(home).scheme != "https" or "." not in site(home): return None
     links = []
@@ -27,7 +27,7 @@ def working_feed(home):
         links = [urljoin(page.url, l["href"]) for l in BeautifulSoup(page.content, "html.parser").select('link[rel~=alternate][href]')
                  if re.search("rss|atom", l.get("type", "")) and "comment" not in l["href"]]
     except requests.RequestException: pass
-    for url in dict.fromkeys(links[:3] + [urljoin(home, p) for p in ("/feed/", "/rss.xml", "/feed.xml")]):
+    for url in dict.fromkeys([guess] * guess.startswith("https://") + links[:3] + [urljoin(home, p) for p in ("/feed/", "/rss.xml", "/feed.xml")]):
         try: es = cast.feedparser.parse(cast.get(url).content).entries
         except requests.RequestException: continue
         dates = [time.mktime(e.published_parsed) for e in es if e.get("published_parsed")]
@@ -49,15 +49,15 @@ def suggestions(before):
     feeds = list(cast.CFG["feeds"])
     return {
         "news": cast.ask(f"""Suggest eight English-language news outlets for a short, politically balanced morning bulletin of important news: world affairs, economy, science.
-It now uses {feeds}. Suggest reputable outlets of varied outlook, some left of centre, some centre, some right of centre, that report facts and offer a public RSS feed. No Al Jazeera, BBC, NPR or Guardian, no tabloids, no aggregators.
+It now uses {feeds}. Suggest reputable outlets of varied outlook, some left of centre, some centre, some right of centre, that report facts and offer a public RSS feed. No Al Jazeera, BBC, NPR or Guardian, no tabloids, no aggregators, nothing that is mainly opinion or commentary.
 Leave out everything named here: {before}
-Answer as JSON: [{{"name": "...", "homepage": "https://...", "leaning": "centre-right", "known_for": "at most twelve words"}}]""", best=True),
+Answer as JSON: [{{"name": "...", "homepage": "https://...", "feed": "the RSS address, if you know it", "leaning": "centre-right", "known_for": "at most twelve words"}}]""", best=True),
         "story": cast.ask(f"""Suggest twelve subjects for a five-minute literary almanac: writers, artists, legends, Zen teachers, philosophers, classical musicians, from many countries and centuries. Each needs a good anecdote and an English Wikipedia article.
 Leave out these: {[t[0] for t in cast.topics()]}
 And everything named here: {before}
 Answer as JSON: [{{"title": "exact Wikipedia title", "why": "the anecdote, at most fifteen words"}}]""", best=True),
         "poem": cast.ask(f"""Suggest fourteen short, excellent poems in English, four to thirty lines, published before 1930, by varied poets, that sound well read aloud.
-Leave out these: {cast.lines('poems_wanted.txt')}
+Leave out these: {cast.lines('poems_wanted.txt') + [p['title'] for p in cast.load('poems.json')]}
 And everything named here: {before}
 Answer as JSON: [{{"author": "...", "title": "...", "why": "at most twelve words"}}]""", best=True)}
 
@@ -71,7 +71,7 @@ def main(publish):
     ideas = suggestions(before)
     note = lambda ok: "" if ok else " Only headlines and summaries can be read, not the articles."
     for x in ideas["news"]:
-        f = working_feed(x["homepage"])
+        f = working_feed(x["homepage"], x.get("feed", ""))
         print("news", x["name"], f)
         if f and f[0] not in cast.CFG["feeds"].values(): out["news"].append(f"**{clean(x['name'])}**, {clean(x['leaning'], 30)}: {clean(x['known_for'])}.{note(f[1])} [feed]({f[0]})")
     try:
@@ -79,7 +79,7 @@ def main(publish):
             if len(out["dev"]) == 4: break
             if s in before: continue
             f = working_feed(f"https://{s}/"); print("dev", s, c, f)
-            if f: out["dev"].append(f"**{s}**: {c} widely read posts in the last month.{note(f[1])} [feed]({f[0]})")
+            if f and f[1]: out["dev"].append(f"**{s}**: {c} widely read posts in the last month. [feed]({f[0]})")
     except Exception as x: print("Hacker News skipped:", type(x).__name__, x)
     for x in ideas["story"]:
         if len(out["story"]) == 8: break
