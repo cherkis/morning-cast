@@ -1,3 +1,11 @@
+John Donne | The Sun Rising
+George Herbert | Virtue
+Thomas Campion | There Is a Garden in Her Face
+William Blake | The Fly
+William Butler Yeats | The Wild Swans at Coole
+Robert Frost | The Road Not Taken
+Langston Hughes | The Negro Speaks of Rivers
+Claude McKay | If We Must Die
 # Author | title (or first line). Texts come from poetrydb.org, then Wikisource; anything neither has is skipped.
 # Use only poems that are out of copyright.
 Emily Dickinson | Hope is the thing with feathers

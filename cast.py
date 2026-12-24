@@ -1,5 +1,5 @@
 """Makes one Morning Cast episode and updates the podcast feed in ./site."""
-import datetime as dt, difflib, html, json, os, pathlib, re, subprocess, tempfile, time, unicodedata
+import datetime as dt, difflib, html, json, os, pathlib, random, re, subprocess, tempfile, time, unicodedata
 from email.utils import format_datetime
 from urllib.parse import quote, urlparse
 from urllib.robotparser import RobotFileParser
@@ -408,7 +408,7 @@ def build_poems(used):
         except (requests.RequestException, ValueError) as x: print("  poem lookup failed:", row, type(x).__name__); continue
         if not hit: print("  poem not found:", row)
         if hit and sum(bool(l.strip()) for l in hit["lines"]) <= 40 and hit["title"] not in [h["title"] for h in have]:
-            have.append({"author": author.replace("George Gordon, ", "").replace("Lord Alfred", "Alfred, Lord"),
+            have.insert(random.randint(0, len(have)), {"author": author.replace("George Gordon, ", "").replace("Lord Alfred", "Alfred, Lord"),
                          "title": hit["title"], "lines": [l.strip() for l in hit["lines"]]})
         tried.append(row); time.sleep(.3)
     save("poems.json", have)

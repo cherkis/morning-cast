@@ -15,6 +15,7 @@
     "The Wall Street Journal": "https://feeds.content.dowjones.io/public/rss/RSSWorldNews",
     "The Christian Science Monitor": "https://rss.csmonitor.com/feeds/world",
     "The Hill": "https://thehill.com/homenews/feed/",
+    "Financial Times": "https://www.ft.com/world?format=rss",
     "CNBC": "https://www.cnbc.com/id/100727362/device/rss/rss.html",
     "BBC": "https://feeds.bbci.co.uk/news/world/rss.xml",
     "Fox News": "https://moxie.foxnews.com/google-publisher/world.xml",

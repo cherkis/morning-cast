@@ -19,7 +19,7 @@ It is free, and you need no account.
 
 ## What goes into an episode
 
-- **News:** The Wall Street Journal, The Christian Science Monitor, The Hill, CNBC, BBC, Fox News, Washington Examiner, ScienceDaily and NASA. The outlets were chosen to span political outlooks, and the script is written to be neutral. Each episode's notes link its sources.
+- **News:** The Wall Street Journal, The Christian Science Monitor, The Hill, Financial Times, CNBC, BBC, Fox News, Washington Examiner, ScienceDaily and NASA. The outlets were chosen to span political outlooks, and the script is written to be neutral. Each episode's notes link its sources.
 - **Software news:** one item, at most three times a week and only when something is worth telling, found through Hacker News and InfoQ.
 - **The story:** Wikipedia, the Stanford Encyclopedia of Philosophy, and old books on Wikisource, among them *The Gateless Gate*, Lafcadio Hearn's *Kwaidan*, Diogenes Laertius, Vasari and the 1911 *Encyclopaedia Britannica*.
 - **The poem:** poems out of copyright, from PoetryDB and Wikisource.
