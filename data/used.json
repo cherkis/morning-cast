@@ -1,17 +1,23 @@
 {
  "stories": [
   "Silent Night",
-  "Zhaozhou Congshen"
+  "Zhaozhou Congshen",
+  "Emily Dickinson"
  ],
  "poems": [
   "The Oxen",
-  "Nothing Gold Can Stay"
+  "Nothing Gold Can Stay",
+  "Loveliest of trees, the cherry now"
  ],
  "headlines": [
   "Russian strikes kill civilians across Ukraine hours before Christmas ceasefire",
   "Iran-linked attacks raise risks to Middle East oil and shipping",
   "U.S. and China extend trade truce for six months",
-  "SpaceX makes historic double catch of Starship rocket"
+  "SpaceX makes historic double catch of Starship rocket",
+  "Trump weighs military strikes against Cuba as Pentagon options multiply",
+  "U.S. inflation remains elevated, keeping pressure on the economy",
+  "Severe weather threatens travel across the U.S. before Christmas",
+  "Star orbiting the Milky Way’s black hole could test Einstein’s theory of gravity"
  ],
  "poems_tried": [
   "Emily Dickinson | Hope is the thing with feathers",
@@ -101,6 +107,14 @@
   "Robert Browning | Meeting at Night",
   "Lord Alfred Tennyson | The Eagle",
   "Emily Dickinson | Tell all the truth but tell it slant",
-  "Christina Rossetti | Up-Hill"
+  "Christina Rossetti | Up-Hill",
+  "James Henry Leigh Hunt | Jenny kiss'd Me",
+  "Emily Dickinson | After great pain a formal feeling comes",
+  "Ernest Dowson | Vitae Summa Brevis",
+  "Walter Savage Landor | Dying Speech of an Old Philosopher",
+  "William Wordsworth | My Heart Leaps Up",
+  "Gerard Manley Hopkins | Spring and Fall",
+  "Emily Dickinson | I dwell in Possibility",
+  "Paul Laurence Dunbar | We Wear the Mask"
  ]
 }
