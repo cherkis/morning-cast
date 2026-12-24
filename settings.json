@@ -5,7 +5,6 @@
   "poem_voice": "bm_george",
   "news_items": 4,
   "keep_episodes": 14,
-  "copilot_model": "auto",
   "gemini_models": [
     "gemini-4-hydrogen",
     "gemini-3.8-flash",
@@ -28,5 +27,6 @@
     "Wagrain": "Vahg-rhine",
     "coomb": "koom",
     "Axios": "Axeeos"
-  }
+  },
+  "copilot_writer": "gpt-6.1-sol"
 }

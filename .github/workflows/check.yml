@@ -1,0 +1,22 @@
+name: Check sources
+on:
+  workflow_dispatch:
+    inputs:
+      first:
+        description: Number of the first story subject to check
+        default: "0"
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests feedparser beautifulsoup4
+      - run: python -u check.py "$FIRST"
+        env:
+          FIRST: ${{ inputs.first }}

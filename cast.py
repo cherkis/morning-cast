@@ -40,14 +40,14 @@ def parse(text):
     return out
 
 
-def copilot(prompt):
+def copilot(prompt, model):
     """One question to GitHub Copilot CLI, with every tool switched off."""
     env = {k: v for k, v in os.environ.items() if k != "GEMINI_API_KEY"}
     with tempfile.TemporaryDirectory() as d:
         usage = pathlib.Path(d) / "usage.json"
         (pathlib.Path(d) / "work").mkdir()
         r = subprocess.run(
-            ["copilot", "--silent", "--no-color", "--model", CFG["copilot_model"], "--no-ask-user", "--no-custom-instructions",
+            ["copilot", "--silent", "--no-color", "--model", model, "--no-ask-user", "--no-custom-instructions",
              "--disable-builtin-mcps", "--available-tools=", "--deny-tool=shell", "--deny-tool=write", "--deny-tool=read", "--deny-tool=url",
              "--secret-env-vars=COPILOT_GITHUB_TOKEN", "--max-ai-credits", "30", "--usage-output-file", str(usage)],
             input=prompt, capture_output=True, text=True, timeout=420, cwd=pathlib.Path(d) / "work", env=env)
@@ -57,7 +57,7 @@ def copilot(prompt):
     return parse(r.stdout)
 
 
-def gemini(prompt):
+def gemini(prompt, _):
     """The same question to Google Gemini, trying each free model in turn."""
     err = None
     for model in CFG["gemini_models"]:
@@ -81,15 +81,16 @@ def gemini(prompt):
 CREDITS, DOWN = [], set()
 
 
-def ask(prompt):
-    """Copilot first (two tries), then Gemini if a key is set. A writer that fails is not tried again today."""
+def ask(prompt, best=False):
+    """Copilot first (the better model for writing, then automatic choice), then Gemini if a key is set. A writer that fails is not tried again today."""
     err = "neither COPILOT_GITHUB_TOKEN nor GEMINI_API_KEY is set"
-    for name, writer, secret, tries in (("Copilot", copilot, "COPILOT_GITHUB_TOKEN", 2), ("Gemini", gemini, "GEMINI_API_KEY", 1)):
+    for name, writer, secret, tries in (("Copilot", copilot, "COPILOT_GITHUB_TOKEN", [CFG["copilot_writer"]] * best + ["auto", "auto"]), ("Gemini", gemini, "GEMINI_API_KEY", [""])):
         if not os.environ.get(secret) or name in DOWN: continue
-        for _ in range(tries):
-            try: return writer(prompt)
+        for model in tries:
+            try:
+                out = writer(prompt, model); print("  written by", name, model); return out
             except (RuntimeError, ValueError, OSError, subprocess.TimeoutExpired) as e:
-                err = str(e)[:300]; print(f"  {name} failed:", err)
+                err = str(e)[:300]; print(f"  {name} {model} failed:", err)
         DOWN.add(name)
     raise RuntimeError(err)
 
@@ -158,7 +159,7 @@ The tone is that of a well-read friend. At most one line in the whole bulletin m
 {VOICE_RULES}
 Answer as JSON: ["item one", "item two"]
 
-{material}""")
+{material}""", best=True)
         checked = ask(f"""Check this news script against its sources. Correct any statement the sources do not support, or remove it.
 Replace any wording that favours one political side with neutral wording.
 Remove any sentence that explains why a story matters. Change nothing else.
@@ -260,6 +261,7 @@ def story(used, day):
 {note}
 Do not summarise a life or a book. Choose one scene, one oddity or one idea, tell it well, and let it end on a quiet thought, not a lesson.
 If it is a legend, or historians doubt it, say so gracefully. If it is a Zen koan, retell it, say a little about the teacher if the material does, and do not explain it.
+No padding: every sentence tells something. Never comment on what the record leaves out, and use at most one simile. If the material on one scene is thin, tell a second.
 Old books can be out of date or unkind: where the material disagrees, trust the newer source, and leave out prejudice.
 Classy, dry humor is welcome, once or twice, never at the expense of someone's suffering. Say in your own words what the material says.
 {VOICE_RULES}
@@ -269,7 +271,7 @@ STYLE SAMPLE, for tone only; do not reuse its content or jokes
 {(DATA / 'style.txt').read_text()}
 
 MATERIAL
-{material}""")
+{material}""", best=True)
     paras = [p.strip() for p in r if isinstance(p, str) and p.strip()]
     if not paras: raise ValueError("empty story")
     used["stories"].append(topic[0])
