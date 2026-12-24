@@ -47,11 +47,13 @@ def copilot(prompt, model):
         usage = pathlib.Path(d) / "usage.json"
         (pathlib.Path(d) / "work").mkdir()
         r = subprocess.run(
-            ["copilot", "--silent", "--no-color", "--model", model, "--no-ask-user", "--no-custom-instructions",
+            ["copilot", "--silent", "--no-color", "--model", "auto", *(["--auto-tier", model] if model else []), "--no-ask-user", "--no-custom-instructions",
              "--disable-builtin-mcps", "--available-tools=", "--deny-tool=shell", "--deny-tool=write", "--deny-tool=read", "--deny-tool=url",
              "--secret-env-vars=COPILOT_GITHUB_TOKEN", "--max-ai-credits", "30", "--usage-output-file", str(usage)],
             input=prompt, capture_output=True, text=True, timeout=420, cwd=pathlib.Path(d) / "work", env=env)
-        try: CREDITS.append(json.loads(usage.read_text())["totalNanoAiu"] / 1e9)
+        try:
+            u = json.loads(usage.read_text())
+            CREDITS.append(u["totalNanoAiu"] / 1e9); print("  Copilot used", ", ".join(u.get("modelMetrics", {})), f"{CREDITS[-1]:.2f} credits")
         except (OSError, ValueError, KeyError, TypeError): pass
     if r.returncode: raise RuntimeError("Copilot: " + (r.stderr or r.stdout).strip()[:300])
     return parse(r.stdout)
@@ -82,13 +84,13 @@ CREDITS, DOWN = [], set()
 
 
 def ask(prompt, best=False):
-    """Copilot first (the better model for writing, then automatic choice), then Gemini if a key is set. A writer that fails is not tried again today."""
+    """Copilot first (its stronger models for the writing, then its default choice), then Gemini if a key is set. A writer that fails is not tried again today."""
     err = "neither COPILOT_GITHUB_TOKEN nor GEMINI_API_KEY is set"
-    for name, writer, secret, tries in (("Copilot", copilot, "COPILOT_GITHUB_TOKEN", [CFG["copilot_writer"]] * best + ["auto", "auto"]), ("Gemini", gemini, "GEMINI_API_KEY", [""])):
+    for name, writer, secret, tries in (("Copilot", copilot, "COPILOT_GITHUB_TOKEN", [CFG["copilot_writing_tier"]] * best + ["", ""]), ("Gemini", gemini, "GEMINI_API_KEY", [""])):
         if not os.environ.get(secret) or name in DOWN: continue
         for model in tries:
             try:
-                out = writer(prompt, model); print("  written by", name, model); return out
+                out = writer(prompt, model); return out
             except (RuntimeError, ValueError, OSError, subprocess.TimeoutExpired) as e:
                 err = str(e)[:300]; print(f"  {name} {model} failed:", err)
         DOWN.add(name)
