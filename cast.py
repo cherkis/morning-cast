@@ -350,11 +350,12 @@ def source_poem(author, title):
         if last not in plain(t + " " + soup.get_text(" ")): continue  # the author is often named only in the header
         tidy(soup)
         for box in soup.select(".ws-poem, .poem") or soup.select(".wst-block-center"):
+            for x in box.find_all(string=re.compile(r"\n")): x.replace_with(x.replace("\n", " "))  # only <br> ends a line
             for br in box.find_all("br"): br.replace_with("\n")
             for st in box.select(".ws-poem-stanza, .stanza, p"): st.append("\n\n")
             for l in box.select(".ws-poem-line"): l.append("\n")
             text = re.sub(r"\n{2,}", "\n\n", re.sub(r"[ \t\xa0\u2003]+", " ", re.sub(r"\n[ \t]+", "\n", box.get_text())))
-            ls = [l.strip() for l in text.strip().split("\n")]
+            ls = [re.sub(r"(?<=\D)\d{1,3}$", "", l.strip()).strip() for l in text.strip().split("\n")]  # without line numbers
             n = sum(map(bool, ls))
             if 3 <= n <= 40 and max(map(len, ls)) < 110: return ls
     return None
