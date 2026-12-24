@@ -420,7 +420,8 @@ def poem(used, day):
     all_ = build_poems(used)
     pool = [p for p in all_ if p["title"] not in used["poems"] and (p["title"] != "The Oxen" or (day.month, day.day) == (12, 24))]
     if not pool: used["poems"].clear(); pool = [p for p in all_ if p["title"] != "The Oxen"] or all_
-    p = pool[0]
+    last = next((p["author"] for p in all_ if used["poems"] and p["title"] == used["poems"][-1]), "")
+    p = next((p for p in pool if p["author"] != last), pool[0])  # not the same poet two days running
     used["poems"].append(p["title"])
     title = p["title"]
     first = next(l for l in p["lines"] if l)

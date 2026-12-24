@@ -22,7 +22,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           today=$(TZ=America/Phoenix date +%F).mp3
-          if [ "$GITHUB_EVENT_NAME" = schedule ] && gh api "repos/$GITHUB_REPOSITORY/contents/?ref=gh-pages" --jq '.[].name' | grep -qx "$today"
+          if [ "$GITHUB_EVENT_NAME" = schedule ] && gh api "repos/$GITHUB_REPOSITORY/contents?ref=gh-pages" --jq '.[].name' | grep -qx "$today"
           then echo "$today is already published"; echo go=false >> "$GITHUB_OUTPUT"
           else echo "$today is needed"; echo go=true >> "$GITHUB_OUTPUT"; fi
   episode:
