@@ -357,28 +357,34 @@ def story(used, day):
     turn = "This week has had enough anniversaries: choose all four from our own list." if len(kinds) >= 5 and "ours" not in kinds[-5:] else \
            "Prefer today's anniversaries, above all round ones such as 50, 100 or 200 years, if the tale is good. A magazine story or a subject from our own list may win if it is clearly better."
     listing = "\n".join(f"{i}. {c['text']}" + (f" {{articles: {'; '.join(c['pages'])}}}" if len(c.get("pages", [])) > 1 else "") for i, c in enumerate(cs))
-    r = ask(f"""A morning radio show in the spirit of an old-fashioned literary almanac tells one true story or legend a day, chosen so that the listener can retell it at lunch or at work. Today is {day:%B} {day.day}.
+    question = f"""A morning radio show in the spirit of an old-fashioned literary almanac tells one true story or legend a day, chosen so that the listener can retell it at lunch or at work. Today is {day:%B} {day.day}.
 Choose the four entries most likely to hold such a story: a surprise that fits in one sentence, one scene with a person, a place and a decision, and a line or a number that is easy to remember.
 Favour writers, artists, composers, philosophers, scientists, inventors, explorers, legends and odd episodes of history. {turn}
 No politics of today, no sports, no celebrities of today, no atrocities, disasters or murders.
 Told lately: {used['stories'][-12:]}
 {wishes()}Then choose three other entries of the kind event, birth or death for one-sentence mentions on the air, varied and interesting, from the arts, science, invention or daily life, with the same limits.
-Answer as JSON. "article" is the title of the listed article the tale is most likely in, if several are listed: [{{"stories": [{{"entry": 12, "article": "..."}}], "mentions": [3, 40, 77]}}]
+Answer with one flat JSON list of seven objects, the four stories first, best first. "article" is the title of the listed article the tale is most likely in, if several are listed:
+[{{"use": "story", "entry": 12, "article": "..."}}, {{"use": "mention", "entry": 40}}]
 
-{listing}""", best=True)[0]
+{listing}"""
+    picks = []
+    for _ in range(2):
+        try: picks = [p for p in ask(question, best=True) if isinstance(p, dict) and isinstance(p.get("entry"), int) and 0 <= p["entry"] < len(cs)]
+        except (RuntimeError, ValueError) as x: print("  no choice of story:", x)
+        if any(p.get("use") == "story" for p in picks): break
     shelves = []
-    for p in r["stories"][:4]:
+    for p in [p for p in picks if p.get("use") == "story"][:4]:
         try:
-            c = cs[int(p["entry"])]; name, shelf = gather(c, p.get("article", ""))
+            c = cs[p["entry"]]; name, shelf = gather(c, p.get("article", ""))
             shelves.append((name, c, shelf)); print(f"  candidate: {name} ({c['kind']})")
         except Exception as x: print("  candidate skipped:", p, x)
         if len(shelves) == 3: break
     if not shelves:
         c = next(c for c in cs if c["kind"] == "ours"); shelves = [(*[c["topic"][0]], c, library(c["topic"]))]
-    also = [cs[i] for i in r.get("mentions", []) if isinstance(i, int) and 0 <= i < len(cs) and cs[i]["kind"] == "day" and cs[i]["pages"][0] not in [n for n, _, _ in shelves]][:3]
+    also = [cs[i] for i in dict.fromkeys(p["entry"] for p in picks if p.get("use") == "mention") if cs[i]["kind"] == "day" and cs[i]["pages"][0] not in [n for n, _, _ in shelves]][:3]
     material = "\n\n".join(f"##### CANDIDATE {i}: {name}. {c['text'] if c['kind'] == 'day' else ''}\n" + "\n\n".join(f"### {s['source']}: {s['title']}\n{t}" for s, t in shelf)
                            for i, (name, c, shelf) in enumerate(shelves))
-    r = ask(f"""Write the story part of a morning radio show in the spirit of an old-fashioned literary almanac. Today is {day:%B} {day.day}, {day.year}.
+    question = f"""Write the story part of a morning radio show in the spirit of an old-fashioned literary almanac. Today is {day:%B} {day.day}, {day.year}.
 Of the candidates below, take the one whose material holds the best tale to retell at lunch: a surprise, one scene, a line or a number that is easy to remember. Tell only that one, in 180 to 250 words, or 120 to 180 if the material is short.
 Do not summarise a life or a book. Set the scene quickly, tell it in order, keep the best fact or line for the end, and stop there: no moral, no reflection, no summing up. The last sentence must be a concrete fact, an action or a quotation from the material.
 If the candidate is tied to today's date, say so early, with the number of years if it is a round one.
@@ -398,10 +404,17 @@ ON THIS DAY
 {chr(10).join(c['text'] for c in also) or 'nothing today; answer with an empty list'}
 
 MATERIAL
-{material}""", best=True)[0]
-    name, c, shelf = shelves[int(r["candidate"])]
-    paras = [p.strip() for p in r["paragraphs"] if isinstance(p, str) and p.strip()]
-    if not paras: raise ValueError("empty story")
+{material}"""
+    for last in (False, True):
+        try:
+            r = ask(question, best=True)[0]
+            name, c, shelf = shelves[int(r["candidate"])]
+            paras = [p.strip() for p in r["paragraphs"] if isinstance(p, str) and p.strip()]
+            if paras: break
+            raise ValueError("empty story")
+        except (ValueError, KeyError, IndexError, TypeError, AttributeError) as x:
+            print("  answer not in the form asked for:", type(x).__name__, x)
+            if last: raise
     try:
         checked = ask(f"""Check this radio story against its sources. Correct any statement the sources do not support, or remove it, and remove a closing sentence that only reflects or sums up. Change nothing else.
 Answer as JSON, a list of paragraphs: ["first", "second"]
