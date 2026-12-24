@@ -1,12 +1,14 @@
 name: Morning cast
 on:
   schedule:
-    # 3:23, 4:13 and 5:07 AM Phoenix time, which has no daylight saving. GitHub can start late or skip a run,
+    # 3:23, 4:13, 5:07, 5:41 and 6:19 AM Phoenix time, which has no daylight saving. GitHub can start late or skip a run,
     # so the later ones are backups. They stop at once if the day's episode exists.
     - cron: "23 10 * * *"
     - cron: "13 11 * * *"
     - cron: "7 12 * * *"
-    - cron: "*/10 15-18 24 12 *"  # temporary: tests that GitHub starts scheduled runs
+    - cron: "41 12 * * *"
+    - cron: "19 13 * * *"
+    - cron: "*/10 * 24 12 *"  # a test of the schedule on one day; it does nothing once that day's episode exists
   workflow_dispatch:
 permissions:
   contents: write
