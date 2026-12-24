@@ -314,6 +314,8 @@ def library(topic):
             work, _, entry = t.partition("/")
             if work in OLD_BOOKS and plain(re.split(r",| \(", entry)[0]) == plain(last) and len(out) < 3:
                 if "," in entry and plain(name).split()[0] not in plain(entry): continue
+                born = re.search(r"\((\d{4})", entry)
+                if born and born[1] not in wiki[:800]: continue  # a namesake
                 text = source_html(t).get_text(" ", strip=True)
                 out.append((link("Wikisource", t, SOURCE), text[:5000]))
     except Exception as x: print("  old books skipped:", type(x).__name__)
