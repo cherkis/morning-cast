@@ -1,6 +1,5 @@
-"""Checks every news feed, story subject and poem, without writing or recording anything."""
-import sys
-from concurrent.futures import ThreadPoolExecutor
+"""Checks every news feed, and ten story subjects starting from the number given, without writing or recording anything."""
+import sys, time
 
 import cast
 
@@ -13,10 +12,9 @@ for name, url in cast.CFG["feeds"].items():
 def look(t):
     try: return t[0], [(s["source"], s["title"], len(x)) for s, x in cast.library(t)]
     except Exception as x: return t[0], f"{type(x).__name__} {x}"
-with ThreadPoolExecutor(3) as ex:
-    for name, r in ex.map(look, cast.topics()):
-        bad += isinstance(r, str)
-        print("story", "BAD" if isinstance(r, str) else "ok ", name, r)
-cast.save = lambda *a: None
-for p in cast.build_poems({"poems_tried": []}): print("poem", p["author"], "|", p["title"], "|", len(p["lines"]), "|", " / ".join(p["lines"][:2]), "...", p["lines"][-1])
+first = int(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1].isdigit() else 0
+for t in cast.topics()[first:first + 10]:
+    name, r = look(t); time.sleep(6)
+    bad += isinstance(r, str)
+    print("story", "BAD" if isinstance(r, str) else "ok ", name, r)
 sys.exit(bad > 0)

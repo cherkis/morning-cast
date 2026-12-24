@@ -26,7 +26,7 @@ def get(url, **kw):
     for wait in (5, 20, 0):  # some sites ask for a pause between requests
         r = requests.get(url, headers=UA, timeout=25, **kw)
         if r.status_code != 429 or not wait: break
-        time.sleep(wait)
+        time.sleep(min(60, int(r.headers["Retry-After"])) if r.headers.get("Retry-After", "").isdigit() else wait)
     r.raise_for_status()
     return r
 
@@ -234,9 +234,10 @@ def library(topic):
     try:  # old encyclopedias, often richer in anecdote
         for t in source_search(f'intitle:"{last}"', 20):
             work, _, entry = t.partition("/")
-            if work in OLD_BOOKS and plain(entry).startswith(plain(last)) and len(out) < 3:
+            if work in OLD_BOOKS and plain(re.split(r",| \(", entry)[0]) == plain(last) and len(out) < 3:
+                if "," in entry and plain(name).split()[0] not in plain(entry): continue
                 text = source_html(t).get_text(" ", strip=True)
-                if plain(name).split()[0] in plain(text[:400] + entry): out.append((link("Wikisource", t, SOURCE), text[:5000]))
+                out.append((link("Wikisource", t, SOURCE), text[:5000]))
     except Exception as x: print("  old books skipped:", type(x).__name__)
     for slug in dict.fromkeys((plain(last), plain(name).replace(" ", "-"))):  # philosophers
         try: page = get(f"https://plato.stanford.edu/entries/{slug}/")
@@ -293,12 +294,14 @@ def source_poem(author, title):
     return None
 
 
+POEMS_A_DAY = 8  # the libraries limit how fast they may be asked
+
+
 def build_poems(used):
-    """Looks up each wanted poem once and stores its text in the repository."""
+    """Looks up a few of the wanted poems each day, once each, and stores their texts in the repository."""
     have, tried = load("poems.json"), used.setdefault("poems_tried", [])
     norm = lambda s: " ".join(re.sub(r"[^a-z0-9 ]", " ", plain(s.replace("'", ""))).split())
-    for row in lines("poems_wanted.txt"):
-        if row in tried: continue
+    for row in [r for r in lines("poems_wanted.txt") if r not in tried][:POEMS_A_DAY]:
         author, title = [x.strip() for x in row.split("|", 1)]
         best, hit = 0, None
         # The server matches part of a title, so ask for its first words and compare the rest here.
@@ -312,7 +315,7 @@ def build_poems(used):
             if best > .8: break
         if best <= .8:
             try: got = source_poem(author, title)
-            except Exception as x: print("  Wikisource lookup failed:", row, type(x).__name__); got = None
+            except Exception as x: print("  Wikisource lookup failed:", row, type(x).__name__); continue
             if got: best, hit = 1, {"title": title, "lines": got}
             else: print("  poem not found:", row)
             time.sleep(1)

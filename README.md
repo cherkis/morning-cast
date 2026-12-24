@@ -13,7 +13,7 @@ https://cherkis.github.io/morning-cast/feed.xml
 ```
 
 - **Apple Podcasts on iPhone:** Library > "..." > Add a Show by URL, paste the address, tap Follow.
-- **Other apps:** look for "Add by URL" or "Add RSS feed". Spotify does not offer this.
+- **Other apps:** look for "Add by URL" or "Add RSS feed".
 
 It is free, and you need no account.
 
