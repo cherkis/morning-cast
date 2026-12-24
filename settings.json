@@ -1,0 +1,19 @@
+{
+  "title": "Morning Cast",
+  "timezone": "America/Phoenix",
+  "host_voice": "af_heart",
+  "poem_voice": "bm_george",
+  "news_items": 4,
+  "keep_episodes": 14,
+  "copilot_model": "auto",
+  "gemini_models": ["gemini-4-hydrogen", "gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite"],
+  "feeds": {
+    "BBC": "https://feeds.bbci.co.uk/news/world/rss.xml",
+    "BBC Business": "https://feeds.bbci.co.uk/news/business/rss.xml",
+    "BBC Science": "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml",
+    "NPR": "https://feeds.npr.org/1001/rss.xml",
+    "The Guardian": "https://www.theguardian.com/world/rss",
+    "Al Jazeera": "https://www.aljazeera.com/xml/rss/all.xml"
+  },
+  "say": {"Oberndorf": "Ohberndorf", "Wagrain": "Vahg-rhine", "coomb": "koom", "Axios": "Axeeos"}
+}

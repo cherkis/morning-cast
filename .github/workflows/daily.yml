@@ -1,0 +1,56 @@
+name: Morning cast
+on:
+  schedule:
+    # 4:37 AM Phoenix time. Phoenix has no daylight saving, so UTC is steady.
+    - cron: "37 11 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: morning-cast
+jobs:
+  episode:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      - run: npm install -g @github/copilot@1.0.129
+      - run: sudo apt-get update -q && sudo apt-get install -yq ffmpeg
+      - run: pip install -q -r requirements.txt
+      - uses: actions/cache@v6
+        with:
+          path: models
+          key: kokoro-v1.0
+      - name: Download the voice
+        run: |
+          mkdir -p models && cd models
+          base=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
+          for f in kokoro-v1.0.onnx voices-v1.0.bin; do [ -s $f ] || curl -fsSL --retry 3 -o $f $base/$f; done
+      - name: Fetch the published episodes
+        run: |
+          url=https://github.com/$GITHUB_REPOSITORY
+          if git ls-remote --exit-code --heads "$url" gh-pages; then git clone -q --depth 1 --branch gh-pages "$url" site; else mkdir -p site; fi
+      - name: Make the episode
+        env:
+          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python cast.py
+      - name: Publish the feed
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          rm -rf site/.git && cd site && touch .nojekyll
+          git init -q -b gh-pages && git add -A
+          git -c user.name=morning-cast -c user.email=actions@users.noreply.github.com commit -qm "Episodes"
+          git push -qf "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY" gh-pages
+      - name: Remember what has been used
+        run: |
+          git add data
+          git -c user.name=morning-cast -c user.email=actions@users.noreply.github.com commit -qm "Log episode" || exit 0
+          git pull -q --rebase && git push -q

@@ -1,0 +1,117 @@
+# One Wikipedia article title per line. Birthdays and death days are used first; otherwise the next unused line.
+Zhaozhou Congshen
+Emily Dickinson
+Diogenes
+Erik Satie
+Orpheus
+Anton Chekhov
+Bashō
+Baruch Spinoza
+Joseph Haydn
+Hakuin Ekaku
+Artemisia Gentileschi
+Mark Twain
+Ryōkan
+Michel de Montaigne
+Clara Schumann
+Baucis and Philemon
+Jorge Luis Borges
+Hokusai
+Socrates
+Glenn Gould
+Bodhidharma
+Jane Austen
+Epicurus
+Antonín Dvořák
+Nasreddin
+Vincent van Gogh
+Rainer Maria Rilke
+Marcus Aurelius
+Hildegard of Bingen
+Zhuang Zhou
+William Blake
+Immanuel Kant
+Gioachino Rossini
+Sengai
+Leo Tolstoy
+Hypatia
+Franz Schubert
+King Midas
+Anna Akhmatova
+Ludwig Wittgenstein
+Johannes Vermeer
+Ikkyū
+Miguel de Cervantes
+Epictetus
+Johann Sebastian Bach
+Scheherazade
+Wisława Szymborska
+Arthur Schopenhauer
+Niccolò Paganini
+Li Bai
+George Eliot
+Blaise Pascal
+Fanny Mendelssohn
+Dōgen
+Franz Kafka
+Simone Weil
+Claude Monet
+Sisyphus
+Rumi
+David Hume
+Dmitri Shostakovich
+Alexander Pushkin
+Hannah Arendt
+Camille Claudel
+Huineng
+Oscar Wilde
+Lao Tzu
+Ludwig van Beethoven
+Beatrix Potter
+Søren Kierkegaard
+Rembrandt
+Pygmalion (mythology)
+Samuel Johnson
+Zeno of Citium
+Maurice Ravel
+Sei Shōnagon
+Fyodor Dostoevsky
+Henry David Thoreau
+Frédéric Chopin
+Green Man
+Virginia Woolf
+Voltaire
+Paul Klee
+Linji Yixuan
+Robert Louis Stevenson
+Friedrich Nietzsche
+Giuseppe Verdi
+Philoctetes
+Edward Lear
+Confucius
+Wolfgang Amadeus Mozart
+Jonathan Swift
+Mary Shelley
+Boethius
+Jean Sibelius
+Anansi
+Nikolai Gogol
+Jeremy Bentham
+Georgia O'Keeffe
+George Frideric Handel
+Du Fu
+Walt Whitman
+Plato
+Béla Bartók
+Hans Christian Andersen
+Murasaki Shikibu
+Caravaggio
+Thomas Hardy
+Leonard Cohen
+Lewis Carroll
+Seneca the Younger
+Robert Schumann
+Albrecht Dürer
+William Butler Yeats
+Simone de Beauvoir
+Pyotr Ilyich Tchaikovsky

@@ -1,0 +1,56 @@
+# Author | title (or first line). Texts come from poetrydb.org; anything it lacks is skipped.
+Emily Dickinson | Hope is the thing with feathers
+Percy Bysshe Shelley | Ozymandias
+Emily Dickinson | I'm nobody! Who are you?
+Robert Louis Stevenson | Requiem
+William Shakespeare | Sonnet 18: Shall I compare thee to a summer's day?
+Christina Rossetti | Remember
+William Blake | The Tyger
+Emily Dickinson | Because I could not stop for Death
+Gerard Manley Hopkins | Pied Beauty
+John Keats | On First Looking Into Chapman's Homer
+William Shakespeare | Sonnet 73: That time of year thou mayst in me behold
+George Gordon, Lord Byron | She Walks in Beauty
+Emily Dickinson | A bird came down the walk
+Edward Thomas | Adlestrop
+William Wordsworth | Composed upon Westminster Bridge
+Percy Bysshe Shelley | Music, when Soft Voices Die
+Emily Dickinson | There's a certain slant of light
+Robert Browning | Meeting at Night
+William Shakespeare | Sonnet 116: Let me not to the marriage of true minds
+Lord Alfred Tennyson | The Eagle
+Emily Dickinson | Tell all the truth but tell it slant
+Robert Herrick | To the Virgins, to Make Much of Time
+Christina Rossetti | Up-Hill
+William Blake | A Poison Tree
+James Henry Leigh Hunt | Jenny kiss'd Me
+Emily Dickinson | After great pain a formal feeling comes
+William Shakespeare | Sonnet 29: When, in disgrace with fortune and men's eyes
+Ernest Dowson | Vitae Summa Brevis
+Walter Savage Landor | Dying Speech of an Old Philosopher
+William Wordsworth | My Heart Leaps Up
+Gerard Manley Hopkins | Spring and Fall
+Emily Dickinson | I dwell in Possibility
+William Shakespeare | Sonnet 130: My mistress' eyes are nothing like the sun
+Paul Laurence Dunbar | We Wear the Mask
+William Ernest Henley | Invictus
+Emily Dickinson | The brain is wider than the sky
+John Donne | Death, be not proud
+Robert Burns | A Red, Red Rose
+William Wordsworth | The World Is Too Much with Us
+Emily Dickinson | I taste a liquor never brewed
+Robinson | Richard Cory
+Christina Rossetti | Who Has Seen the Wind?
+William Blake | The Sick Rose
+Emily Dickinson | Success is counted sweetest
+Walt Whitman | A Noiseless Patient Spider
+William Shakespeare | Sonnet 30: When to the sessions of sweet silent thought
+Emma Lazarus | The New Colossus
+Emily Dickinson | I heard a fly buzz when I died
+Percy Bysshe Shelley | To the Moon
+Ben Jonson | Song: To Celia
+Emily Dickinson | A narrow fellow in the grass
+Robert Browning | Home-Thoughts, from Abroad
+John Keats | When I have fears that I may cease to be
+Emily Dickinson | Wild nights! Wild nights!
+William Shakespeare | Sonnet 55: Not marble nor the gilded monuments
