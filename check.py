@@ -4,11 +4,16 @@ import sys, time
 import cast
 
 bad = 0
-for name, url in (cast.CFG["feeds"] | cast.CFG["dev_feeds"]).items():
-    try: n = len(cast.feedparser.parse(cast.get(url).content).entries)
-    except Exception as x: n = 0; print(type(x).__name__, end=" ")
-    bad += not n
-    print("feed", "ok " if n else "BAD", name, n)
+for group in ("feeds", "world_feeds", "dev_feeds", "story_feeds"):
+    for name, urls in cast.CFG[group].items():
+        for url in [urls] if isinstance(urls, str) else urls:
+            es, readable = [], 0
+            try:
+                es = cast.feedparser.parse(cast.get(url).content).entries
+                if es: readable = len(cast.article(es[0].link))
+            except Exception as x: print(type(x).__name__, end=" ")
+            bad += not es
+            print("feed", "ok " if es else "BAD", group, name, len(es), f"newest {es[0].get('published', '?')[:16]}, article {readable} characters" if es else url)
 try: n = len(cast.hacker_news(cast.CFG["hacker_news_points"], 1.5))
 except Exception as x: n = 0; print(type(x).__name__, end=" ")
 bad += not n

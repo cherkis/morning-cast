@@ -1,5 +1,5 @@
 """Makes one Morning Cast episode and updates the podcast feed in ./site."""
-import datetime as dt, difflib, html, json, os, pathlib, random, re, subprocess, tempfile, time, unicodedata
+import datetime as dt, difflib, html, json, os, pathlib, random, re, subprocess, sys, tempfile, time, unicodedata
 from email.utils import format_datetime
 from urllib.parse import quote, urlparse
 from urllib.robotparser import RobotFileParser
@@ -115,9 +115,9 @@ def wishes():
 
 
 # ---------- news ----------
-def headlines(feeds):
-    cutoff, out = time.time() - 36 * 3600, []
-    for name, url in feeds.items():
+def headlines(feeds, hours=36):
+    cutoff, out = time.time() - hours * 3600, []
+    for name, url in [(n, u) for n, us in feeds.items() for u in ([us] if isinstance(us, str) else us)]:
         try:
             for e in feedparser.parse(get(url).content).entries[:25]:
                 t = e.get("published_parsed")
@@ -128,31 +128,31 @@ def headlines(feeds):
     return out
 
 
-def article(url):
+def article(url, size=3500):
     """The article's paragraphs, where the site's robots.txt allows it; otherwise ''."""
     try:
         u = urlparse(url); rp = RobotFileParser()
         rp.parse(get(f"{u.scheme}://{u.netloc}/robots.txt").text.splitlines())
         if not rp.can_fetch(UA["User-Agent"], url): return ""
         ps = BeautifulSoup(get(url).content, "html.parser").select("article p, main p")
-        return "\n".join(p.get_text(" ", strip=True) for p in ps)[:3500]
+        return "\n".join(p.get_text(" ", strip=True) for p in ps)[:size]
     except Exception: return ""
 
 
 def news(used):
     """Returns (paragraphs per item, sources). Falls back to reading summaries as published."""
-    heads = headlines(CFG["feeds"])
+    heads = headlines(CFG["feeds"]) + headlines(CFG["world_feeds"])
     if not heads: raise RuntimeError("no news feed answered")
     try:
         n = CFG["news_items"]
         listing = "\n".join(f"{i}. [{h['source']}] {h['title']}: {h['summary']}" for i, h in enumerate(heads))
-        picks = ask(f"""Choose the {n} most important stories for a short morning news bulletin.
-Prefer events with wide consequences: world affairs, economy, science, health, climate. Take US or other politics only when the outcome affects many people.
-The outlets differ in political outlook. For a political story, choose entries from outlets of different outlooks when more than one covers it.
-Never choose celebrity news, sports, crime stories of local interest, opinion pieces, live blogs or product news.
-If there is a good story from science or exploration, make it the last one. Do not repeat a story already covered unless something major changed.
+        picks = ask(f"""Choose the {n} best stories for a short morning bulletin of science and technology news.
+Look for discoveries, inventions, space, medicine, nature, archaeology, engineering, computing and energy: things that are new, solid and interesting to a curious listener. News from the economy or culture is welcome when it is truly interesting. Spread the subjects.
+Leave politics out: governments, elections, laws, courts, leaders, diplomacy, wars, protests, and technology or science stories that are mainly about any of these. The one exception is an event so large that a listener would be embarrassed not to have heard of it, such as the start or end of a major war or the death of a leading head of state. Most days there is none. Never take more than one, and put it first.
+Never choose celebrity news, sports, crime, opinion pieces, live blogs, stock tips, health advice, product reviews or product promotion.
+Do not repeat a story already covered unless something major changed.
 Already covered: {used['headlines'][-12:]}
-{wishes()}For each story, list the numbers of all entries that cover it, best first, at most two.
+{wishes()}For each story, list the numbers of all entries that cover it, best first, at most two, from different outlets if possible.
 Answer as JSON: [{{"headline": "...", "entries": [3, 17]}}]
 
 {listing}""", best=True)[:n]
@@ -166,9 +166,10 @@ Answer as JSON: [{{"headline": "...", "entries": [3, 17]}}]
         material = "\n\n".join(packs)
         draft = ask(f"""Write the news part of a morning radio show, one item per story, in the order given, 60 to 100 words each.
 Tell what happened, who says so, and what is confirmed or disputed. Then stop.
-Be politically neutral: use plain words that neither side would object to, attribute every claim that is contested, and where sources differ, give both accounts equal room. Do not adopt any outlet's framing or loaded terms.
+Explain a technical idea in one plain phrase if a listener would need it. Say how early or small a study is when the source says so, and never promise a cure or a breakthrough the source does not.
+If an item touches on politics, be neutral: use plain words that neither side would object to and attribute every contested claim.
 Do not explain why a story matters, do not analyse, do not predict, do not add a moral or a "what to watch".
-The tone is that of a well-read friend. At most one line in the whole bulletin may be dryly witty, and never in a story where people are hurt, hungry or afraid.
+The tone is that of a well-read friend. One or two lines in the whole bulletin should be dryly witty, never in a story where people are hurt, hungry or afraid.
 {VOICE_RULES}
 Answer as JSON: ["item one", "item two"]
 
@@ -189,7 +190,7 @@ SOURCES
         return items, [e for _, es in src for e in es]
     except Exception as x:
         print("  news read as published, no writer available:", x)
-        top = [next((h for h in heads if h["source"] == name), None) for name in CFG["feeds"]]
+        top = [next((h for h in heads if h["source"] == name), None) for name in CFG["feeds"] | CFG["world_feeds"]]
         top = [h for h in top if h][:5]
         return [f"From {h['source']}. {h['title']}. {h['summary']}" for h in top], top
 
@@ -261,17 +262,33 @@ def topics():
     return [([x.strip() for x in l.split("|")] + ["", ""])[:3] for l in lines("topics.txt")]
 
 
-def pick_topic(used, day):
-    left = [t for t in topics() if t[0] not in used["stories"]]
-    if not left: used["stories"].clear(); left = topics()
+def candidates(used, day):
+    """What the story could be about: today's anniversaries, fresh magazine stories, and the next subjects on our own list."""
+    out, done = [], {plain(x) for x in used["stories"]}
     try:
-        for kind in ("births", "deaths"):
-            ev = get(f"{WIKI}/api/rest_v1/feed/onthisday/{kind}/{day:%m/%d}").json()[kind]
-            names = {plain(p["titles"]["normalized"]) for e in ev for p in e.get("pages", [])[:1]}
-            for t in left:
-                if plain(t[0]) in names: return t, f"Today is the anniversary of this person's {kind[:-1]}. Mention it."
+        days = get(f"{WIKI}/api/rest_v1/feed/onthisday/all/{day:%m/%d}").json()
+        for kind in ("events", "births", "deaths"):
+            for e in days.get(kind, []):
+                pages = [p["titles"]["normalized"] for p in e.get("pages", []) if not p["titles"]["normalized"].isdigit()][:4 if kind == "events" else 1]
+                if not pages or not e.get("year") or plain(pages[0]) in done: continue
+                out.append({"kind": "day", "pages": pages, "text": f"{kind[:-1]}, {e['year']}, {day.year - e['year']} years ago: {e['text'][:230]}"})
     except Exception as x: print("  anniversaries skipped:", type(x).__name__)
-    return left[0], ""
+    for h in headlines(CFG["story_feeds"], 21 * 24):
+        if plain(h["title"]) not in done: out.append({"kind": "magazine", "head": h, "text": f"story in {h['source']}: {h['title']}. {h['summary']}"})
+    ours = [t for t in topics() if plain(t[0]) not in done]
+    if len(ours) < 5: used["stories"] = used["stories"][-30:]; ours = topics()
+    return out + [{"kind": "ours", "topic": t, "text": f"from our own list: {t[0]}"} for t in ours[:10]]
+
+
+def gather(c, page=""):
+    """(subject, sources and texts) for a candidate."""
+    if c["kind"] == "ours": return c["topic"][0], library(c["topic"])
+    if c["kind"] == "day":
+        page = page if page in c["pages"] else c["pages"][0]
+        return page, library([page, "", ""])
+    text = article(c["head"]["url"], 12000)
+    if len(text) < 1500: raise ValueError("its page could not be read")
+    return c["head"]["title"], [(c["head"], text)]
 
 
 def source_page(page):
@@ -330,31 +347,73 @@ def library(topic):
 
 
 def story(used, day):
-    topic, note = pick_topic(used, day)
-    try: shelf = library(topic)
-    except Exception as x:
-        print("  topic skipped:", topic[0], x); used["stories"].append(topic[0])
-        topic, note = pick_topic(used, day); shelf = library(topic)
-    material = "\n\n".join(f"### {s['source']}: {s['title']}\n{text}" for s, text in shelf)
-    r = ask(f"""Write the story part of a morning radio show in the spirit of an old-fashioned literary almanac: {"120 to 200" if len(material) < 3000 else "280 to 380"} words about {topic[0]}.
-{note}{wishes()}
-Do not summarise a life or a book. Choose one scene, one oddity or one idea, tell it well, and let it end on a quiet thought, not a lesson.
-If it is a legend, or historians doubt it, say so gracefully. If it is a Zen koan, retell it, say a little about the teacher if the material does, and do not explain it.
-No padding: every sentence tells something. Never comment on what the record leaves out, and use at most one simile. If the material on one scene is thin, tell a second.
+    """Returns (on-this-day lines, story paragraphs, sources, what the day is about)."""
+    cs = candidates(used, day)
+    kinds = used.setdefault("story_kinds", [])
+    turn = "This week has had enough anniversaries: choose all four from our own list." if len(kinds) >= 5 and "ours" not in kinds[-5:] else \
+           "Prefer today's anniversaries, above all round ones such as 50, 100 or 200 years, if the tale is good. A magazine story or a subject from our own list may win if it is clearly better."
+    listing = "\n".join(f"{i}. {c['text']}" + (f" {{articles: {'; '.join(c['pages'])}}}" if len(c.get("pages", [])) > 1 else "") for i, c in enumerate(cs))
+    r = ask(f"""A morning radio show in the spirit of an old-fashioned literary almanac tells one true story or legend a day, chosen so that the listener can retell it at lunch or at work. Today is {day:%B} {day.day}.
+Choose the four entries most likely to hold such a story: a surprise that fits in one sentence, one scene with a person, a place and a decision, and a line or a number that is easy to remember.
+Favour writers, artists, composers, philosophers, scientists, inventors, explorers, legends and odd episodes of history. {turn}
+No politics of today, no sports, no celebrities of today, no atrocities, disasters or murders.
+Told lately: {used['stories'][-12:]}
+{wishes()}Then choose three other entries of the kind event, birth or death for one-sentence mentions on the air, varied and interesting, from the arts, science, invention or daily life, with the same limits.
+Answer as JSON. "article" is the title of the listed article the tale is most likely in, if several are listed: [{{"stories": [{{"entry": 12, "article": "..."}}], "mentions": [3, 40, 77]}}]
+
+{listing}""", best=True)[0]
+    shelves = []
+    for p in r["stories"][:4]:
+        try:
+            c = cs[int(p["entry"])]; name, shelf = gather(c, p.get("article", ""))
+            shelves.append((name, c, shelf)); print(f"  candidate: {name} ({c['kind']})")
+        except Exception as x: print("  candidate skipped:", p, x)
+        if len(shelves) == 3: break
+    if not shelves:
+        c = next(c for c in cs if c["kind"] == "ours"); shelves = [(*[c["topic"][0]], c, library(c["topic"]))]
+    also = [cs[i] for i in r.get("mentions", []) if isinstance(i, int) and 0 <= i < len(cs) and cs[i]["kind"] == "day" and cs[i]["pages"][0] not in [n for n, _, _ in shelves]][:3]
+    material = "\n\n".join(f"##### CANDIDATE {i}: {name}. {c['text'] if c['kind'] == 'day' else ''}\n" + "\n\n".join(f"### {s['source']}: {s['title']}\n{t}" for s, t in shelf)
+                           for i, (name, c, shelf) in enumerate(shelves))
+    r = ask(f"""Write the story part of a morning radio show in the spirit of an old-fashioned literary almanac. Today is {day:%B} {day.day}, {day.year}.
+Of the candidates below, take the one whose material holds the best tale to retell at lunch: a surprise, one scene, a line or a number that is easy to remember. Tell only that one, in 180 to 250 words, or 120 to 180 if the material is short.
+Do not summarise a life or a book. Set the scene quickly, tell it in order, keep the best fact or line for the end, and stop there: no moral, no reflection, no summing up. The last sentence must be a concrete fact, an action or a quotation from the material.
+If the candidate is tied to today's date, say so early, with the number of years if it is a round one.
+If it is a legend, or historians doubt it, say so gracefully. If it is a Zen koan, retell it, say a little about the teacher if the material does, and do not explain it. If the material is a magazine article, name the magazine once.
+No padding: every sentence tells something. Never comment on what the record leaves out, and use at most one simile.
 Old books can be out of date or unkind: where the material disagrees, trust the newer source, and leave out prejudice.
-Classy, dry humor is welcome, once or twice, never at the expense of someone's suffering. Say in your own words what the material says.
+Classy, dry humor is welcome in two places, never at the expense of someone's suffering. Say in your own words what the material says.
+Also write the mentions listed under ON THIS DAY, one short spoken sentence each, using only what is given there. The first begins "On this day in". They must stand on their own and must not explain why anything matters.
+{wishes()}
 {VOICE_RULES}
-Answer as JSON, a list of paragraphs: ["first", "second"]
+Answer as JSON: [{{"candidate": 0, "paragraphs": ["first", "second"], "on_this_day": ["one", "two", "three"]}}]
 
 STYLE SAMPLE, for tone only; do not reuse its content or jokes
 {(DATA / 'style.txt').read_text()}
 
+ON THIS DAY
+{chr(10).join(c['text'] for c in also) or 'nothing today; answer with an empty list'}
+
 MATERIAL
-{material}""", best=True)
-    paras = [p.strip() for p in r if isinstance(p, str) and p.strip()]
+{material}""", best=True)[0]
+    name, c, shelf = shelves[int(r["candidate"])]
+    paras = [p.strip() for p in r["paragraphs"] if isinstance(p, str) and p.strip()]
     if not paras: raise ValueError("empty story")
-    used["stories"].append(topic[0])
-    return paras, [s for s, _ in shelf]
+    try:
+        checked = ask(f"""Check this radio story against its sources. Correct any statement the sources do not support, or remove it, and remove a closing sentence that only reflects or sums up. Change nothing else.
+Answer as JSON, a list of paragraphs: ["first", "second"]
+
+STORY
+{json.dumps(paras, ensure_ascii=False)}
+
+SOURCES
+{c['text']}
+{chr(10).join(t for _, t in shelf)}""")
+        checked = [p.strip() for p in checked if isinstance(p, str) and p.strip()]
+        if sum(map(len, checked)) > .6 * sum(map(len, paras)): paras = checked
+    except Exception as x: print("  story not checked:", x)
+    used["stories"].append(name); used["story_kinds"] = (kinds + [c["kind"]])[-10:]
+    mentions = [m.strip() for m in r.get("on_this_day", []) if isinstance(m, str) and m.strip()][:len(also)]
+    return mentions, paras, [s for s, _ in shelf], [name] + [c["text"] for c in cs if c["kind"] == "day" and "event" not in c["text"][:6]]
 
 
 # ---------- the poem ----------
@@ -416,12 +475,22 @@ def build_poems(used):
     return have
 
 
-def poem(used, day):
+def poem(used, day, about):
     all_ = build_poems(used)
     pool = [p for p in all_ if p["title"] not in used["poems"] and (p["title"] != "The Oxen" or (day.month, day.day) == (12, 24))]
     if not pool: used["poems"].clear(); pool = [p for p in all_ if p["title"] != "The Oxen"] or all_
-    last = next((p["author"] for p in all_ if used["poems"] and p["title"] == used["poems"][-1]), "")
-    p = next((p for p in pool if p["author"] != last), pool[0])  # not the same poet two days running
+    lately = {p["author"] for p in all_ if p["title"] in used["poems"][-10:]}
+    pool = [p for p in pool if p["author"] not in lately] or pool  # no poet more than once in ten days
+    born = [p for p in pool if any(plain(p["author"]) in plain(x) for x in about[1:])]  # a poet whose anniversary it is
+    p = (born or pool)[0]
+    try:
+        some = (born or pool)[:60]
+        n = ask(f"""Choose the poem that best suits a morning radio show on {day:%A}, {day:%B} {day.day}: by season, holiday or mood, or by a link to today's story about {about[0] if about else 'nothing in particular'}. Do not choose one that clearly belongs to another season or holiday.
+Answer as JSON with its number only: [7]
+
+""" + "\n".join(f"{i}. {q['title']}, by {q['author']}: {' / '.join([l for l in q['lines'] if l][:3])}" for i, q in enumerate(some)))[0]
+        if isinstance(n, int) and 0 <= n < len(some): p = some[n]
+    except Exception as x: print("  poem taken in order:", type(x).__name__)
     used["poems"].append(p["title"])
     title = p["title"]
     first = next(l for l in p["lines"] if l)
@@ -449,7 +518,7 @@ def feed(eps):
     print("feed:", f"{base}/feed.xml")
 
 
-def main():
+def main(trial=False):
     now = dt.datetime.now(ZoneInfo(CFG["timezone"])); day = now.date()
     used = load("used.json")
     SITE.mkdir(exist_ok=True)
@@ -463,18 +532,23 @@ def main():
         item, src = dev_news(used, day)
         if item: seq += [("say", H, "And one from the world of software."), ("pause", .4), ("say", H, item), ("pause", .9)]; sources += src
     except Exception as x: print("  software news skipped:", type(x).__name__, x)
-    print("story")
+    print("story"); about = []
     try:
-        paras, src = story(used, day)
+        mentions, paras, src, about = story(used, day)
         seq += [("say", H, "That is the news. Let us go somewhere quieter."), ("music", "mid")]
+        for m in mentions: seq += [("say", H, m), ("pause", .5)]
+        if mentions: seq.append(("pause", .7))
         seq += [("say", H, p) for p in paras]; sources += src
     except Exception as x: 
         print("::warning::No writer answered, so there is no story today:", x)
         seq.append(("say", H, "There is no story today, because the writer did not answer. The log on GitHub says why."))
-    print("poem"); intro, p = poem(used, day)
+    print("poem"); intro, p = poem(used, day, about)
     seq += [("music", "short"), ("say", H, intro), ("pause", 1)]
     for l in p["lines"]: seq.append(("verse", P, l) if l else ("pause", .8))
     seq += [("pause", 1.8), ("say", H, f"{p['author']}. That is your morning. Go gently."), ("music", "outro")]
+    if trial:
+        print("\n\n".join(["=== SCRIPT"] + [s[2] for s in seq if s[0] in ("say", "verse")] + ["=== SOURCES"] + [f"{s['source']}: {s['title']} {s['url']}" for s in sources]))
+        print(f"Copilot AI credits used: {sum(CREDITS):.1f}"); return
     import voice
     print("voice"); name = f"{day:%Y-%m-%d}.mp3"
     seconds = voice.record(seq, SITE / name, f"{CFG['title']}, {spoken}", CFG)
@@ -492,4 +566,4 @@ def main():
     if CREDITS: print(f"Copilot AI credits used today: {sum(CREDITS):.1f}")
 
 
-if __name__ == "__main__": main()
+if __name__ == "__main__": main(trial="--trial" in sys.argv)

@@ -12,16 +12,39 @@
     "gemini-3.5-flash-lite"
   ],
   "feeds": {
-    "The Wall Street Journal": "https://feeds.content.dowjones.io/public/rss/RSSWorldNews",
-    "The Christian Science Monitor": "https://rss.csmonitor.com/feeds/world",
-    "The Hill": "https://thehill.com/homenews/feed/",
-    "Financial Times": "https://www.ft.com/world?format=rss",
-    "CNBC": "https://www.cnbc.com/id/100727362/device/rss/rss.html",
-    "BBC": "https://feeds.bbci.co.uk/news/world/rss.xml",
-    "Fox News": "https://moxie.foxnews.com/google-publisher/world.xml",
-    "Washington Examiner": "https://www.washingtonexaminer.com/section/world/feed",
     "ScienceDaily": "https://www.sciencedaily.com/rss/top/science.xml",
-    "NASA": "https://www.nasa.gov/news-release/feed/"
+    "NASA": "https://www.nasa.gov/news-release/feed/",
+    "Quanta Magazine": "https://www.quantamagazine.org/feed/",
+    "BBC": [
+      "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml",
+      "https://feeds.bbci.co.uk/news/technology/rss.xml"
+    ],
+    "The Wall Street Journal": "https://feeds.content.dowjones.io/public/rss/RSSWSJD",
+    "Financial Times": [
+      "https://www.ft.com/technology?format=rss",
+      "https://www.ft.com/science?format=rss"
+    ],
+    "CNBC": "https://www.cnbc.com/id/19854910/device/rss/rss.html",
+    "The Christian Science Monitor": "https://rss.csmonitor.com/feeds/science",
+    "Fox News": [
+      "https://moxie.foxnews.com/google-publisher/science.xml",
+      "https://moxie.foxnews.com/google-publisher/tech.xml"
+    ],
+    "Wired": [
+      "https://www.wired.com/feed/category/science/latest/rss",
+      "https://www.wired.com/feed/category/backchannel/latest/rss"
+    ]
+  },
+  "world_feeds": {
+    "The Wall Street Journal": "https://feeds.content.dowjones.io/public/rss/RSSWorldNews",
+    "Financial Times": "https://www.ft.com/world?format=rss",
+    "BBC": "https://feeds.bbci.co.uk/news/world/rss.xml",
+    "Fox News": "https://moxie.foxnews.com/google-publisher/world.xml"
+  },
+  "story_feeds": {
+    "Smithsonian Magazine": "https://www.smithsonianmag.com/rss/history/",
+    "Quanta Magazine": "https://www.quantamagazine.org/feed/",
+    "The Public Domain Review": "https://publicdomainreview.org/rss.xml"
   },
   "dev_feeds": {
     "InfoQ": "https://feed.infoq.com/development/news/"

@@ -42,11 +42,15 @@ def dev_sites(known):
     return [(s, c) for s, c in n.most_common(40) if c >= 3 and s not in known and not any(s == x or s.endswith("." + x) for x in NOT_A_SOURCE)]
 
 
+def in_use():
+    return [u for g in ("feeds", "world_feeds", "dev_feeds", "story_feeds") for us in cast.CFG[g].values() for u in ([us] if isinstance(us, str) else us)]
+
+
 def suggestions(before):
-    feeds = list(cast.CFG["feeds"])
+    feeds = list(cast.CFG["feeds"] | cast.CFG["story_feeds"])
     return {
-        "news": cast.ask(f"""Suggest eight English-language news outlets for a short, politically balanced morning bulletin of important news: world affairs, economy, science.
-It now uses {feeds}. Suggest reputable outlets of varied outlook, some left of centre, some centre, some right of centre, that report facts and offer a public RSS feed. No Al Jazeera, BBC, NPR or Guardian, no tabloids, no aggregators, nothing that is mainly opinion or commentary.
+        "news": cast.ask(f"""Suggest eight English-language news outlets for a short morning bulletin of science and technology news.
+It now uses {feeds}. Suggest reputable outlets, of varied political outlook where they have one, that report discoveries, inventions, space, medicine, nature and engineering, stick to facts and offer a public RSS feed. No Al Jazeera, BBC, NPR or Guardian, no tabloids, no aggregators, nothing that is mainly opinion or commentary.
 Leave out everything named here: {before}
 Answer as JSON: [{{"name": "...", "homepage": "https://...", "feed": "the RSS address, if you know it", "leaning": "centre-right", "known_for": "at most twelve words"}}]""", best=True),
         "story": cast.ask(f"""Suggest twelve subjects for a five-minute literary almanac: writers, artists, legends, Zen teachers, philosophers, classical musicians, from many countries and centuries. Each needs a good anecdote and an English Wikipedia article.
@@ -64,13 +68,13 @@ def main(publish):
     if publish:
         r = requests.get(f"{API}/issues", headers=AUTH, params={"labels": LABEL, "state": "all", "per_page": 12}, timeout=25); r.raise_for_status()
         before = "\n".join(i["body"] or "" for i in r.json())[:20000]
-    out, known = {k: [] for k in ("news", "dev", "story", "poem")}, {site(u) for u in (cast.CFG["feeds"] | cast.CFG["dev_feeds"]).values()}
+    out, known = {k: [] for k in ("news", "dev", "story", "poem")}, {site(u) for u in in_use()}
     ideas = suggestions(before)
     note = lambda ok: "" if ok else " Only headlines and summaries can be read, not the articles."
     for x in ideas["news"]:
         f = working_feed(x["homepage"], x.get("feed", ""))
         print("news", x["name"], f)
-        if f and f[0] not in cast.CFG["feeds"].values(): out["news"].append(f"**{clean(x['name'])}**, {clean(x['leaning'], 30)}: {clean(x['known_for'])}.{note(f[1])} [feed]({f[0]})")
+        if f and f[0] not in in_use(): out["news"].append(f"**{clean(x['name'])}**, {clean(x['leaning'], 30)}: {clean(x['known_for'])}.{note(f[1])} [feed]({f[0]})")
     try:
         for s, c in dev_sites(known):
             if len(out["dev"]) == 4: break

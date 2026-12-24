@@ -1,8 +1,8 @@
 # Morning Cast
 
-A short podcast to wake up to: a few important news stories, a story from the arts or philosophy, and a poem. A new episode comes out every morning at about 5 AM Phoenix time and runs about six minutes.
+A short podcast to wake up to: a few stories from science and technology, a tale worth retelling, and a poem. A new episode comes out every morning at about 5 AM Phoenix time and runs about six minutes.
 
-No celebrity gossip and no sports.
+No politics unless it is too big to leave out, no celebrity gossip and no sports.
 
 ## How to listen
 
@@ -19,9 +19,9 @@ It is free, and you need no account.
 
 ## What goes into an episode
 
-- **News:** The Wall Street Journal, The Christian Science Monitor, The Hill, Financial Times, CNBC, BBC, Fox News, Washington Examiner, ScienceDaily and NASA. The outlets were chosen to span political outlooks, and the script is written to be neutral. Each episode's notes link its sources.
+- **News:** science and technology from ScienceDaily, NASA, Quanta Magazine, BBC, The Wall Street Journal, Financial Times, CNBC, The Christian Science Monitor, Fox News and Wired. Each episode's notes link its sources.
 - **Software news:** one item, at most three times a week and only when something is worth telling, found through Hacker News and InfoQ.
-- **The story:** Wikipedia, the Stanford Encyclopedia of Philosophy, and old books on Wikisource, among them *The Gateless Gate*, Lafcadio Hearn's *Kwaidan*, Diogenes Laertius, Vasari and the 1911 *Encyclopaedia Britannica*.
+- **On this day and the story:** a few anniversaries, then one tale, often tied to the date. They come from Wikipedia, the Stanford Encyclopedia of Philosophy, Smithsonian Magazine, Quanta Magazine, The Public Domain Review, and old books on Wikisource, among them *The Gateless Gate*, Lafcadio Hearn's *Kwaidan*, Diogenes Laertius, Vasari and the 1911 *Encyclopaedia Britannica*.
 - **The poem:** poems out of copyright, from PoetryDB and Wikisource.
 
 ## How it is made

@@ -5,18 +5,28 @@ on:
       first:
         description: Number of the first story subject to check
         default: "0"
+      script:
+        description: Also write a trial script to the log, without publishing it
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - run: pip install -q requests feedparser beautifulsoup4
-      - run: python -u check.py "$FIRST"
+      - if: ${{ !inputs.script }}
+        run: python -u check.py "$FIRST"
         env:
           FIRST: ${{ inputs.first }}
+      - if: inputs.script
+        run: npm install -g @github/copilot@1.0.129 && python -u cast.py --trial || echo "::warning::the trial script failed"
+        env:
+          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN }}
+          LISTENER_NOTES: ${{ secrets.LISTENER_NOTES }}
