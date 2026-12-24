@@ -37,8 +37,10 @@ def get(url, **kw):
 # ---------- writing ----------
 def parse(text):
     """The JSON list in a model's answer, even if it is wrapped in a code fence or a sentence."""
-    i, j = text.find("["), text.rfind("]")
-    out = json.loads(text[i:j + 1])
+    out, i = None, text.find("[")
+    while i >= 0 and out is None:  # the first list that reads as one; anything after it is ignored
+        try: out = json.JSONDecoder().raw_decode(text, i)[0]
+        except ValueError: i = text.find("[", i + 1)
     if not isinstance(out, list) or not out: raise ValueError("no list in the answer")
     return out
 
@@ -88,7 +90,7 @@ CREDITS, DOWN = [], set()
 
 def ask(prompt, best=False):
     """Copilot first (the first model in settings.json that the plan offers, then Copilot's own choice), then Gemini if a key is set. A writer that fails is not tried again today."""
-    err = "neither COPILOT_GITHUB_TOKEN nor GEMINI_API_KEY is set"
+    garbled, err = False, "neither COPILOT_GITHUB_TOKEN nor GEMINI_API_KEY is set"
     for name, writer, secret, tries in (("Copilot", copilot, "COPILOT_GITHUB_TOKEN", CFG["copilot_writers"] * best + ["auto", "auto"]), ("Gemini", gemini, "GEMINI_API_KEY", [""])):
         if not os.environ.get(secret) or name in DOWN: continue
         for model in tries:
@@ -97,8 +99,9 @@ def ask(prompt, best=False):
                 out = writer(prompt, model); return out
             except (RuntimeError, ValueError, OSError, subprocess.TimeoutExpired) as e:
                 err = str(e)[:300]; print(f"  {name} {model} failed:", err)
+                garbled = isinstance(e, ValueError)
                 if "not available" in err: DOWN.add(model)
-        DOWN.add(name)
+        if not garbled: DOWN.add(name)  # an answer that could not be read says nothing about the next one
     raise RuntimeError(err)
 
 
@@ -115,11 +118,11 @@ def wishes():
 
 
 # ---------- news ----------
-def headlines(feeds, hours=36):
+def headlines(feeds, hours=36, most=25):
     cutoff, out = time.time() - hours * 3600, []
     for name, url in [(n, u) for n, us in feeds.items() for u in ([us] if isinstance(us, str) else us)]:
         try:
-            for e in feedparser.parse(get(url).content).entries[:25]:
+            for e in feedparser.parse(get(url).content).entries[:most]:
                 t = e.get("published_parsed")
                 if t and time.mktime(t) < cutoff: continue
                 text = BeautifulSoup(e.get("summary", ""), "html.parser").get_text(" ", strip=True)
@@ -134,14 +137,15 @@ def article(url, size=3500):
         u = urlparse(url); rp = RobotFileParser()
         rp.parse(get(f"{u.scheme}://{u.netloc}/robots.txt").text.splitlines())
         if not rp.can_fetch(UA["User-Agent"], url): return ""
-        ps = BeautifulSoup(get(url).content, "html.parser").select("article p, main p")
+        page = BeautifulSoup(get(url).content, "html.parser")
+        ps = page.select("article p, main p") or page.select("p")
         return "\n".join(p.get_text(" ", strip=True) for p in ps)[:size]
     except Exception: return ""
 
 
 def news(used):
     """Returns (paragraphs per item, sources). Falls back to reading summaries as published."""
-    heads = headlines(CFG["feeds"]) + headlines(CFG["world_feeds"])
+    heads = headlines(CFG["feeds"]) + headlines(CFG["world_feeds"], most=12)
     if not heads: raise RuntimeError("no news feed answered")
     try:
         n = CFG["news_items"]
@@ -269,9 +273,9 @@ def candidates(used, day):
         days = get(f"{WIKI}/api/rest_v1/feed/onthisday/all/{day:%m/%d}").json()
         for kind in ("events", "births", "deaths"):
             for e in days.get(kind, []):
-                pages = [p["titles"]["normalized"] for p in e.get("pages", []) if not p["titles"]["normalized"].isdigit()][:4 if kind == "events" else 1]
+                pages = [p["titles"]["normalized"] for p in e.get("pages", []) if not p["titles"]["normalized"].isdigit()][:3 if kind == "events" else 1]
                 if not pages or not e.get("year") or plain(pages[0]) in done: continue
-                out.append({"kind": "day", "pages": pages, "text": f"{kind[:-1]}, {e['year']}, {day.year - e['year']} years ago: {e['text'][:230]}"})
+                out.append({"kind": "day", "pages": pages, "text": f"{kind[:-1]}, {e['year']}, {day.year - e['year']} years ago: {e['text'][:230 if kind == 'events' else 110]}"})
     except Exception as x: print("  anniversaries skipped:", type(x).__name__)
     for h in headlines(CFG["story_feeds"], 21 * 24):
         if plain(h["title"]) not in done: out.append({"kind": "magazine", "head": h, "text": f"story in {h['source']}: {h['title']}. {h['summary']}"})

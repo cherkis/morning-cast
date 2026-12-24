@@ -25,7 +25,6 @@
       "https://www.ft.com/science?format=rss"
     ],
     "CNBC": "https://www.cnbc.com/id/19854910/device/rss/rss.html",
-    "The Christian Science Monitor": "https://rss.csmonitor.com/feeds/science",
     "Fox News": [
       "https://moxie.foxnews.com/google-publisher/science.xml",
       "https://moxie.foxnews.com/google-publisher/tech.xml"
@@ -59,6 +58,6 @@
   },
   "copilot_writers": [
     "gpt-6.1-terra",
-    "gpt-5.6-terra"
+    "gpt-6.1-terra"
   ]
 }
