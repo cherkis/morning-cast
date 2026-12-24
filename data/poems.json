@@ -287,6 +287,28 @@
   ]
  },
  {
+  "author": "George Herbert",
+  "title": "Virtue",
+  "lines": [
+   "SWeet day, so cool, so calm, so bright,",
+   "The bridall of the earth and skie:",
+   "The dew shall weep thy fall to night;",
+   "For thou must die.",
+   "Sweet rose, whose hue angrie and brave",
+   "Bids the rash gazer wipe his eye:",
+   "Thy root is ever in its grave,",
+   "And thou must die.",
+   "Sweet spring, full of sweet dayes and roses,",
+   "A box where sweets compacted lie;",
+   "My musick shows ye have your closes,",
+   "And all must die.",
+   "Onely a sweet and vertuous soul,",
+   "Like season'd timber, never gives;",
+   "But though the whole world turn to coal,",
+   "Then chiefly lives."
+  ]
+ },
+ {
   "author": "Edward Thomas",
   "title": "Adlestrop",
   "lines": [
@@ -337,6 +359,36 @@
   ]
  },
  {
+  "author": "William Blake",
+  "title": "The Fly",
+  "lines": [
+   "Little Fly,",
+   "Thy summer's play",
+   "My thoughtless hand",
+   "Has brushed away.",
+   "",
+   "Am not I",
+   "A fly like thee?",
+   "Or art not thou",
+   "A man like me?",
+   "",
+   "For I dance",
+   "And drink, and sing,",
+   "Till some blind hand",
+   "Shall brush my wing.",
+   "",
+   "If thought is life",
+   "And strength and breath",
+   "And the want",
+   "Of thought is death;",
+   "",
+   "Then am I",
+   "A happy fly,",
+   "If I live,",
+   "Or if I die."
+  ]
+ },
+ {
   "author": "William Shakespeare",
   "title": "Sonnet 116: Let me not to the marriage of true minds",
   "lines": [
@@ -354,6 +406,32 @@
    "But bears it out even to the edge of doom.",
    "If this be error and upon me prov'd,",
    "I never writ, nor no man ever lov'd."
+  ]
+ },
+ {
+  "author": "Thomas Campion",
+  "title": "There Is a Garden in Her Face",
+  "lines": [
+   "There is a garden in her face",
+   "Where roses and white lilies grow;",
+   "A heav'nly paradise is that place",
+   "Wherein all pleasant fruits do flow.",
+   "There cherries grow which none may buy",
+   "Till \"Cherry-ripe\" themselves do cry.",
+   "",
+   "Those cherries fairly do enclose",
+   "Of orient pearl a double row,",
+   "Which when her lovely laughter shows,",
+   "They look like rose-buds filled with snow;",
+   "Yet them nor peer nor prince can buy,",
+   "Till \"Cherry-ripe\" themselves do cry.",
+   "",
+   "Her eyes like angels watch them still;",
+   "Her brows like bended bows do stand,",
+   "Threat'ning with piercing frowns to kill",
+   "All that attempt, with eye or hand",
+   "Those sacred cherries to come nigh",
+   "Till \"Cherry-ripe\" themselves do cry."
   ]
  },
  {
@@ -514,6 +592,67 @@
    "And saints to windows run,",
    "To see the little tippler",
    "Leaning against the sun!"
+  ]
+ },
+ {
+  "author": "John Donne",
+  "title": "The Sun Rising",
+  "lines": [
+   "BUSY old fool, unruly Sun,",
+   "Why dost thou thus,",
+   "Through windows, and through curtains, call on us?",
+   "Must to thy motions lovers' seasons run?",
+   "Saucy pedantic wretch, go chide",
+   "Late school-boys and sour prentices,",
+   "Go tell court-huntsmen that the king will ride,",
+   "Call country ants to harvest offices;",
+   "Love, all alike, no season knows nor clime,",
+   "Nor hours, days, months, which are the rags of time.",
+   "",
+   "Thy beams so reverend, and strong",
+   "Why shouldst thou think?",
+   "I could eclipse and cloud them with a wink,",
+   "But that I would not lose her sight so long.",
+   "If her eyes have not blinded thine,",
+   "Look, and to-morrow late tell me,",
+   "Whether both th' Indias of spice and mine",
+   "Be where thou left'st them, or lie here with me.",
+   "Ask for those kings whom thou saw'st yesterday,",
+   "And thou shalt hear, \"All here in one bed lay.\"",
+   "",
+   "She's all states, and all princes I;",
+   "Nothing else is;",
+   "Princes do but play us; compared to this,",
+   "All honour's mimic, all wealth alchemy.",
+   "Thou, Sun, art half as happy as we,",
+   "In that the world's contracted thus;",
+   "Thine age asks ease, and since thy duties be",
+   "To warm the world, that's done in warming us.",
+   "Shine here to us, and thou art everywhere;",
+   "This bed thy center is, these walls thy sphere."
+  ]
+ },
+ {
+  "author": "Langston Hughes",
+  "title": "The Negro Speaks of Rivers",
+  "lines": [
+   "I’ve known rivers:",
+   "I’ve known rivers ancient as the world and older than the",
+   "flow of human blood in human veins.",
+   "",
+   "My soul has grown deep like the rivers.",
+   "",
+   "I bathed in the Euphrates when dawns were young.",
+   "I built my hut near the Congo and it lulled me to sleep.",
+   "I looked upon the Nile and raised the pyramids above it.",
+   "I heard the singing of the Mississippi when Abe Lincoln",
+   "went down to New Orleans, and I’ve seen its muddy",
+   "bosom turn all golden in the sunset.",
+   "",
+   "I’ve known rivers:",
+   "Ancient, dusky rivers.",
+   "",
+   "My soul has grown deep like the rivers."
   ]
  },
  {
@@ -1290,6 +1429,35 @@
   ]
  },
  {
+  "author": "Robert Frost",
+  "title": "The Road Not Taken",
+  "lines": [
+   "Two roads diverged in a yellow wood,",
+   "And sorry I could not travel both",
+   "And be one traveler, long I stood",
+   "And looked down one as far as I could",
+   "To where it bent in the undergrowth;",
+   "",
+   "Then took the other, as just as fair,",
+   "And having perhaps the better claim,",
+   "Because it was grassy and wanted wear;",
+   "Though as for that the passing there",
+   "Had worn them really about the same,",
+   "",
+   "And both that morning equally lay",
+   "In leaves no step had trodden black.",
+   "Oh, I kept the first for another day!",
+   "Yet knowing how way leads on to way,",
+   "I doubted if I should ever come back.",
+   "",
+   "I shall be telling this with a sigh",
+   "Somewhere ages and ages hence:",
+   "Two roads diverged in a wood, and I—",
+   "I took the one less travelled by,",
+   "And that has made all the difference."
+  ]
+ },
+ {
   "author": "William Shakespeare",
   "title": "Sonnet 98: From you have I been absent in the spring",
   "lines": [
@@ -1434,6 +1602,26 @@
    "The \"tune is in the tree,\"",
    "The sceptic showeth me;",
    "\"No, sir! In thee!\""
+  ]
+ },
+ {
+  "author": "Claude McKay",
+  "title": "If We Must Die",
+  "lines": [
+   "If we must die, let it not be like hogs",
+   "Hunted and penned in an inglorious spot,",
+   "While round us bark the mad and hungry dogs,",
+   "Making their mock at our accursèd lot.",
+   "If we must die, O let us nobly die,",
+   "So that our precious blood may not be shed",
+   "In vain; then even the monsters we defy",
+   "Shall be constrained to honor us though dead!",
+   "O kinsmen! we must meet the common foe!",
+   "Though far outnumbered let us show us brave,",
+   "And for their thousand blows deal one death-blow!",
+   "What though before us lies the open grave?",
+   "Like men we'll face the murderous, cowardly pack,",
+   "Pressed to the wall, dying, but fighting back!"
   ]
  },
  {
@@ -1737,6 +1925,26 @@
    "When all the sky is clear and blue,",
    "And I should like so much to play,",
    "To have to go to bed by day?"
+  ]
+ },
+ {
+  "author": "William Butler Yeats",
+  "title": "The Wild Swans at Coole",
+  "lines": [
+   "I would be ignorant as the dawn",
+   "That has looked down",
+   "On that old queen measuring a town",
+   "With the pin of a brooch,",
+   "Or on the withered men that saw",
+   "From their pedantic Babylon",
+   "The careless planets in their courses,",
+   "The stars fade out where the moon comes,",
+   "And took their tablets and did sums;",
+   "I would be ignorant as the dawn",
+   "That merely stood, rocking the glittering coach",
+   "Above the cloudy shoulders of the horses;",
+   "I would be—for no knowledge is worth a straw—",
+   "Ignorant and wanton as the dawn."
   ]
  },
  {

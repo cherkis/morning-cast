@@ -4,20 +4,26 @@
   "Zhaozhou Congshen",
   "Emily Dickinson",
   "the koan of Joshu's dog",
-  "Diogenes"
+  "Diogenes",
+  "Erik Satie"
  ],
  "poems": [
   "The Oxen",
   "Nothing Gold Can Stay",
   "Loveliest of trees, the cherry now",
   "When You Are Old",
-  "Hope is the thing with feathers"
+  "Hope is the thing with feathers",
+  "I'm nobody!  Who are you?"
  ],
  "headlines": [
   "Attacks spread across Persian Gulf, raising oil and shipping risks",
   "US and China extend trade truce by six months",
   "Russia strikes Ukraine ahead of Christmas ceasefire",
-  "SpaceX recovers both stages of Starship in test flight"
+  "SpaceX recovers both stages of Starship in test flight",
+  "Russia and Ukraine begin fragile holiday ceasefire",
+  "Trump weighs military action against Cuba",
+  "Trump signs $1.4 trillion farm bill, delaying SNAP cuts",
+  "Curiosity becomes longest-operating mission on Mars"
  ],
  "poems_tried": [
   "Emily Dickinson | Hope is the thing with feathers",
@@ -100,6 +106,15 @@
   "Percy Bysshe Shelley | Love's Philosophy",
   "Percy Bysshe Shelley | Mutability",
   "Christina Rossetti | A Better Resurrection",
-  "Christina Rossetti | Remember"
- ]
+  "Christina Rossetti | Remember",
+  "John Donne | The Sun Rising",
+  "George Herbert | Virtue",
+  "Thomas Campion | There Is a Garden in Her Face",
+  "William Blake | The Fly",
+  "William Butler Yeats | The Wild Swans at Coole",
+  "Robert Frost | The Road Not Taken",
+  "Langston Hughes | The Negro Speaks of Rivers",
+  "Claude McKay | If We Must Die"
+ ],
+ "dev_days": []
 }
