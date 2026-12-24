@@ -42,8 +42,7 @@
   },
   "story_feeds": {
     "Smithsonian Magazine": "https://www.smithsonianmag.com/rss/history/",
-    "Quanta Magazine": "https://www.quantamagazine.org/feed/",
-    "The Public Domain Review": "https://publicdomainreview.org/rss.xml"
+    "Quanta Magazine": "https://www.quantamagazine.org/feed/"
   },
   "dev_feeds": {
     "InfoQ": "https://feed.infoq.com/development/news/"

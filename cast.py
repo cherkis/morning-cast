@@ -275,7 +275,7 @@ def candidates(used, day):
             for e in days.get(kind, []):
                 pages = [p["titles"]["normalized"] for p in e.get("pages", []) if not p["titles"]["normalized"].isdigit()][:3 if kind == "events" else 1]
                 if not pages or not e.get("year") or plain(pages[0]) in done: continue
-                out.append({"kind": "day", "pages": pages, "text": f"{kind[:-1]}, {e['year']}, {day.year - e['year']} years ago: {e['text'][:230 if kind == 'events' else 110]}"})
+                out.append({"kind": "day", "pages": pages, "more": " ".join(p.get("extract", "")[:350] for p in e.get("pages", []) if p["titles"]["normalized"] in pages[:2]), "text": f"{kind[:-1]}, {e['year']}, {day.year - e['year']} years ago: {e['text'][:230 if kind == 'events' else 110]}"})
     except Exception as x: print("  anniversaries skipped:", type(x).__name__)
     for h in headlines(CFG["story_feeds"], 21 * 24):
         if plain(h["title"]) not in done: out.append({"kind": "magazine", "head": h, "text": f"story in {h['source']}: {h['title']}. {h['summary']}"})
@@ -362,7 +362,7 @@ Choose the four entries most likely to hold such a story: a surprise that fits i
 Favour writers, artists, composers, philosophers, scientists, inventors, explorers, legends and odd episodes of history. {turn}
 No politics of today, no sports, no celebrities of today, no atrocities, disasters or murders.
 Told lately: {used['stories'][-12:]}
-{wishes()}Then choose three other entries of the kind event, birth or death for one-sentence mentions on the air, varied and interesting, from the arts, science, invention or daily life, with the same limits.
+{wishes()}Then choose three other entries of the kind event, birth or death for one-sentence mentions on the air: things that make a listener smile or say "really?", from the arts, science, invention or daily life, with the same limits. Prefer events; take a birth or death only of someone known for something charming or surprising, at most one.
 Answer with one flat JSON list of seven objects, the four stories first, best first. "article" is the title of the listed article the tale is most likely in, if several are listed:
 [{{"use": "story", "entry": 12, "article": "..."}}, {{"use": "mention", "entry": 40}}]
 
@@ -392,7 +392,7 @@ If it is a legend, or historians doubt it, say so gracefully. If it is a Zen koa
 No padding: every sentence tells something. Never comment on what the record leaves out, and use at most one simile.
 Old books can be out of date or unkind: where the material disagrees, trust the newer source, and leave out prejudice.
 Classy, dry humor is welcome in two places, never at the expense of someone's suffering. Say in your own words what the material says.
-Also write the mentions listed under ON THIS DAY, one short spoken sentence each, using only what is given there. The first begins "On this day in". They must stand on their own and must not explain why anything matters.
+Also write the mentions listed under ON THIS DAY, one short spoken sentence each, using only what is given there. Put the most curious detail into the sentence; "so and so was born" alone is not enough. The first begins "On this day in". They must stand on their own and must not explain why anything matters.
 {wishes()}
 {VOICE_RULES}
 Answer as JSON: [{{"candidate": 0, "paragraphs": ["first", "second"], "on_this_day": ["one", "two", "three"]}}]
@@ -401,7 +401,7 @@ STYLE SAMPLE, for tone only; do not reuse its content or jokes
 {(DATA / 'style.txt').read_text()}
 
 ON THIS DAY
-{chr(10).join(c['text'] for c in also) or 'nothing today; answer with an empty list'}
+{chr(10).join(c['text'] + ' | Background: ' + c['more'] for c in also) or 'nothing today; answer with an empty list'}
 
 MATERIAL
 {material}"""
