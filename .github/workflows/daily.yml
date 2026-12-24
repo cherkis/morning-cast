@@ -3,7 +3,7 @@ on:
   schedule:
     # 3:23, 4:13, 5:07, 5:41 and 6:19 AM Phoenix time, which has no daylight saving. GitHub can start late or skip a run,
     # so the later ones are backups. They stop at once if the day's episode exists.
-    - cron: "23 10 * * *"
+    - cron: "24 10 * * *"
     - cron: "13 11 * * *"
     - cron: "7 12 * * *"
     - cron: "41 12 * * *"
