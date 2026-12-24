@@ -321,7 +321,7 @@ def library(topic):
         try: page = get(f"https://plato.stanford.edu/entries/{slug}/")
         except requests.RequestException: continue
         soup = BeautifulSoup(page.content, "html.parser")
-        if soup.select_one("#main-text"):
+        if soup.select_one("#main-text") and plain(name).split()[0] in plain(soup.h1.get_text(" ")):  # the same person, not a namesake
             text = " ".join(p.get_text(" ", strip=True) for p in soup.select("#preamble p, #main-text p"))
             out.append(({"source": "Stanford Encyclopedia of Philosophy", "title": soup.h1.get_text(strip=True), "url": page.url}, text[:5000])); break
     return out
