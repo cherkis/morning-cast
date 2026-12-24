@@ -1,22 +1,29 @@
 name: Check sources
-on:
-  workflow_dispatch:
-    inputs:
-      first:
-        description: Number of the first story subject to check
-        default: "0"
+on: workflow_dispatch
 permissions:
   contents: read
 jobs:
-  check:
+  dev:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
-        with:
-          python-version: "3.12"
-      - run: pip install -q requests feedparser beautifulsoup4
-      - run: python -u check.py "$FIRST"
-        env:
-          FIRST: ${{ inputs.first }}
+        with: {python-version: "3.12"}
+      - uses: actions/setup-node@v7
+        with: {node-version: "24"}
+      - run: npm install -g @github/copilot@1.0.129 && pip install -q requests feedparser beautifulsoup4
+      - run: python -u trial.py
+        env: {COPILOT_GITHUB_TOKEN: "${{ secrets.COPILOT_GITHUB_TOKEN }}"}
+  sources:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: {python-version: "3.12"}
+      - uses: actions/setup-node@v7
+        with: {node-version: "24"}
+      - run: npm install -g @github/copilot@1.0.129 && pip install -q requests feedparser beautifulsoup4
+      - run: python -u find_sources.py
+        env: {COPILOT_GITHUB_TOKEN: "${{ secrets.COPILOT_GITHUB_TOKEN }}"}
