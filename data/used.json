@@ -2,12 +2,14 @@
  "stories": [
   "Silent Night",
   "Zhaozhou Congshen",
-  "Emily Dickinson"
+  "Emily Dickinson",
+  "the koan of Joshu's dog"
  ],
  "poems": [
   "The Oxen",
   "Nothing Gold Can Stay",
-  "Loveliest of trees, the cherry now"
+  "Loveliest of trees, the cherry now",
+  "When You Are Old"
  ],
  "headlines": [
   "Russian strikes kill civilians across Ukraine hours before Christmas ceasefire",
@@ -17,7 +19,11 @@
   "Trump weighs military strikes against Cuba as Pentagon options multiply",
   "U.S. inflation remains elevated, keeping pressure on the economy",
   "Severe weather threatens travel across the U.S. before Christmas",
-  "Star orbiting the Milky Way’s black hole could test Einstein’s theory of gravity"
+  "Star orbiting the Milky Way’s black hole could test Einstein’s theory of gravity",
+  "Latin America faces a rural labor squeeze that could raise food prices worldwide",
+  "Trump signs a $1.4 trillion farm bill affecting agriculture and food assistance",
+  "Kenya declares itself free of Ebola after no new cases for 42 days",
+  "Ordinary wood becomes a transparent, flexible supermaterial rivaling aluminum"
  ],
  "poems_tried": [
   "Emily Dickinson | Hope is the thing with feathers",
@@ -115,6 +121,14 @@
   "William Wordsworth | My Heart Leaps Up",
   "Gerard Manley Hopkins | Spring and Fall",
   "Emily Dickinson | I dwell in Possibility",
-  "Paul Laurence Dunbar | We Wear the Mask"
+  "Paul Laurence Dunbar | We Wear the Mask",
+  "William Ernest Henley | Invictus",
+  "John Donne | Death, be not proud",
+  "William Wordsworth | The World Is Too Much with Us",
+  "Christina Rossetti | Who Has Seen the Wind?",
+  "Walt Whitman | A Noiseless Patient Spider",
+  "Emma Lazarus | The New Colossus",
+  "John Keats | When I have fears that I may cease to be",
+  "George Gordon, Lord Byron | So, we'll go no more a roving"
  ]
 }
