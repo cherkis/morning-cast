@@ -45,6 +45,7 @@
   },
   "hacker_news_points": 250,
   "dev_items_a_week": 3,
+  "days_between_tales": 4,
   "say": {
     "Oberndorf": "Ohberndorf",
     "Wagrain": "Vahg-rhine",

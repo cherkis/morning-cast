@@ -22,6 +22,7 @@ It is free, and you need no account.
 - **News:** science and technology from ScienceDaily, NASA, Quanta Magazine, BBC, The Wall Street Journal, Financial Times, CNBC, Fox News and Wired. Each episode's notes link its sources.
 - **Software news:** one item, at most three times a week and only when something is worth telling, found through Hacker News and InfoQ.
 - **Two stories, both tied to the date:** an odd or dramatic episode, and an invention, a discovery or another historic event. They come from Wikipedia, the Stanford Encyclopedia of Philosophy, and old books on Wikisource, among them *The Gateless Gate*, Lafcadio Hearn's *Kwaidan*, Diogenes Laertius, Vasari and the 1911 *Encyclopaedia Britannica*.
+- **A koan or an old tale with a moral**, every few days.
 - **The poem:** poems out of copyright, from PoetryDB and Wikisource.
 
 ## How it is made
@@ -30,4 +31,4 @@ A scheduled job in this repository gathers the material, an AI model (GitHub Cop
 
 Once a month another job looks for new sources, tests them, and lists them under Issues. Nothing on the list is used until the owner adds it.
 
-The music is made from one [recorded shakuhachi note](https://commons.wikimedia.org/wiki/File:Shakuhachi-flute-440Hz.ogg) (public domain dedication, CC0).
+The music is real shakuhachi, played by Todd Barton: three phrases from the [samples of the album *Ro*](https://freesound.org/people/makenoisemusic/sounds/470651/) (public domain dedication, CC0).

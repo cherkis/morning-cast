@@ -265,9 +265,9 @@ SOURCE
 def plain(s): return unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()
 
 
-def topics():
-    """Each line of topics.txt: a Wikipedia title, or "name | Wikisource page", or "name | Wikisource page | words to start from"."""
-    return [([x.strip() for x in l.split("|")] + ["", ""])[:3] for l in lines("topics.txt")]
+def topics(file="topics.txt"):
+    """Each line of the file: a Wikipedia title, or "name | Wikisource page", or "name | Wikisource page | words to start from"."""
+    return [([x.strip() for x in l.split("|")] + ["", ""])[:3] for l in lines(file)]
 
 
 def candidates(used, day):
@@ -387,6 +387,31 @@ Told lately: {used['stories'][-16:]}
         told.append(paras); sources += [s for s, _ in shelf]; about.append(name); used["stories"].append(name)
     if not told: raise RuntimeError("no story could be written")
     return told, sources, [" and ".join(about)] + [c["text"] for c in cs if c["kind"] == "day" and "event" not in c["text"][:6]]
+
+
+def tale(used, day):
+    """Every few days, a short koan or a tale with a moral: (paragraphs, sources), or (None, []) on other days."""
+    last = used.get("tale_day")
+    if last and (day - dt.date.fromisoformat(last)).days < CFG["days_between_tales"]: return None, []
+    fresh = [t for t in topics("tales.txt") if t[0] not in used["stories"]] or topics("tales.txt")
+    for t in fresh[:4]:
+        try: shelf = library(t)
+        except Exception as x: print("  tale skipped:", t[0], type(x).__name__); used["stories"].append(t[0]); continue
+        print("  tale:", t[0])
+        material = "\n\n".join(f"### {s['source']}: {s['title']}\n{text[:8000]}" for s, text in shelf)
+        paras = ask(f"""Tell a short piece for a morning radio show, 90 to 170 words: {t[0]}. It comes between a story and a poem. Open with a few words that say what it is, such as "And now a koan" or "Here is an old fable", and where it comes from.
+Tell it as a scene, with the words people speak in it, plainly and with a dry smile. If the material holds several versions or tales, tell only the best one.
+If it is a koan, end with its last line or gesture, and do not explain it. If it has a moral, end on the moral in one short, fresh sentence, without preaching.
+Leave out commentary, scholarship and anything cruel that the tale does not need.
+{VOICE_RULES}
+Answer as JSON, a list of paragraphs: ["first", "second"]
+
+{material}""", best=True)
+        paras = [p.strip() for p in paras if isinstance(p, str) and p.strip()]
+        if not paras: raise ValueError("empty tale")
+        used["tale_day"] = day.isoformat(); used["stories"].append(t[0])
+        return paras, [s for s, _ in shelf]
+    return None, []
 
 
 def tell(shelves, day, second):
@@ -567,6 +592,11 @@ def main(trial=False):
     except Exception as x: 
         print("::warning::No writer answered, so there is no story today:", x)
         seq.append(("say", H, "There is no story today, because the writer did not answer. The log on GitHub says why."))
+    print("tale")
+    try:
+        paras, src = tale(used, day)
+        if paras: seq += [("pause", .3), ("music", "short")] + [("say", H, p) for p in paras]; sources += src
+    except Exception as x: print("  tale skipped:", type(x).__name__, x)
     print("poem"); intro, p = poem(used, day, about)
     seq += [("pause", 1.5), ("say", H, intro), ("pause", 1)]
     for stanza in "\n".join(p["lines"]).split("\n\n"):  # whole stanzas, so that the voice carries on from line to line

@@ -21,6 +21,19 @@ print("feed", "ok " if n else "BAD", "Hacker News", n)
 def look(t):
     try: return t[0], [(s["source"], s["title"], len(x)) for s, x in cast.library(t)]
     except Exception as x: return t[0], f"{type(x).__name__} {x}"
+def missing(base, titles):
+    """Which pages a wiki does not have, asked for fifty at a time."""
+    out = []
+    for i in range(0, len(titles), 50):
+        q = {"action": "query", "redirects": 1, "format": "json", "formatversion": 2, "titles": "|".join(titles[i:i + 50])}
+        out += [p["title"] for p in cast.get(f"{base}/w/api.php", params=q).json()["query"]["pages"] if p.get("missing")]
+        time.sleep(3)
+    return out
+subjects = cast.topics() + cast.topics("tales.txt")
+for base, titles in ((cast.WIKI, [t[0] for t in subjects if not t[1]]), (cast.SOURCE, [t[1] for t in subjects if t[1]])):
+    try: gone = missing(base, titles)
+    except Exception as x: gone = [f"{type(x).__name__} {x}"]
+    bad += len(gone); print("pages", "BAD" if gone else "ok ", base, len(titles), gone)
 first = int(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1].isdigit() else 0
 for t in cast.topics()[first:first + 10]:
     name, r = look(t); time.sleep(6)
