@@ -355,7 +355,7 @@ Choose three candidates for the second story: an invention, a discovery, an expl
 Take them from the list of today's anniversaries below. You may also name English Wikipedia articles that are not on the list, if you are sure that the article itself gives {day:%B} {day.day} as the date of what happened. Among equally good tales prefer round anniversaries, such as 50, 100 or 200 years.
 Each must hold a juicy tale with enough in it for two or three minutes: people who want something, trouble, a turn nobody expects, and a line or a number that is easy to remember. A mere first, launch, premiere or birth is not a story.
 Welcome are writers, artists, composers, philosophers, scientists, inventors, explorers, impostors, legends and odd episodes of history. The two stories should come from different fields.
-No politics of today, no sports, no celebrities of today, no atrocities, disasters or murders.
+No politics of today, no sports, no celebrities of today, no atrocities, disasters or murders, and nothing that would put a listener off breakfast.
 Told lately: {used['stories'][-16:]}
 {wishes()}Answer as JSON, best first in each group. "article" is the exact title of the Wikipedia article the tale is in. Leave out "entry" for an article that is not on the list:
 [{{"use": "first", "entry": 12, "article": "..."}}, {{"use": "second", "entry": 40}}, {{"use": "second", "article": "..."}}]
@@ -502,6 +502,9 @@ def poem(used, day, about):
     if not pool: used["poems"].clear(); pool = [p for p in all_ if p["title"] != "The Oxen"] or all_
     lately = {p["author"] for p in all_ if p["title"] in used["poems"][-10:]}
     pool = [p for p in pool if p["author"] not in lately] or pool  # no poet more than once in ten days
+    few = {}
+    for p in pool: few.setdefault(p["author"], []).append(p)
+    pool = [p for p in pool if p in few[p["author"]][:4]]  # so that no poet crowds out the others
     born = [p for p in pool if any(plain(p["author"]) in plain(x) for x in about[1:])]  # a poet whose anniversary it is
     p = (born or pool)[0]
     try:

@@ -1,3 +1,50 @@
+# Author | title (or first line). Texts come from poetrydb.org, then Wikisource; anything neither has is skipped.
+# Use only poems that are out of copyright.
+Sara Teasdale | The Coin
+Walter de la Mare | The Scribe
+Amy Lowell | A Decade
+Edward Thomas | Cock-Crow
+Thomas Hardy | Proud Songsters
+Charlotte Mew | Sea Love
+Elinor Wylie | Velvet Shoes
+Carl Sandburg | Under the Harvest Moon
+H. D. | Oread
+Robert Herrick | Dreams
+John Clare | The Yellowhammer's Nest
+Sara Teasdale | February Twilight
+Stephen Crane | A man saw a ball of gold in the sky
+Walter de la Mare | Silver
+Alice Meynell | A Letter from a Girl to Her Own Old Age
+Edwin Arlington Robinson | The House on the Hill
+Thomas Hardy | A Broken Appointment
+Paul Laurence Dunbar | The Debt
+Robert Bridges | London Snow
+D. H. Lawrence | Piano
+Amy Lowell | The Taxi
+Edward Thomas | Like the Touch of Rain
+Claude McKay | The Tropics in New York
+Carl Sandburg | Lost
+William Butler Yeats | The Cat and the Moon
+Emily Bronte | Fall, leaves, fall
+Thomas Hardy | Weathers
+Charlotte Mew | The Trees Are Down
+Edna St. Vincent Millay | Afternoon on a Hill
+A. E. Housman | Into my heart an air that kills
+Sara Teasdale | Stars
+Walter Savage Landor | Rose Aylmer
+Robert Louis Stevenson | Windy Nights
+Alice Meynell | Renouncement
+Edwin Arlington Robinson | Mr. Flood's Party
+John Clare | Autumn
+Langston Hughes | Mother to Son
+Gerard Manley Hopkins | Inversnaid
+Thomas Lovell Beddoes | Dream-Pedlary
+Robert Frost | A Patch of Old Snow
+Walter de la Mare | All That's Past
+Georgia Douglas Johnson | The Heart of a Woman
+Leigh Hunt | Jenny Kiss'd Me
+William Ernest Henley | Margaritae Sorori
+Carl Sandburg | Grass
 John Donne | The Sun Rising
 George Herbert | Virtue
 Thomas Campion | There Is a Garden in Her Face
@@ -6,8 +53,6 @@ William Butler Yeats | The Wild Swans at Coole
 Robert Frost | The Road Not Taken
 Langston Hughes | The Negro Speaks of Rivers
 Claude McKay | If We Must Die
-# Author | title (or first line). Texts come from poetrydb.org, then Wikisource; anything neither has is skipped.
-# Use only poems that are out of copyright.
 Emily Dickinson | Hope is the thing with feathers
 Percy Bysshe Shelley | Ozymandias
 Emily Dickinson | I'm nobody! Who are you?
