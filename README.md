@@ -21,7 +21,7 @@ It is free, and you need no account.
 
 - **News:** science and technology from ScienceDaily, NASA, Quanta Magazine, BBC, The Wall Street Journal, Financial Times, CNBC, Fox News and Wired. Each episode's notes link its sources.
 - **Software news:** one item, at most three times a week and only when something is worth telling, found through Hacker News and InfoQ.
-- **Two stories:** one tied to the date, and one about an invention, a discovery or an odd episode of history. They come from Wikipedia, the Stanford Encyclopedia of Philosophy, Smithsonian Magazine, Quanta Magazine, and old books on Wikisource, among them *The Gateless Gate*, Lafcadio Hearn's *Kwaidan*, Diogenes Laertius, Vasari and the 1911 *Encyclopaedia Britannica*.
+- **Two stories, both tied to the date:** an odd or dramatic episode, and an invention, a discovery or another historic event. They come from Wikipedia, the Stanford Encyclopedia of Philosophy, Smithsonian Magazine, Quanta Magazine, and old books on Wikisource, among them *The Gateless Gate*, Lafcadio Hearn's *Kwaidan*, Diogenes Laertius, Vasari and the 1911 *Encyclopaedia Britannica*.
 - **The poem:** poems out of copyright, from PoetryDB and Wikisource.
 
 ## How it is made

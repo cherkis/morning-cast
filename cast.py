@@ -267,7 +267,7 @@ def topics():
 
 
 def candidates(used, day):
-    """What the story could be about: today's anniversaries, fresh magazine stories, and the next subjects on our own list."""
+    """What the stories could be about: today's anniversaries."""
     out, done = [], {plain(x) for x in used["stories"]}
     try:
         days = get(f"{WIKI}/api/rest_v1/feed/onthisday/all/{day:%m/%d}").json()
@@ -277,22 +277,13 @@ def candidates(used, day):
                 if not pages or not e.get("year") or plain(pages[0]) in done: continue
                 out.append({"kind": "day", "pages": pages, "text": f"{kind[:-1]}, {e['year']}, {day.year - e['year']} years ago: {e['text'][:230 if kind == 'events' else 110]}"})
     except Exception as x: print("  anniversaries skipped:", type(x).__name__)
-    for h in headlines(CFG["story_feeds"], 21 * 24):
-        if plain(h["title"]) not in done: out.append({"kind": "magazine", "head": h, "text": f"story in {h['source']}: {h['title']}. {h['summary']}"})
-    ours = [t for t in topics() if plain(t[0]) not in done]
-    if len(ours) < 5: used["stories"] = used["stories"][-30:]; ours = topics()
-    return out + [{"kind": "ours", "topic": t, "text": f"from our own list: {t[0]}"} for t in ours[:10]]
+    return out
 
 
 def gather(c, page=""):
     """(subject, sources and texts) for a candidate."""
-    if c["kind"] == "ours": return c["topic"][0], library(c["topic"])
-    if c["kind"] in ("day", "article"):
-        page = page if page in c["pages"] else c["pages"][0]
-        return page, library([page, "", ""])
-    text = article(c["head"]["url"], 12000)
-    if len(text) < 1500: raise ValueError("its page could not be read")
-    return c["head"]["title"], [(c["head"], text)]
+    page = page if page in c["pages"] else c["pages"][0]
+    return page, library([page, "", ""])
 
 
 def source_page(page):
@@ -351,16 +342,13 @@ def library(topic):
 
 
 def stories(used, day):
-    """Two stories, one tied to the date and one not: ([paragraphs, paragraphs], sources, what the day is about)."""
+    """Two stories tied to the date: ([paragraphs, paragraphs], sources, what the day is about)."""
     cs = candidates(used, day)
-    ours = "ours" not in used.setdefault("story_kinds", [])[-3:]  # every fourth day the second story comes from our own list, with its koans and legends
-    if not ours: cs = [c for c in cs if c["kind"] != "ours"]
-    second = """the second story, from the entries marked "from our own list" """ if ours else \
-             """the second story, about an invention, a discovery, an adventure or a strange episode of history, from any century and with no link to the date. Take magazine stories from the list, or name English Wikipedia articles you know to hold such a tale; at least two must be Wikipedia articles, and none of them the obvious ones that everybody has heard"""
     listing = "\n".join(f"{i}. {c['text']}" + (f" {{articles: {'; '.join(c['pages'])}}}" if len(c.get("pages", [])) > 1 else "") for i, c in enumerate(cs))
-    question = f"""A morning radio show in the spirit of an old-fashioned literary almanac tells two true stories or legends a day, chosen so that the listener can retell them at lunch or at work. Today is {day:%B} {day.day}.
-Choose three candidates for the first story, from the entries marked event, birth or death, which are today's anniversaries. Among equally good tales prefer round ones, such as 50, 100 or 200 years.
-Choose three candidates for {second}.
+    question = f"""A morning radio show in the spirit of an old-fashioned literary almanac tells two true stories or legends a day, both tied to the date, chosen so that the listener can retell them at lunch or at work. Today is {day:%B} {day.day}.
+Choose three candidates for the first story: an odd, funny or dramatic episode that happened on this day, or a scene from the life of someone born or gone on this day.
+Choose three candidates for the second story: an invention, a discovery, an exploration, a work of art or another historic event tied to this day.
+Take them from the list of today's anniversaries below. You may also name English Wikipedia articles that are not on the list, if you are sure that the article itself gives {day:%B} {day.day} as the date of what happened. Among equally good tales prefer round anniversaries, such as 50, 100 or 200 years.
 Each must hold a juicy tale with enough in it for two or three minutes: people who want something, trouble, a turn nobody expects, and a line or a number that is easy to remember. A mere first, launch, premiere or birth is not a story.
 Welcome are writers, artists, composers, philosophers, scientists, inventors, explorers, impostors, legends and odd episodes of history. The two stories should come from different fields.
 No politics of today, no sports, no celebrities of today, no atrocities, disasters or murders.
@@ -382,17 +370,17 @@ Told lately: {used['stories'][-16:]}
                 n, page = p.get("entry"), str(p.get("article", ""))
                 c = cs[n] if isinstance(n, int) and 0 <= n < len(cs) else {"kind": "article", "pages": [page], "text": ""}
                 name, shelf = gather(c, page)
+                if c["kind"] == "article" and not re.search(rf"{day:%B} {day.day}\b|\b{day.day} {day:%B}", shelf[0][1]): raise ValueError("its article does not mention the date")
                 if plain(name) in {plain(x) for x in used["stories"]}: continue
                 shelves.append((name, c, shelf)); print(f"  {use} story, candidate: {name} ({c['kind']})")
             except Exception as x: print("  candidate skipped:", p, x)
             if len(shelves) == 2: break
         if not shelves:
-            t = next(t for t in topics() if t[0] not in used["stories"])
+            t = next((t for t in topics() if t[0] not in used["stories"]), topics()[0])  # nothing from today: the next subject on our own list
             shelves = [(t[0], {"kind": "ours", "text": ""}, library(t))]
         try: name, c, shelf, paras = tell(shelves, day, use == "second")
         except Exception as x: print(f"  no {use} story:", type(x).__name__, x); continue
         told.append(paras); sources += [s for s, _ in shelf]; about.append(name); used["stories"].append(name)
-        if use == "second": used["story_kinds"] = (used["story_kinds"] + [c["kind"]])[-10:]
     if not told: raise RuntimeError("no story could be written")
     return told, sources, [" and ".join(about)] + [c["text"] for c in cs if c["kind"] == "day" and "event" not in c["text"][:6]]
 
@@ -401,12 +389,12 @@ def tell(shelves, day, second):
     """Writes the better of the candidates as a story and checks it: (name, candidate, sources and texts, paragraphs)."""
     material = "\n\n".join(f"##### CANDIDATE {i}: {name}. {c['text'] if c['kind'] == 'day' else ''}\n" + "\n\n".join(f"### {s['source']}: {s['title']}\n{t}" for s, t in shelf)
                            for i, (name, c, shelf) in enumerate(shelves))
-    opening = "This is the second story of the show and has no link to the date, so do not mention today." if second else \
-              "This is the story of the day. Say within the first two sentences that it happened on this day, with the number of years if it is a round one."
+    opening = ("This is the second story of the show: glide into it with a few words, such as \"On this same day in 1893\"." if second else "This is the first story of the show.") + \
+              " Unless the story is a legend with no date, make clear within the first two sentences how it is tied to today, with the number of years if it is a round one."
     question = f"""Write a story for a morning radio show in the spirit of an old-fashioned literary almanac. Today is {day:%B} {day.day}, {day.year}. {opening}
 Of the candidates below, take the one whose material holds the best tale to retell at lunch. Tell only that one, as a single continuous story of 280 to 380 words, or 130 to 220 if the material is short, such as a koan.
 Do not summarise a life or a book, and do not wander to side facts. Open with something that makes the listener want to know what happens. Say who the people are and what they want, follow the trouble step by step with its telling details, so that each paragraph leads to the next, let the surprise land, and say how it ended for the people in it. Keep the best fact or line for the end, and stop there: no moral, no reflection, no summing up. The last sentence must be a concrete fact, an action or a quotation from the material.
-If it is a legend, or historians doubt it, say so gracefully. If it is a Zen koan, retell it, say a little about the teacher if the material does, and do not explain it. If the material is a magazine article, name the magazine once.
+If it is a legend, or historians doubt it, say so gracefully. If it is a Zen koan, retell it, say a little about the teacher if the material does, and do not explain it.
 No padding: every sentence tells something. Never comment on what the record leaves out, and use at most one simile.
 Old books can be out of date or unkind: where the material disagrees, trust the newer source, and leave out prejudice.
 Classy, dry humor is welcome in two places, never at the expense of someone's suffering. Say in your own words what the material says.
