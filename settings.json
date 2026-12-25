@@ -2,7 +2,7 @@
   "title": "Morning Cast",
   "timezone": "America/Phoenix",
   "host_voice": "af_heart",
-  "poem_voice": "bm_george",
+  "poem_voice": "bf_emma",
   "news_items": 4,
   "keep_episodes": 14,
   "gemini_models": [
@@ -39,10 +39,6 @@
     "Financial Times": "https://www.ft.com/world?format=rss",
     "BBC": "https://feeds.bbci.co.uk/news/world/rss.xml",
     "Fox News": "https://moxie.foxnews.com/google-publisher/world.xml"
-  },
-  "story_feeds": {
-    "Smithsonian Magazine": "https://www.smithsonianmag.com/rss/history/",
-    "Quanta Magazine": "https://www.quantamagazine.org/feed/"
   },
   "dev_feeds": {
     "InfoQ": "https://feed.infoq.com/development/news/"

@@ -43,11 +43,11 @@ def dev_sites(known):
 
 
 def in_use():
-    return [u for g in ("feeds", "world_feeds", "dev_feeds", "story_feeds") for us in cast.CFG[g].values() for u in ([us] if isinstance(us, str) else us)]
+    return [u for g in ("feeds", "world_feeds", "dev_feeds") for us in cast.CFG[g].values() for u in ([us] if isinstance(us, str) else us)]
 
 
 def suggestions(before):
-    feeds = list(cast.CFG["feeds"] | cast.CFG["story_feeds"])
+    feeds = list(cast.CFG["feeds"])
     return {
         "news": cast.ask(f"""Suggest eight English-language news outlets for a short morning bulletin of science and technology news.
 It now uses {feeds}. Suggest reputable outlets, of varied political outlook where they have one, that report discoveries, inventions, space, medicine, nature and engineering, stick to facts and offer a public RSS feed. No Al Jazeera, BBC, NPR or Guardian, no tabloids, no aggregators, nothing that is mainly opinion or commentary.

@@ -1,44 +1,45 @@
-"""Reads a script aloud with the free Kokoro voice and adds a little guitar."""
+"""Reads a script aloud with the free Kokoro voice and adds a little shakuhachi."""
 import subprocess, tempfile
 from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 
 import numpy as np, onnxruntime as ort, soundfile as sf
 from kokoro_onnx import Kokoro
 
 SR = 24000
-hz = lambda m: 440 * 2 ** ((m - 72) / 12)  # three semitones down, for warmth
+NOTE = Path(__file__).with_name("assets") / "shakuhachi.ogg"  # one long A on a shakuhachi, 440 Hz
+
+# Short phrases: (semitones from A, seconds, how it starts: semitones off the note, loudness)
+MUSIC = {"intro": [(3, .16, 0, .7), (0, 2.3, 0, 1), (-2, .9, 1, .8), (-7, 2.4, .6, .9)],
+         "mid": [(-7, 1.5, -1, .8), (-2, .5, 0, .8), (0, 2.6, -.8, 1)],
+         "short": [(-7, 2.8, -1, .9)]}
 
 
-def pluck(f, d, gain):
-    n, N = int(SR * d), int(SR / f)
-    b = np.random.default_rng(int(f)).uniform(-1, 1, N)
-    buf = np.convolve(np.r_[b, b, b], np.ones(6) / 6, "same")[N:2 * N]
-    o = np.zeros(n)
-    for i in range(0, n, N):
-        m = min(N, n - i); o[i:i + m] = buf[:m]
-        buf = .996 * (.5 * buf + .5 * np.roll(buf, 1))
-    return gain * o * np.minimum(1, np.linspace(d * 8, 0, n))
-
-
-def tune(melody, chords, beat=.5):
-    o = np.zeros(int(SR * beat * (len(chords) * 3 + 5)))
-    def put(t, x):
-        i = int(t * SR); x = x[:len(o) - i]; o[i:i + len(x)] += x
-    t = 0
-    for m, d in melody: put(t * beat, pluck(hz(m), d * beat + 1.5, .6)); t += d
-    for b, c in enumerate(chords):
-        for j, m in enumerate(c): put((b * 3 + j) * beat, pluck(hz(m), 2, .28))
-    k = int(SR * 1.2); o[-k:] *= np.linspace(1, 0, k)
-    return o / np.abs(o).max() * .32
-
-
-# Minuet in G, from the notebook of Anna Magdalena Bach (Christian Petzold)
-G, C, D = (43, 50, 59), (48, 55, 64), (50, 57, 66)
-A1 = [(74, 1), (67, .5), (69, .5), (71, .5), (72, .5), (74, 1), (67, 1), (67, 1)]
-A2 = [(76, 1), (72, .5), (74, .5), (76, .5), (78, .5), (79, 1), (67, 1), (67, 1)]
-A3 = [(72, 1), (74, .5), (72, .5), (71, .5), (69, .5), (71, 1), (72, .5), (71, .5), (69, .5), (67, .5)]
-MUSIC = {"intro": (A1 + A2, [G, G, C, G]), "mid": (A2 + A3, [C, G, C, G]), "short": (A1, [G, G]),
-         "outro": (A3 + [(69, 1), (71, .5), (69, .5), (67, .5), (66, .5), (67, 3)], [C, G, D, G])}
+def flute(phrase):
+    """Plays a phrase by bending the recorded note, with a breath at the start of each tone, slow vibrato and a little room."""
+    note, sr = sf.read(NOTE, dtype="float64")
+    note = note[int(.3 * sr):int(8.2 * sr)] if note.ndim == 1 else note[int(.3 * sr):int(8.2 * sr), 0]
+    rng, pitch, loud, breath = np.random.default_rng(7), [], [], []
+    for semi, d, off, gain in phrase:
+        t = np.arange(int(SR * d)) / SR
+        swell = np.clip((t - .7) / 1.2, 0, 1)
+        wave = np.sin(2 * np.pi * np.cumsum(3.6 + 1.2 * swell) / SR)
+        pitch.append(semi + off * np.exp(-t / .09) + .28 * swell * wave)
+        fade = np.clip((d - t) / (min(d, 2.8) * .55), 0, 1) ** 1.5
+        loud.append(gain * (1 - np.exp(-t / .05)) * fade * (1 + .22 * swell * wave))
+        breath.append(gain * (.10 * np.exp(-t / .12) + .018 * fade) * np.minimum(1, t / .015))
+    pitch, loud, breath = map(np.concatenate, (pitch, loud, breath))
+    where = np.cumsum(2 ** (pitch / 12)) * sr / SR
+    tone = np.interp(where % (len(note) - 1), np.arange(len(note)), note) / np.abs(note).max()
+    air = np.convolve(rng.normal(0, 1, len(tone)), np.hanning(9) * np.cos(np.arange(9) * .9), "same")
+    dry = np.r_[tone * loud + air * breath, np.zeros(int(SR * 1.2))]
+    n = int(SR * 1.6)
+    room = np.convolve(rng.normal(0, 1, n), np.ones(5) / 5, "same") * np.exp(-np.arange(n) / SR / .35)
+    size = 2 ** int(np.ceil(np.log2(len(dry) + n)))
+    wet = np.fft.irfft(np.fft.rfft(dry, size) * np.fft.rfft(room / np.sqrt((room ** 2).sum()), size), size)[:len(dry)]
+    o = dry + .3 * wet
+    k = int(SR * .6); o[-k:] *= np.linspace(1, 0, k)
+    return o / np.abs(o).max() * .3
 
 
 def record(seq, path, title, cfg):
@@ -50,13 +51,13 @@ def record(seq, path, title, cfg):
     def speak(step):
         kind = step[0]
         if kind == "pause": return quiet(step[1])
-        if kind == "music": return np.r_[quiet(.5), tune(*MUSIC[step[1]]), quiet(.3)]
+        if kind == "music": return np.r_[quiet(.4), flute(MUSIC[step[1]]), quiet(.1)]
         text = step[2]
         for a, b in cfg["say"].items(): text = text.replace(a, b)
-        if kind == "verse": text = text.replace('"', "")
-        a, _ = k.create(text, voice=step[1], speed=.86 if kind == "verse" else .97,
+        if kind == "verse": text = " ".join(text.replace('"', "").split())  # a stanza is read in one go, led by its punctuation
+        a, _ = k.create(text, voice=step[1], speed=.9 if kind == "verse" else .97,
                         lang="en-gb" if step[1][0] == "b" else "en-us")
-        return np.r_[a / max(np.abs(a).max(), .01) * .8, quiet(.12 if kind == "verse" else .45)]
+        return np.r_[a / max(np.abs(a).max(), .01) * .8, quiet(.1 if kind == "verse" else .45)]
     with ThreadPoolExecutor(4) as ex: audio = np.concatenate(list(ex.map(speak, seq)))
     with tempfile.NamedTemporaryFile(suffix=".wav") as w:
         sf.write(w.name, audio, SR)

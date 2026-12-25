@@ -4,7 +4,7 @@ import sys, time
 import cast
 
 bad = 0
-for group in ("feeds", "world_feeds", "dev_feeds", "story_feeds"):
+for group in ("feeds", "world_feeds", "dev_feeds"):
     for name, urls in cast.CFG[group].items():
         for url in [urls] if isinstance(urls, str) else urls:
             es, readable = [], 0
