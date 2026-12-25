@@ -5,7 +5,8 @@
   "Emily Dickinson",
   "the koan of Joshu's dog",
   "Diogenes",
-  "Erik Satie"
+  "Erik Satie",
+  "Eggnog riot"
  ],
  "poems": [
   "The Oxen",
@@ -13,7 +14,8 @@
   "Loveliest of trees, the cherry now",
   "When You Are Old",
   "Hope is the thing with feathers",
-  "I'm nobody!  Who are you?"
+  "I'm nobody!  Who are you?",
+  "The Lamb"
  ],
  "headlines": [
   "Attacks spread across Persian Gulf, raising oil and shipping risks",
@@ -23,7 +25,11 @@
   "Russia and Ukraine begin fragile holiday ceasefire",
   "Trump weighs military action against Cuba",
   "Trump signs $1.4 trillion farm bill, delaying SNAP cuts",
-  "Curiosity becomes longest-operating mission on Mars"
+  "Curiosity becomes longest-operating mission on Mars",
+  "ISS spacewalk halted by stubborn connector during urgent pump repair",
+  "Restoring gut-brain communication reverses memory loss in mice",
+  "Brief AI conversations persuaded some participants to abandon false beliefs",
+  "Two baboons chose challenging tasks over easy food rewards"
  ],
  "poems_tried": [
   "Emily Dickinson | Hope is the thing with feathers",
@@ -114,7 +120,18 @@
   "William Butler Yeats | The Wild Swans at Coole",
   "Robert Frost | The Road Not Taken",
   "Langston Hughes | The Negro Speaks of Rivers",
-  "Claude McKay | If We Must Die"
+  "Claude McKay | If We Must Die",
+  "Robert Louis Stevenson | Requiem",
+  "William Wordsworth | Composed upon Westminster Bridge",
+  "Percy Bysshe Shelley | Music, when Soft Voices Die",
+  "Robert Browning | Meeting at Night",
+  "Lord Alfred Tennyson | The Eagle",
+  "Emily Dickinson | Tell all the truth but tell it slant",
+  "Christina Rossetti | Up-Hill",
+  "James Henry Leigh Hunt | Jenny kiss'd Me"
  ],
- "dev_days": []
+ "dev_days": [],
+ "story_kinds": [
+  "day"
+ ]
 }
