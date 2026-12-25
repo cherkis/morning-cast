@@ -57,7 +57,7 @@ Answer as JSON: [{{"name": "...", "homepage": "https://...", "feed": "the RSS ad
 Leave out these: {[t[0] for t in cast.topics()]}
 And everything named here: {before}
 Answer as JSON: [{{"title": "exact Wikipedia title", "why": "the anecdote, at most fifteen words"}}]""", best=True),
-        "poem": cast.ask(f"""Suggest fourteen short, excellent poems in English, four to thirty lines, published before 1930, by varied poets, that sound well read aloud.
+        "poem": cast.ask(f"""Suggest fourteen short, excellent poems in English, four to thirty lines, published before 1930, by varied poets, that sound well read aloud. Prefer fresh and less familiar ones to those that everybody met at school.
 Leave out these: {cast.lines('poems_wanted.txt') + [p['title'] for p in cast.load('poems.json')]}
 And everything named here: {before}
 Answer as JSON: [{{"author": "...", "title": "...", "why": "at most twelve words"}}]""", best=True)}
