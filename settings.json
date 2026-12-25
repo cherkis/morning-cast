@@ -2,7 +2,7 @@
   "title": "Morning Cast",
   "timezone": "America/Phoenix",
   "host_voice": "af_heart",
-  "poem_voice": "bf_emma",
+  "poem_voice": "am_michael",
   "news_items": 4,
   "keep_episodes": 14,
   "gemini_models": [
