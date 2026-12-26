@@ -1,0 +1,28 @@
+name: Start the morning cast
+# GitHub can start a scheduled run many hours late. So this small job is asked for every half hour from 6 PM to 6:47 AM
+# Phoenix time (no daylight saving), and whichever run arrives first after 3 AM starts the episode. All others stop at once.
+on:
+  schedule:
+    - cron: "17,47 1-13 * * *"
+  workflow_dispatch:
+permissions:
+  actions: write
+  contents: read
+concurrency: start-morning-cast
+jobs:
+  start:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - run: |
+          set -eo pipefail
+          now=$(TZ=America/Phoenix date +%H%M); today=$(TZ=America/Phoenix date +%F).mp3
+          if [ "$now" -lt 0300 ]; then echo "$now is too early"; exit 0; fi
+          files=$(gh api "repos/$GITHUB_REPOSITORY/contents?ref=gh-pages" --jq '.[].name')
+          if grep -qx "$today" <<< "$files"; then echo "$today is already published"; exit 0; fi
+          busy=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/daily.yml/runs?per_page=10" --jq '[.workflow_runs[] | select(.status != "completed")] | length')
+          if [ "$busy" -gt 0 ]; then echo "An episode is being made"; exit 0; fi
+          gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/daily.yml/dispatches" -f ref=main
+          echo "Started $today"; sleep 15  # so that the next run sees it
