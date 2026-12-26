@@ -353,7 +353,7 @@ def stories(used, day):
 Choose three candidates for the first story: an odd, funny or dramatic episode that happened on this day, or a scene from the life of someone born or gone on this day.
 Choose three candidates for the second story: an invention, a discovery, an exploration or another historic event tied to this day, best of all one with obstacles, rivals or luck in it.
 Take them from the list of today's anniversaries below. You may also name English Wikipedia articles that are not on the list, if you are sure that the article itself gives {day:%B} {day.day} as the date of what happened. Among equally good tales prefer round anniversaries, such as 50, 100 or 200 years.
-Each must hold a juicy tale with enough in it for two or three minutes: people who want something, trouble, a turn nobody expects, and a line or a number that is easy to remember. A mere first, launch, premiere or birth is not a story.
+Each must hold a juicy tale with enough in it for two or three minutes: people who want something, trouble, a turn nobody expects, and a line or a number that is easy to remember. A mere first, launch, premiere or birth is not a story, and neither is the plot of an opera, a novel or a film.
 Welcome are writers, artists, composers, philosophers, scientists, inventors, explorers, impostors, legends and odd episodes of history. The two stories should come from different fields.
 No politics of today, no sports, no celebrities of today, no atrocities, disasters or murders, and nothing that would put a listener off breakfast.
 Told lately: {used['stories'][-16:]}
@@ -422,7 +422,7 @@ def tell(shelves, day, second):
               " Unless the story is a legend with no date, make clear within the first two sentences how it is tied to today, with the number of years if it is a round one."
     question = f"""Write a story for a morning radio show in the spirit of an old-fashioned literary almanac. Today is {day:%B} {day.day}, {day.year}. {opening}
 Of the candidates below, take the one whose material holds the best tale to retell at lunch. Tell only that one, as a single continuous story of 280 to 380 words. Only if the material is truly short, such as a koan, may it be 130 to 220 words; so prefer a candidate with enough telling detail.
-Do not summarise a life or a book, and do not wander to side facts. Open with something that makes the listener want to know what happens. Say who the people are and what they want, follow the trouble step by step with its telling details, so that each paragraph leads to the next, let the surprise land, and say how it ended for the people in it. Keep the best fact or line for the end, and stop there: no moral, no reflection, no summing up. The last sentence must be a concrete fact, an action or a quotation from the material.
+Do not summarise a life, a book or the plot of a work, and do not wander to side facts. Open with something that makes the listener want to know what happens. Say who the people are and what they want, follow the trouble step by step with its telling details, so that each paragraph leads to the next, let the surprise land, and say how it ended for the people in it. Keep the best fact or line for the end, and stop there: no moral, no reflection, no summing up. The last sentence must be a concrete fact, an action or a quotation from the material.
 If it is a legend, or historians doubt it, say so gracefully. If it is a Zen koan, retell it, say a little about the teacher if the material does, and do not explain it.
 No padding: every sentence tells something. Never comment on what the record leaves out, and use at most one simile.
 Old books can be out of date or unkind: where the material disagrees, trust the newer source, and leave out prejudice.
@@ -501,6 +501,15 @@ def find_poem(author, title):
     return {"title": title, "lines": got} if got else None
 
 
+def only_poem(p):
+    """The poem without part numbers, and without a title or a signature that was printed along with it."""
+    ls = ["" if re.fullmatch(r"[IVX]+\.?", l) and i + 1 < len(p["lines"]) else l for i, l in enumerate(p["lines"])]
+    name, signed = lambda t: plain(t).strip(" ."), lambda l: plain(p["author"]) in plain(l)
+    while ls and (not ls[-1] or signed(ls[-1])): ls.pop()
+    while ls and (not ls[0] or signed(ls[0]) or ls[0].isupper() and name(ls[0]) == name(p["title"])): ls.pop(0)
+    return p | {"lines": [l for i, l in enumerate(ls) if l or ls[i - 1]]}
+
+
 POEMS_A_DAY = 8  # the libraries limit how fast they may be asked
 
 
@@ -516,6 +525,7 @@ def build_poems(used):
             have.insert(random.randint(0, len(have)), {"author": author.replace("George Gordon, ", "").replace("Lord Alfred", "Alfred, Lord"),
                          "title": hit["title"], "lines": [l.strip() for l in hit["lines"]]})
         tried.append(row); time.sleep(.3)
+    have = [only_poem(p) for p in have]
     save("poems.json", have)
     print("  poems in the collection:", len(have))
     return have
