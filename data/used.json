@@ -9,7 +9,9 @@
   "Eggnog riot",
   "Thespis (opera)",
   "Radium",
-  "the koan of Hyakujo's fox"
+  "the koan of Hyakujo's fox",
+  "Fanny Cradock",
+  "Second voyage of HMS Beagle"
  ],
  "poems": [
   "The Oxen",
@@ -37,7 +39,11 @@
   "Climate change threatens maternal care in Uganda",
   "Scientist studies Christmas Island's red crab migration",
   "A quantum guitar uses a qubit to manipulate sound",
-  "German voice actors fear replacement by AI"
+  "German voice actors fear replacement by AI",
+  "Levent Alpöge AI proof of the generalized Riemann hypothesis",
+  "Stool test detects colorectal cancer, University of Geneva",
+  "Life beneath Arctic sea ice in winter",
+  "Coffee quality decline near Antigua, Guatemala"
  ],
  "poems_tried": [
   "Emily Dickinson | Hope is the thing with feathers",
@@ -125,7 +131,6 @@
   "George Herbert | Virtue",
   "Thomas Campion | There Is a Garden in Her Face",
   "William Blake | The Fly",
-  "William Butler Yeats | The Wild Swans at Coole",
   "Robert Frost | The Road Not Taken",
   "Langston Hughes | The Negro Speaks of Rivers",
   "Claude McKay | If We Must Die",

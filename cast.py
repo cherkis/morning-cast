@@ -467,6 +467,8 @@ def source_poem(author, title):
     """A poem's lines from Wikisource, or None. The page must name the author."""
     last = plain(author).split()[-1]
     for t in source_search(f'intitle:"{title}" {last}', 6):
+        page = re.sub(r" \(.*?\)", "", t.split("/")[-1])
+        if difflib.SequenceMatcher(None, plain(page), plain(title)).ratio() < .8: continue  # another poem with the same word in its title
         soup = source_page(t)
         if last not in plain(t + " " + soup.get_text(" ")): continue  # the author is often named only in the header
         tidy(soup)
@@ -507,6 +509,8 @@ def only_poem(p):
     name, signed = lambda t: plain(t).strip(" ."), lambda l: plain(p["author"]) in plain(l)
     while ls and (not ls[-1] or signed(ls[-1])): ls.pop()
     while ls and (not ls[0] or signed(ls[0]) or ls[0].isupper() and name(ls[0]) == name(p["title"])): ls.pop(0)
+    if ls and re.fullmatch(r"\((For|To) .*\)", ls[0]): ls = ls[1 + (len(ls) > 1 and not ls[1]):]  # a dedication
+    if ls: ls[0] = re.sub(r"^(\W*)([A-Z]{2,}[a-z]*)", lambda m: m[1] + m[2].capitalize(), ls[0])  # old books print the first word in capitals
     return p | {"lines": [l for i, l in enumerate(ls) if l or ls[i - 1]]}
 
 

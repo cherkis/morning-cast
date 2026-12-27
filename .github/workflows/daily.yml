@@ -75,5 +75,6 @@ jobs:
       - name: Remember what has been used
         run: |
           git add data
-          git -c user.name=morning-cast -c user.email=actions@users.noreply.github.com commit -qm "Log episode" || exit 0
+          git config user.name morning-cast && git config user.email actions@users.noreply.github.com
+          git commit -qm "Log episode" || exit 0
           git pull -q --rebase && git push -q
