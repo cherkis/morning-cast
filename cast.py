@@ -468,7 +468,7 @@ def source_poem(author, title):
     last = plain(author).split()[-1]
     for t in source_search(f'intitle:"{title}" {last}', 6):
         page = re.sub(r" \(.*?\)", "", t.split("/")[-1])
-        if difflib.SequenceMatcher(None, plain(page), plain(title)).ratio() < .8: continue  # another poem with the same word in its title
+        if difflib.SequenceMatcher(None, plain(page), plain(title)).ratio() < .8: print("  another poem:", t); continue
         soup = source_page(t)
         if last not in plain(t + " " + soup.get_text(" ")): continue  # the author is often named only in the header
         tidy(soup)
