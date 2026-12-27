@@ -545,15 +545,26 @@ def poem(used, day, about):
     for p in pool: few.setdefault(p["author"], []).append(p)
     pool = [p for p in pool if p in few[p["author"]][:4]]  # so that no poet crowds out the others
     born = [p for p in pool if any(plain(p["author"]) in plain(x) for x in about[1:])]  # a poet whose anniversary it is
-    p = (born or pool)[0]
-    try:
-        some = (born or pool)[:60]
-        n = ask(f"""Choose the poem that best suits a morning radio show on {day:%A}, {day:%B} {day.day}: by season, holiday or mood, or by a link to today's story about {about[0] if about else 'nothing in particular'}. Do not choose one that clearly belongs to another season or holiday. Among poems that suit, prefer a fresh, less familiar one to the most famous ones that everybody met at school.
+    unfit = used.setdefault("poems_unfit", [])
+    for attempt in range(5):
+        some = ([p for p in born if p["title"] not in unfit] or [p for p in pool if p["title"] not in unfit] or pool)[:60]
+        p = some[0]
+        try:
+            n = ask(f"""Choose the poem that best suits the end of a morning radio show on {day:%A}, {day:%B} {day.day}: by season, holiday or mood, or by a link to today's story about {about[0] if about else 'nothing in particular'}. Do not choose one that clearly belongs to another season or holiday. It sends the listener into the day, so it should leave them glad, amused, curious or quietly moved, never low. Among poems that suit, prefer a fresh, less familiar one to the most famous ones that everybody met at school.
 Answer as JSON with its number only: [7]
 
 """ + "\n".join(f"{i}. {q['title']}, by {q['author']}: {' / '.join([l for l in q['lines'] if l][:3])}" for i, q in enumerate(some)))[0]
-        if isinstance(n, int) and 0 <= n < len(some): p = some[n]
-    except Exception as x: print("  poem taken in order:", type(x).__name__)
+            if isinstance(n, int) and 0 <= n < len(some): p = some[n]
+            fit = ask(f"""Read this whole poem. It would be the last thing a listener hears on a morning radio show before starting the day.
+Answer "no" if it tells of a death, a drowning, a killing, a grave, cruelty, illness or despair, or leaves the listener low. A passing or playful mention of time or mortality is no reason to refuse, and a quiet or wistful poem is welcome.
+Answer as JSON, "yes" or "no" and a reason in a few words: ["yes", "..."]
+
+{p['title']}, by {p['author']}
+{chr(10).join(p['lines'])}""", best=True)
+            if str(fit[0]).strip().lower() != "no": break
+            print("  poem turned down:", p["title"], fit[1:]); unfit.append(p["title"])
+        except Exception as x: print("  poem taken unread:", type(x).__name__); break
+    else: p = next((q for q in pool if q["title"] not in unfit), p)
     used["poems"].append(p["title"])
     title = p["title"]
     first = next(l for l in p["lines"] if l)

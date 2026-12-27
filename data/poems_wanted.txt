@@ -1,5 +1,31 @@
 # Author | title (or first line). Texts come from poetrydb.org, then Wikisource; anything neither has is skipped.
 # Use only poems that are out of copyright.
+# They open someone's day: quiet or wistful is fine, deaths and despair are not.
+W. H. Davies | Leisure
+Robert Frost | The Pasture
+William Blake | Laughing Song
+John Clare | Little Trotty Wagtail
+Edna St. Vincent Millay | Travel
+Ralph Waldo Emerson | Fable
+John Masefield | Laugh and Be Merry
+Edward Thomas | The Manor Farm
+Paul Laurence Dunbar | Summer in the South
+Walt Whitman | Miracles
+W. H. Davies | The Kingfisher
+Robert Herrick | The Coming of Good Luck
+Edward Lear | The Owl and the Pussy-Cat
+James Stephens | The Rivals
+Carl Sandburg | Theme in Yellow
+Robert Louis Stevenson | Happy Thought
+Ralph Waldo Emerson | The Rhodora
+Walter de la Mare | Tired Tim
+Christopher Marlowe | The Passionate Shepherd to His Love
+Paul Laurence Dunbar | Invitation to Love
+Lewis Carroll | How Doth the Little Crocodile
+Walt Whitman | I Hear America Singing
+Oliver Herford | I Heard a Bird Sing
+G. K. Chesterton | The Donkey
+William Blake | Spring
 Sara Teasdale | The Coin
 Walter de la Mare | The Scribe
 Amy Lowell | A Decade
@@ -7,7 +33,6 @@ Edward Thomas | Cock-Crow
 Thomas Hardy | Proud Songsters
 Charlotte Mew | Sea Love
 Elinor Wylie | Velvet Shoes
-Carl Sandburg | Under the Harvest Moon
 H. D. | Oread
 Robert Herrick | Dreams
 John Clare | The Yellowhammer's Nest
@@ -15,103 +40,73 @@ Sara Teasdale | February Twilight
 Stephen Crane | A man saw a ball of gold in the sky
 Walter de la Mare | Silver
 Alice Meynell | A Letter from a Girl to Her Own Old Age
-Edwin Arlington Robinson | The House on the Hill
-Thomas Hardy | A Broken Appointment
-Paul Laurence Dunbar | The Debt
 Robert Bridges | London Snow
 D. H. Lawrence | Piano
 Amy Lowell | The Taxi
 Edward Thomas | Like the Touch of Rain
 Claude McKay | The Tropics in New York
-Carl Sandburg | Lost
 William Butler Yeats | The Cat and the Moon
 Emily Bronte | Fall, leaves, fall
 Thomas Hardy | Weathers
-Charlotte Mew | The Trees Are Down
 Edna St. Vincent Millay | Afternoon on a Hill
 A. E. Housman | Into my heart an air that kills
 Sara Teasdale | Stars
-Walter Savage Landor | Rose Aylmer
 Robert Louis Stevenson | Windy Nights
 Alice Meynell | Renouncement
-Edwin Arlington Robinson | Mr. Flood's Party
 John Clare | Autumn
 Langston Hughes | Mother to Son
 Gerard Manley Hopkins | Inversnaid
-Thomas Lovell Beddoes | Dream-Pedlary
 Robert Frost | A Patch of Old Snow
 Walter de la Mare | All That's Past
 Georgia Douglas Johnson | The Heart of a Woman
 Leigh Hunt | Jenny Kiss'd Me
-William Ernest Henley | Margaritae Sorori
-Carl Sandburg | Grass
 John Donne | The Sun Rising
-George Herbert | Virtue
 Thomas Campion | There Is a Garden in Her Face
-William Blake | The Fly
 William Butler Yeats | The Wild Swans at Coole
 Robert Frost | The Road Not Taken
 Langston Hughes | The Negro Speaks of Rivers
-Claude McKay | If We Must Die
 Emily Dickinson | Hope is the thing with feathers
 Percy Bysshe Shelley | Ozymandias
 Emily Dickinson | I'm nobody! Who are you?
-Robert Louis Stevenson | Requiem
 William Shakespeare | Sonnet 18: Shall I compare thee to a summer's day?
 Christina Rossetti | Remember
 William Blake | The Tyger
-Emily Dickinson | Because I could not stop for Death
 Gerard Manley Hopkins | Pied Beauty
 John Keats | On First Looking Into Chapman's Homer
-William Shakespeare | Sonnet 73: That time of year thou mayst in me behold
 George Gordon, Lord Byron | She Walks in Beauty
 Emily Dickinson | A bird came down the walk
 Edward Thomas | Adlestrop
 William Wordsworth | Composed upon Westminster Bridge
 Percy Bysshe Shelley | Music, when Soft Voices Die
-Emily Dickinson | There's a certain slant of light
 Robert Browning | Meeting at Night
 William Shakespeare | Sonnet 116: Let me not to the marriage of true minds
 Lord Alfred Tennyson | The Eagle
 Emily Dickinson | Tell all the truth but tell it slant
 Robert Herrick | To the Virgins, to Make Much of Time
-Christina Rossetti | Up-Hill
-William Blake | A Poison Tree
 James Henry Leigh Hunt | Jenny kiss'd Me
-Emily Dickinson | After great pain a formal feeling comes
 William Shakespeare | Sonnet 29: When, in disgrace with fortune and men's eyes
 Ernest Dowson | Vitae Summa Brevis
-Walter Savage Landor | Dying Speech of an Old Philosopher
 William Wordsworth | My Heart Leaps Up
-Gerard Manley Hopkins | Spring and Fall
 Emily Dickinson | I dwell in Possibility
 William Shakespeare | Sonnet 130: My mistress' eyes are nothing like the sun
-Paul Laurence Dunbar | We Wear the Mask
 William Ernest Henley | Invictus
 Emily Dickinson | The brain is wider than the sky
-John Donne | Death, be not proud
 Robert Burns | A Red, Red Rose
 William Wordsworth | The World Is Too Much with Us
 Emily Dickinson | I taste a liquor never brewed
 Christina Rossetti | Who Has Seen the Wind?
-William Blake | The Sick Rose
-Emily Dickinson | Success is counted sweetest
 Walt Whitman | A Noiseless Patient Spider
-William Shakespeare | Sonnet 30: When to the sessions of sweet silent thought
 Emma Lazarus | The New Colossus
-Emily Dickinson | I heard a fly buzz when I died
 Percy Bysshe Shelley | To the Moon
 Ben Jonson | Song: To Celia
 Emily Dickinson | A narrow fellow in the grass
 Robert Browning | Home-Thoughts, from Abroad
-John Keats | When I have fears that I may cease to be
 Emily Dickinson | Wild nights! Wild nights!
 William Shakespeare | Sonnet 55: Not marble nor the gilded monuments
 William Wordsworth | I Wandered Lonely As a Cloud
 Emily Dickinson | The soul selects her own society
 William Shakespeare | Sonnet 2: When forty winters shall besiege thy brow
 Christina Rossetti | A Birthday
-Emily Dickinson | Much madness is divinest sense
 William Shakespeare | Sonnet 12: When I do count the clock that tells the time
 George Gordon, Lord Byron | So, we'll go no more a roving
 Emily Dickinson | To make a prairie it takes a clover and one bee
@@ -127,27 +122,20 @@ Emily Dickinson | There is no frigate like a book
 William Shakespeare | Sonnet 65: Since brass, nor stone, nor earth, nor boundless sea
 Christina Rossetti | Spring Quiet
 Emily Dickinson | The grass so little has to do
-William Shakespeare | Sonnet 71: No longer mourn for me when I am dead
 Lewis Carroll | Jabberwocky
-Emily Dickinson | I died for beauty, but was scarce
 William Shakespeare | Sonnet 76: Why is my verse so barren of new pride
 Gerard Manley Hopkins | The Windhover
 Emily Dickinson | I'll tell you how the sun rose
 William Shakespeare | Sonnet 97: How like a winter hath my absence been
-William Blake | London
-Emily Dickinson | My life closed twice before its close
 William Shakespeare | Sonnet 98: From you have I been absent in the spring
 Edward Thomas | Tall Nettles
 Emily Dickinson | Some keep the Sabbath going to church
 William Shakespeare | Sonnet 104: To me, fair friend, you never can be old
 Robert Herrick | Delight in Disorder
-Emily Dickinson | The bustle in a house
 William Shakespeare | Sonnet 106: When in the chronicle of wasted time
 John Keats | On the Grasshopper and Cricket
 Emily Dickinson | A word is dead
-Edgar Allan Poe | Alone
 Emily Dickinson | To hear an oriole sing
-Paul Laurence Dunbar | Sympathy
 Emily Dickinson | Faith is a fine invention
 Edward Thomas | The Owl
 Emily Dickinson | Presentiment is that long shadow on the lawn
@@ -156,33 +144,21 @@ Emily Dickinson | I had been hungry all the years
 George Herbert | Love (III)
 Emily Dickinson | The pedigree of honey
 Joyce Kilmer | Trees
-Stephen Crane | In the desert
-John Clare | I Am
 John Keats | To Autumn
-William Blake | The Garden of Love
 Walt Whitman | O Me! O Life!
 Edward Thomas | Thaw
-Rupert Brooke | The Soldier
-Matthew Arnold | Dover Beach
 Robert Louis Stevenson | Bed in Summer
 Ralph Waldo Emerson | The Snow-Storm
 Percy Bysshe Shelley | Love's Philosophy
-Percy Bysshe Shelley | Mutability
-Christina Rossetti | A Better Resurrection
 William Butler Yeats | The Lake Isle of Innisfree
-Robert Frost | Fire and Ice
-Sara Teasdale | There Will Come Soft Rains
 Thomas Hardy | The Darkling Thrush
 A. E. Housman | When I was one-and-twenty
 Ezra Pound | The River-Merchant's Wife: A Letter
 Carl Sandburg | Fog
 John Masefield | Sea-Fever
 Edna St. Vincent Millay | First Fig
-William Butler Yeats | An Irish Airman foresees his Death
 Walter de la Mare | The Listeners
 Edwin Arlington Robinson | Miniver Cheevy
-Edwin Arlington Robinson | Richard Cory
-Thomas Hardy | The Man He Killed
 Robert Frost | Stopping by Woods on a Snowy Evening
 Sara Teasdale | Barter
 William Butler Yeats | He Wishes for the Cloths of Heaven

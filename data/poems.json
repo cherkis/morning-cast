@@ -195,36 +195,6 @@
   ]
  },
  {
-  "author": "Emily Dickinson",
-  "title": "Because I could not stop for Death",
-  "lines": [
-   "Because I could not stop for Death,",
-   "He kindly stopped for me;",
-   "The carriage held but just ourselves",
-   "And Immortality.",
-   "",
-   "We slowly drove, he knew no haste,",
-   "And I had put away",
-   "My labor, and my leisure too,",
-   "For his civility.",
-   "",
-   "We passed the school where children played,",
-   "Their lessons scarcely done;",
-   "We passed the fields of gazing grain,",
-   "We passed the setting sun.",
-   "",
-   "We paused before a house that seemed",
-   "A swelling of the ground;",
-   "The roof was scarcely visible,",
-   "The cornice but a mound.",
-   "",
-   "Since then 't is centuries; but each",
-   "Feels shorter than the day",
-   "I first surmised the horses' heads",
-   "Were toward eternity."
-  ]
- },
- {
   "author": "Gerard Manley Hopkins",
   "title": "Pied Beauty",
   "lines": [
@@ -263,26 +233,6 @@
   ]
  },
  {
-  "author": "William Shakespeare",
-  "title": "Sonnet 73: That time of year thou mayst in me behold",
-  "lines": [
-   "That time of year thou mayst in me behold",
-   "When yellow leaves, or none, or few, do hang",
-   "Upon those boughs which shake against the cold,",
-   "Bare ruin'd choirs, where late the sweet birds sang.",
-   "In me thou see'st the twilight of such day",
-   "As after sunset fadeth in the west;",
-   "Which by and by black night doth take away,",
-   "Death's second self, that seals up all in rest.",
-   "In me thou see'st the glowing of such fire,",
-   "That on the ashes of his youth doth lie,",
-   "As the death-bed, whereon it must expire,",
-   "Consum'd with that which it was nourish'd by.",
-   "This thou perceiv'st, which makes thy love more strong,",
-   "To love that well, which thou must leave ere long."
-  ]
- },
- {
   "author": "Emily Dickinson",
   "title": "A bird came down the walk",
   "lines": [
@@ -313,28 +263,6 @@
   ]
  },
  {
-  "author": "George Herbert",
-  "title": "Virtue",
-  "lines": [
-   "Sweet day, so cool, so calm, so bright,",
-   "The bridall of the earth and skie:",
-   "The dew shall weep thy fall to night;",
-   "For thou must die.",
-   "Sweet rose, whose hue angrie and brave",
-   "Bids the rash gazer wipe his eye:",
-   "Thy root is ever in its grave,",
-   "And thou must die.",
-   "Sweet spring, full of sweet dayes and roses,",
-   "A box where sweets compacted lie;",
-   "My musick shows ye have your closes,",
-   "And all must die.",
-   "Onely a sweet and vertuous soul,",
-   "Like season'd timber, never gives;",
-   "But though the whole world turn to coal,",
-   "Then chiefly lives."
-  ]
- },
- {
   "author": "Edward Thomas",
   "title": "Adlestrop",
   "lines": [
@@ -357,61 +285,6 @@
    "Close by, and round him, mistier,",
    "Farther and farther, all the birds",
    "Of Oxfordshire and Gloucestershire."
-  ]
- },
- {
-  "author": "Emily Dickinson",
-  "title": "There's a certain slant of light",
-  "lines": [
-   "There's a certain slant of light,",
-   "On winter afternoons,",
-   "That oppresses, like the weight",
-   "Of cathedral tunes.",
-   "",
-   "Heavenly hurt it gives us;",
-   "We can find no scar,",
-   "But internal difference",
-   "Where the meanings are.",
-   "",
-   "None may teach it anything,",
-   "'T is the seal, despair, --",
-   "An imperial affliction",
-   "Sent us of the air.",
-   "",
-   "When it comes, the landscape listens,",
-   "Shadows hold their breath;",
-   "When it goes, 't is like the distance",
-   "On the look of death."
-  ]
- },
- {
-  "author": "William Blake",
-  "title": "The Fly",
-  "lines": [
-   "Little Fly,",
-   "Thy summer's play",
-   "My thoughtless hand",
-   "Has brushed away.",
-   "",
-   "Am not I",
-   "A fly like thee?",
-   "Or art not thou",
-   "A man like me?",
-   "",
-   "For I dance",
-   "And drink, and sing,",
-   "Till some blind hand",
-   "Shall brush my wing.",
-   "",
-   "If thought is life",
-   "And strength and breath",
-   "And the want",
-   "Of thought is death;",
-   "",
-   "Then am I",
-   "A happy fly,",
-   "If I live,",
-   "Or if I die."
   ]
  },
  {
@@ -512,31 +385,6 @@
    "And, while ye may, go marry;",
    "For, having lost but once your prime,",
    "You may forever tarry."
-  ]
- },
- {
-  "author": "William Blake",
-  "title": "A Poison Tree",
-  "lines": [
-   "I was angry with my friend:",
-   "I told my wrath, my wrath did end.",
-   "I was angry with my foe:",
-   "I told it not, my wrath did grow.",
-   "",
-   "And I watered it in fears",
-   "Night and morning with my tears,",
-   "And I sunned it with smiles",
-   "And with soft deceitful wiles.",
-   "",
-   "And it grew both day and night,",
-   "Till it bore an apple bright,",
-   "And my foe beheld it shine,",
-   "and he knew that it was mine,--",
-   "",
-   "And into my garden stole",
-   "When the night had veiled the pole;",
-   "In the morning, glad, I see",
-   "My foe outstretched beneath the tree."
   ]
  },
  {
@@ -721,86 +569,6 @@
    "Ancient, dusky rivers.",
    "",
    "My soul has grown deep like the rivers."
-  ]
- },
- {
-  "author": "William Blake",
-  "title": "The Sick Rose",
-  "lines": [
-   "O rose, thou art sick!",
-   "The invisible worm,",
-   "That flies in the night,",
-   "In the howling storm,",
-   "",
-   "Has found out thy bed",
-   "Of crimson joy,",
-   "And his dark secret love",
-   "Does thy life destroy."
-  ]
- },
- {
-  "author": "Emily Dickinson",
-  "title": "Success is counted sweetest",
-  "lines": [
-   "Success is counted sweetest",
-   "By those who ne'er succeed.",
-   "To comprehend a nectar",
-   "Requires sorest need.",
-   "",
-   "Not one of all the purple host",
-   "Who took the flag to-day",
-   "Can tell the definition,",
-   "So clear, of victory,",
-   "",
-   "As he, defeated, dying,",
-   "On whose forbidden ear",
-   "The distant strains of triumph",
-   "Break, agonized and clear!"
-  ]
- },
- {
-  "author": "William Shakespeare",
-  "title": "Sonnet 30: When to the sessions of sweet silent thought",
-  "lines": [
-   "When to the sessions of sweet silent thought",
-   "I summon up remembrance of things past,",
-   "I sigh the lack of many a thing I sought,",
-   "And with old woes new wail my dear time's waste:",
-   "Then can I drown an eye, unused to flow,",
-   "For precious friends hid in death's dateless night,",
-   "And weep afresh love's long since cancell'd woe,",
-   "And moan the expense of many a vanish'd sight:",
-   "Then can I grieve at grievances foregone,",
-   "And heavily from woe to woe tell o'er",
-   "The sad account of fore-bemoaned moan,",
-   "Which I new pay as if not paid before.",
-   "But if the while I think on thee, dear friend,",
-   "All losses are restor'd and sorrows end."
-  ]
- },
- {
-  "author": "Emily Dickinson",
-  "title": "I heard a fly buzz when I died",
-  "lines": [
-   "I heard a fly buzz when I died;",
-   "The stillness round my form",
-   "Was like the stillness in the air",
-   "Between the heaves of storm.",
-   "",
-   "The eyes beside had wrung them dry,",
-   "And breaths were gathering sure",
-   "For that last onset, when the king",
-   "Be witnessed in his power.",
-   "",
-   "I willed my keepsakes, signed away",
-   "What portion of me I",
-   "Could make assignable, -- and then",
-   "There interposed a fly,",
-   "",
-   "With blue, uncertain, stumbling buzz,",
-   "Between the light and me;",
-   "And then the windows failed, and then",
-   "I could not see to see."
   ]
  },
  {
@@ -1102,44 +870,6 @@
   ]
  },
  {
-  "author": "Carl Sandburg",
-  "title": "Under the Harvest Moon",
-  "lines": [
-   "Under the harvest moon,",
-   "When the soft silver",
-   "Drips shimmering",
-   "Over the garden nights,",
-   "Death, the gray mocker,",
-   "Comes and whispers to you",
-   "As a beautiful friend",
-   "Who remembers.",
-   "",
-   "Under the summer roses",
-   "When the flagrant crimson",
-   "Lurks in the dusk",
-   "Of the wild red leaves,",
-   "Love, with little hands,",
-   "Comes and touches you",
-   "With a thousand memories,",
-   "And asks you",
-   "Beautiful, unanswerable questions."
-  ]
- },
- {
-  "author": "Emily Dickinson",
-  "title": "Much madness is divinest sense",
-  "lines": [
-   "Much madness is divinest sense",
-   "To a discerning eye;",
-   "Much sense the starkest madness.",
-   "'T is the majority",
-   "In this, as all, prevails.",
-   "Assent, and you are sane;",
-   "Demur, -- you're straightway dangerous,",
-   "And handled with a chain."
-  ]
- },
- {
   "author": "William Shakespeare",
   "title": "Sonnet 12: When I do count the clock that tells the time",
   "lines": [
@@ -1401,46 +1131,6 @@
  },
  {
   "author": "William Shakespeare",
-  "title": "Sonnet 71: No longer mourn for me when I am dead",
-  "lines": [
-   "No longer mourn for me when I am dead",
-   "Than you shall hear the surly sullen bell",
-   "Give warning to the world that I am fled",
-   "From this vile world with vilest worms to dwell:",
-   "Nay, if you read this line, remember not",
-   "The hand that writ it, for I love you so,",
-   "That I in your sweet thoughts would be forgot,",
-   "If thinking on me then should make you woe.",
-   "O! if,--I say you look upon this verse,",
-   "When I perhaps compounded am with clay,",
-   "Do not so much as my poor name rehearse;",
-   "But let your love even with my life decay;",
-   "Lest the wise world should look into your moan,",
-   "And mock you with me after I am gone."
-  ]
- },
- {
-  "author": "Emily Dickinson",
-  "title": "I died for beauty, but was scarce",
-  "lines": [
-   "I died for beauty, but was scarce",
-   "Adjusted in the tomb,",
-   "When one who died for truth was lain",
-   "In an adjoining room.",
-   "",
-   "He questioned softly why I failed?",
-   "\"For beauty,\" I replied.",
-   "\"And I for truth, -- the two are one;",
-   "We brethren are,\" he said.",
-   "",
-   "And so, as kinsmen met a night,",
-   "We talked between the rooms,",
-   "Until the moss had reached our lips,",
-   "And covered up our names."
-  ]
- },
- {
-  "author": "William Shakespeare",
   "title": "Sonnet 76: Why is my verse so barren of new pride",
   "lines": [
    "Why is my verse so barren of new pride,",
@@ -1507,31 +1197,6 @@
   ]
  },
  {
-  "author": "William Blake",
-  "title": "London",
-  "lines": [
-   "I wandered through each chartered street,",
-   "Near where the chartered Thames does flow,",
-   "A mark in every face I meet,",
-   "Marks of weakness, marks of woe.",
-   "",
-   "In every cry of every man,",
-   "In every infant's cry of fear,",
-   "In every voice, in every ban,",
-   "The mind-forged manacles I hear:",
-   "",
-   "How the chimney-sweeper's cry",
-   "Every blackening church appalls,",
-   "And the hapless soldier's sigh",
-   "Runs in blood down palace-walls.",
-   "",
-   "But most, through midnight streets I hear",
-   "How the youthful harlot's curse",
-   "Blasts the new-born infant's tear,",
-   "And blights with plagues the marriage-hearse."
-  ]
- },
- {
   "author": "Charlotte Mew",
   "title": "Sea Love",
   "lines": [
@@ -1544,21 +1209,6 @@
    "Wi' the moon's old glim on the grey, wet sand;",
    "An' him no more to me nor me to him",
    "Than the wind goin' over my hand."
-  ]
- },
- {
-  "author": "Emily Dickinson",
-  "title": "My life closed twice before its close",
-  "lines": [
-   "My life closed twice before its close;",
-   "It yet remains to see",
-   "If Immortality unveil",
-   "A third event to me,",
-   "",
-   "So huge, so hopeless to conceive,",
-   "As these that twice befell.",
-   "Parting is all we know of heaven,",
-   "And all we need of hell."
   ]
  },
  {
@@ -1588,28 +1238,6 @@
    "Two roads diverged in a wood, and I—",
    "I took the one less travelled by,",
    "And that has made all the difference."
-  ]
- },
- {
-  "author": "Christina Rossetti",
-  "title": "Up-Hill",
-  "lines": [
-   "Does the road wind up-hill all the way?",
-   "Yes, to the very end.",
-   "Will the day's journey take the whole long day?",
-   "From morn to night, my friend.",
-   "But is there for the night a resting-place?",
-   "A roof for when the slow dark hours begin.",
-   "May not the darkness hide it from my face?",
-   "You cannot miss that inn.",
-   "Shall I meet other wayfarers at night?",
-   "Those who have gone before.",
-   "Then must I knock, or call when just in sight?",
-   "They will not keep you standing at that door.",
-   "Shall I find comfort, travel-sore and weak?",
-   "Of labour you shall find the sum.",
-   "Will there be beds for me and all who seek?",
-   "Yea, beds for all who come."
   ]
  },
  {
@@ -1688,21 +1316,6 @@
   ]
  },
  {
-  "author": "Emily Dickinson",
-  "title": "The bustle in a house",
-  "lines": [
-   "The bustle in a house",
-   "The morning after death",
-   "Is solemnest of industries",
-   "Enacted upon earth, --",
-   "",
-   "The sweeping up the heart,",
-   "And putting love away",
-   "We shall not want to use again",
-   "Until eternity."
-  ]
- },
- {
   "author": "William Wordsworth",
   "title": "Composed upon Westminster Bridge",
   "lines": [
@@ -1777,55 +1390,6 @@
    "The \"tune is in the tree,\"",
    "The sceptic showeth me;",
    "\"No, sir! In thee!\""
-  ]
- },
- {
-  "author": "Claude McKay",
-  "title": "If We Must Die",
-  "lines": [
-   "If we must die, let it not be like hogs",
-   "Hunted and penned in an inglorious spot,",
-   "While round us bark the mad and hungry dogs,",
-   "Making their mock at our accursèd lot.",
-   "If we must die, O let us nobly die,",
-   "So that our precious blood may not be shed",
-   "In vain; then even the monsters we defy",
-   "Shall be constrained to honor us though dead!",
-   "O kinsmen! we must meet the common foe!",
-   "Though far outnumbered let us show us brave,",
-   "And for their thousand blows deal one death-blow!",
-   "What though before us lies the open grave?",
-   "Like men we'll face the murderous, cowardly pack,",
-   "Pressed to the wall, dying, but fighting back!"
-  ]
- },
- {
-  "author": "Paul Laurence Dunbar",
-  "title": "Sympathy",
-  "lines": [
-   "I know what the caged bird feels, alas!",
-   "When the sun is bright on the upland slopes;",
-   "When the wind stirs soft through the springing grass,",
-   "And the river flows like a stream of glass;",
-   "When the first bird sings and the first bud opes,",
-   "And the faint perfume from its chalice steals--",
-   "I know what the caged bird feels!",
-   "",
-   "I know why the caged bird beats his wing",
-   "Till its blood is red on the cruel bars;",
-   "For he must fly back to his perch and cling",
-   "When he fain would be on the bough a-swing;",
-   "And a pain still throbs in the old, old scars",
-   "And they pulse again with a keener sting--",
-   "I know why he beats his wing!",
-   "",
-   "I know why the caged bird sings, ah me,",
-   "When his wing is bruised and his bosom sore,--",
-   "When he beats his bars and he would be free;",
-   "It is not a carol of joy or glee,",
-   "But a prayer that he sends from his heart's deep core,",
-   "But a plea, that upward to Heaven he flings--",
-   "I know why the caged bird sings!"
   ]
  },
  {
@@ -1928,21 +1492,6 @@
   ]
  },
  {
-  "author": "Robert Louis Stevenson",
-  "title": "Requiem",
-  "lines": [
-   "Under the wide and starry sky,",
-   "Dig the grave and let me lie.",
-   "Glad did I live and gladly die,",
-   "And I laid me down with a will.",
-   "",
-   "This be the verse you grave for me:",
-   "Here he lies where he longed to be;",
-   "Home is the sailor; home from sea,",
-   "And the hunter home from the hill."
-  ]
- },
- {
   "author": "Joyce Kilmer",
   "title": "Trees",
   "lines": [
@@ -1958,32 +1507,6 @@
    "Who intimately lives with rain.",
    "Poems are made by fools like me,",
    "But only God can make a tree."
-  ]
- },
- {
-  "author": "John Clare",
-  "title": "I Am",
-  "lines": [
-   "I AM: yet what I am none cares or knows,",
-   "My friends forsake me like a memory lost;",
-   "I am the self-consumer of my woes,",
-   "They rise and vanish in oblivious host,",
-   "Like shades in love and death's oblivion lost;",
-   "And yet I am, and live with shadows tost",
-   "",
-   "Into the nothingness of scorn and noise,",
-   "Into the living sea of waking dreams,",
-   "Where there is neither sense of life nor joys,",
-   "But the vast shipwreck of my life's esteems;",
-   "And een the dearest--that I loved the best--",
-   "Are strange--nay, rather stranger than the rest.",
-   "",
-   "I long for scenes where man has never trod;",
-   "A place where woman never smiled or wept;",
-   "There to abide with my Creator, GOD,",
-   "And sleep as I in childhood sweetly slept:",
-   "Untroubling and untroubled where I lie;",
-   "The grass below--above the vaulted sky."
   ]
  },
  {
@@ -2028,36 +1551,6 @@
   ]
  },
  {
-  "author": "William Blake",
-  "title": "The Garden of Love",
-  "lines": [
-   "I laid me down upon a bank,",
-   "Where Love lay sleeping;",
-   "I heard among the rushes dank",
-   "Weeping, weeping.",
-   "",
-   "Then I went to the heath and the wild,",
-   "To the thistles and thorns of the waste;",
-   "And they told me how they were beguiled,",
-   "Driven out, and compelled to the chaste.",
-   "",
-   "I went to the Garden of Love,",
-   "And saw what I never had seen;",
-   "A Chapel was built in the midst,",
-   "Where I used to play on the green.",
-   "",
-   "And the gates of this Chapel were shut",
-   "And \"Thou shalt not,\" writ over the door;",
-   "So I turned to the Garden of Love",
-   "That so many sweet flowers bore.",
-   "",
-   "And I saw it was filled with graves,",
-   "And tombstones where flowers should be;",
-   "And priests in black gowns were walking their rounds,",
-   "And binding with briars my joys and desires."
-  ]
- },
- {
   "author": "Walt Whitman",
   "title": "O Me! O Life!",
   "lines": [
@@ -2084,26 +1577,6 @@
    "The speculating rooks at their nests cawed",
    "And saw from elm-tops, delicate as flower of grass,",
    "What we below could not see, Winter pass."
-  ]
- },
- {
-  "author": "Rupert Brooke",
-  "title": "The Soldier",
-  "lines": [
-   "If I should die, think only this of me:",
-   "That there's some corner of a foreign field",
-   "That is for ever England. There shall be",
-   "In that rich earth a richer dust concealed;",
-   "A dust whom England bore, shaped, made aware,",
-   "Gave once her flowers to love, her ways to roam;",
-   "A body of England's, breathing English air,",
-   "Washed by the rivers, blest by suns of home.",
-   "And think, this heart, all evil shed away,",
-   "A pulse in the eternal mind, no less",
-   "Gives somewhere back the thoughts by England given;",
-   "Her sights and sounds; dreams happy as her day;",
-   "And laughter, learnt of friends; and gentleness,",
-   "In hearts at peace, under an English heaven."
   ]
  },
  {
@@ -2167,67 +1640,6 @@
    "And the moonbeams kiss the sea:",
    "What is all this sweet work worth",
    "If thou kiss not me?"
-  ]
- },
- {
-  "author": "Percy Bysshe Shelley",
-  "title": "Mutability",
-  "lines": [
-   "The flower that smiles to-day",
-   "To-morrow dies;",
-   "All that we wish to stay",
-   "Tempts and then flies.",
-   "What is this world's delight?",
-   "Lightning that mocks the night,",
-   "Brief even as bright.",
-   "",
-   "Virtue, how frail it is!",
-   "Friendship how rare!",
-   "Love, how it sells poor bliss",
-   "For proud despair!",
-   "But we, though soon they fall,",
-   "Survive their joy, and all",
-   "Which ours we call.",
-   "",
-   "Whilst skies are blue and bright,",
-   "Whilst flowers are gay,",
-   "Whilst eyes that change ere night",
-   "Make glad the day;",
-   "Whilst yet the calm hours creep,",
-   "Dream thou--and from thy sleep",
-   "Then wake to weep."
-  ]
- },
- {
-  "author": "Christina Rossetti",
-  "title": "A Better Resurrection",
-  "lines": [
-   "I have no wit, no words, no tears;",
-   "My heart within me like a stone",
-   "Is numbed too much for hopes or fears.",
-   "Look right, look left, I dwell alone;",
-   "I lift mine eyes, but dimmed with grief",
-   "No everlasting hills I see;",
-   "My life is in the falling leaf:",
-   "O Jesus, quicken me.",
-   "",
-   "My life is like a faded leaf,",
-   "My harvest dwindled to a husk:",
-   "Truly my life is void and brief",
-   "And tedious in the barren dusk;",
-   "My life is like a frozen thing,",
-   "No bud nor greenness can I see:",
-   "Yet rise it shall--the sap of spring;",
-   "O Jesus, rise in me.",
-   "",
-   "My life is like a broken bowl,",
-   "A broken bowl that cannot hold",
-   "One drop of water for my soul",
-   "Or cordial in the searching cold;",
-   "Cast in the fire the perished thing;",
-   "Melt and remould it, till it be",
-   "A royal cup for Him, my King:",
-   "O Jesus, drink of me."
   ]
  }
 ]
