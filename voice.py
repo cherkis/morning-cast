@@ -25,7 +25,10 @@ def sounds(ipa):
     for a, b in (("ɝ", "ɜː"), ("r", "ɹ"), ("ʁ", "ɹ"), ("ʀ", "ɹ"), ("g", "ɡ"), ("'", "ˈ"), (":", "ː"), ("x", "k"), ("χ", "k"), ("ç", "ʃ"),
                  ("ø", "ɜː"), ("œ", "ɜː"), ("ɲ", "nj"), ("ʎ", "lj"), ("ɾ", "ɹ"), ("ɫ", "l"), ("ʏ", "ʊ"), ("ɥ", "w"), ("ɣ", "ɡ"), ("β", "b"), ("ːː", "ː")):
         ipa = ipa.replace(a, b)
-    return re.sub(rf"([ˈˌ])([^{VOWELS}ˈˌ ]+)(?=[{VOWELS}])", r"\2\1", ipa)
+    ipa = re.sub(r"ɜːɹ(?=[^aeiouæɑɔəɛɪʊʌ]|$)", "ɜː", ipa)
+    ipa = re.sub(rf"([ˈˌ])([^{VOWELS}ˈˌ ]+)(?=[{VOWELS}])", r"\2\1", ipa)
+    full = re.compile(rf"[{VOWELS.replace('ə', '')}]")  # a short word such as Bach needs its stress too, but not "de" or "von"
+    return " ".join(w if "ˈ" in w or not full.search(w) else full.sub(lambda m: "ˈ" + m[0], w, count=1) for w in ipa.split())
 
 
 def with_names(text, names, phonemize):

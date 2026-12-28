@@ -588,9 +588,9 @@ def pronounce(text):
     try:
         listed = ask(f"""A synthetic American voice will read this radio script. It reads foreign and unusual names by English spelling rules and gets many wrong, such as Röntgen, Curie, Goethe and Camus.
 List every name of a person, place, work or institution, and every foreign word, that is not plainly English in spelling and sound. Also list English names whose sound does not follow from the spelling, such as Pepys or Greenwich. When in doubt, list it. Leave out initials, everyday English words, and well-known names such as London, Paris or Charles.
-Give each word of a name separately, spelled exactly as in the script but without a plural or possessive s. "article" is the full name of the person, place or thing, as Wikipedia would title it.
+Give a name exactly as it stands in the script, but without a plural or possessive s: "Albert Camus" where the full name is written, and also "Camus" if the surname stands alone somewhere. Never list a first name or a particle such as "de", "la" or "van" by itself, unless it stands alone in the script. "article" is the full name of the person, place or thing, as Wikipedia would title it.
 Already known, leave out: {sorted(names)}
-Answer as JSON: [{{"word": "Röntgen", "article": "Wilhelm Röntgen"}}]
+Answer as JSON: [{{"word": "Wilhelm Röntgen", "article": "Wilhelm Röntgen"}}, {{"word": "Röntgen", "article": "Wilhelm Röntgen"}}]
 
 {text}""", best=True)
         new = {}
@@ -604,8 +604,8 @@ Answer as JSON: [{{"word": "Röntgen", "article": "Wilhelm Röntgen"}}]
             except Exception as x: print("  no pronunciation read for", a, type(x).__name__)
             time.sleep(1)
         rows = "\n".join(f"{w} (as in {a})" + (f"; Wikipedia prints {printed[a]}" if printed.get(a) else "") for w, a in new.items())
-        answer = ask(f"""Write how a careful American public-radio announcer says each of these words, in IPA. For the names of famous people use the pronunciation that educated English speakers use, which keeps close to the original language: Röntgen ˈrɛntɡən, Curie kjʊˈriː, Goethe ˈɡɜːtə, Camus kæˈmuː, Bach bɑːk, Dvořák ˈdvɔːrʒɑːk.
-Where Wikipedia prints an English pronunciation for the name, follow it. Where it prints only a foreign one, use the nearest English sounds. A printed pronunciation can cover the whole name: take only the part for the word asked.
+        answer = ask(f"""Write how a careful American public-radio announcer says each of these names, in IPA. For the names of famous people use the pronunciation that educated English speakers use, which keeps close to the original language: Röntgen ˈrɛntɡən, Curie kjʊˈriː, Goethe ˈɡɜːtə, Camus kæˈmuː, Bach bɑːk, Dvořák ˈdvɔːrʒɑːk.
+Where Wikipedia prints an English pronunciation for the name, follow it. Where it prints only a foreign one, use the nearest English sounds. A printed pronunciation can cover more or less than the name asked: use what fits, and give all the words of the name asked, with a space between them. Say a surname the same way with and without the first name.
 Use only these sounds: p b t d k ɡ f v θ ð s z ʃ ʒ tʃ dʒ h m n ŋ l r w j, and the vowels iː i ɪ eɪ ɛ æ ɑː ɔː oʊ ʊ uː ʌ ə ɜː ɚ aɪ aʊ ɔɪ. Mark the stressed syllable of every word of two or more syllables with ˈ before it.
 Answer as JSON: [{{"word": "Röntgen", "ipa": "ˈrɛntɡən"}}]
 
