@@ -572,6 +572,55 @@ Answer as JSON, "yes" or "no" and a reason in a few words: ["yes", "..."]
     return intro, p
 
 
+# ---------- names ----------
+def printed_sounds(name):
+    """What the head of a person's or place's Wikipedia article says about its pronunciation."""
+    q = {"action": "parse", "page": name, "prop": "text", "section": 0, "redirects": 1, "format": "json", "formatversion": 2}
+    j = get(f"{WIKI}/w/api.php", params=q).json()
+    if "parse" not in j: return ""
+    found = [x.get_text("", strip=True) for x in BeautifulSoup(j["parse"]["text"], "html.parser").select("p .IPA")]
+    return "; ".join(dict.fromkeys(x for x in found if x))[:200]
+
+
+def pronounce(text):
+    """Finds the names a synthetic voice would get wrong, works out how they are said, and keeps them in names.json."""
+    names = load("names.json")
+    try:
+        listed = ask(f"""A synthetic American voice will read this radio script. It reads foreign and unusual names by English spelling rules and gets many wrong, such as Röntgen, Curie, Goethe and Camus.
+List every name of a person, place, work or institution, and every foreign word, that is not plainly English in spelling and sound. Also list English names whose sound does not follow from the spelling, such as Pepys or Greenwich. When in doubt, list it. Leave out initials, everyday English words, and well-known names such as London, Paris or Charles.
+Give each word of a name separately, spelled exactly as in the script but without a plural or possessive s. "article" is the full name of the person, place or thing, as Wikipedia would title it.
+Already known, leave out: {sorted(names)}
+Answer as JSON: [{{"word": "Röntgen", "article": "Wilhelm Röntgen"}}]
+
+{text}""", best=True)
+        new = {}
+        for x in listed:
+            w = str(x.get("word", "")).strip() if isinstance(x, dict) else ""
+            if w and w in text and w not in names and len(new) < 60: new[w] = str(x.get("article") or w)
+        if not new: return names
+        printed = {}
+        for a in list(dict.fromkeys(new.values()))[:20]:
+            try: printed[a] = printed_sounds(a)
+            except Exception as x: print("  no pronunciation read for", a, type(x).__name__)
+            time.sleep(1)
+        rows = "\n".join(f"{w} (as in {a})" + (f"; Wikipedia prints {printed[a]}" if printed.get(a) else "") for w, a in new.items())
+        answer = ask(f"""Write how a careful American public-radio announcer says each of these words, in IPA. For the names of famous people use the pronunciation that educated English speakers use, which keeps close to the original language: Röntgen ˈrɛntɡən, Curie kjʊˈriː, Goethe ˈɡɜːtə, Camus kæˈmuː, Bach bɑːk, Dvořák ˈdvɔːrʒɑːk.
+Where Wikipedia prints an English pronunciation for the name, follow it. Where it prints only a foreign one, use the nearest English sounds. A printed pronunciation can cover the whole name: take only the part for the word asked.
+Use only these sounds: p b t d k ɡ f v θ ð s z ʃ ʒ tʃ dʒ h m n ŋ l r w j, and the vowels iː i ɪ eɪ ɛ æ ɑː ɔː oʊ ʊ uː ʌ ə ɜː ɚ aɪ aʊ ɔɪ. Mark the stressed syllable of every word of two or more syllables with ˈ before it.
+Answer as JSON: [{{"word": "Röntgen", "ipa": "ˈrɛntɡən"}}]
+
+{rows}""", best=True)
+        answer = {x.get("word"): x.get("ipa") for x in answer if isinstance(x, dict)}
+        for w in new:
+            ipa = answer.get(w, "")
+            if isinstance(ipa, str) and re.fullmatch(r"[pbtdkɡgfvθðszʃʒhmnŋlrɹwjiɪeɛæɑɔoʊuʌəɜɚaːˈˌ ]{2,60}", ipa.strip()): names[w] = ipa.strip()
+            else: print("  no usable pronunciation for", w, ipa)
+        print("  names:", ", ".join(f"{w} {names[w]}" for w in new if w in names))
+        save("names.json", dict(sorted(names.items())))
+    except Exception as x: print("  names not looked up:", type(x).__name__, x)
+    return names
+
+
 # ---------- publishing ----------
 def feed(eps):
     owner, repo = os.environ.get("GITHUB_REPOSITORY", "you/morning-cast").split("/")
@@ -627,12 +676,13 @@ def main(trial=False):
     for stanza in "\n".join(p["lines"]).split("\n\n"):  # whole stanzas, so that the voice carries on from line to line
         if stanza.strip(): seq += [("verse", P, stanza.strip()), ("pause", .75)]
     seq += [("pause", 1.8), ("say", H, f"{p['author']}. That is your morning. Go gently."), ("music", "short")]
+    print("names"); names = pronounce("\n".join(s[2] for s in seq if s[0] in ("say", "verse")))
     if trial:
         print("\n\n".join(["=== SCRIPT"] + [s[2] for s in seq if s[0] in ("say", "verse")] + ["=== SOURCES"] + [f"{s['source']}: {s['title']} {s['url']}" for s in sources]))
         print(f"Copilot AI credits used: {sum(CREDITS):.1f}"); return
     import voice
     print("voice"); name = f"{day:%Y-%m-%d}.mp3"
-    seconds = voice.record(seq, SITE / name, f"{CFG['title']}, {spoken}", CFG)
+    seconds = voice.record(seq, SITE / name, f"{CFG['title']}, {spoken}", CFG, names)
     (SITE / "cover.png").write_bytes((HERE / "cover.png").read_bytes())
     db = SITE / "episodes.json"
     eps = [e for e in (json.loads(db.read_text()) if db.exists() else []) if e["file"] != name]
@@ -647,4 +697,6 @@ def main(trial=False):
     if CREDITS: print(f"Copilot AI credits used today: {sum(CREDITS):.1f}")
 
 
-if __name__ == "__main__": main(trial="--trial" in sys.argv)
+if __name__ == "__main__":
+    if "--names" in sys.argv: pronounce(sys.argv[-1])  # a test: how would the names in this text be said?
+    else: main(trial="--trial" in sys.argv)
