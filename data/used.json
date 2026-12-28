@@ -11,7 +11,9 @@
   "Radium",
   "the koan of Hyakujo's fox",
   "Fanny Cradock",
-  "Second voyage of HMS Beagle"
+  "Second voyage of HMS Beagle",
+  "Antoine Furetière",
+  "Wilhelm Röntgen"
  ],
  "poems": [
   "The Oxen",
@@ -21,7 +23,8 @@
   "Hope is the thing with feathers",
   "I'm nobody!  Who are you?",
   "The Lamb",
-  "Velvet Shoes"
+  "Velvet Shoes",
+  "The Scribe"
  ],
  "headlines": [
   "Attacks spread across Persian Gulf, raising oil and shipping risks",
@@ -43,7 +46,11 @@
   "Levent Alpöge AI proof of the generalized Riemann hypothesis",
   "Stool test detects colorectal cancer, University of Geneva",
   "Life beneath Arctic sea ice in winter",
-  "Coffee quality decline near Antigua, Guatemala"
+  "Coffee quality decline near Antigua, Guatemala",
+  "US says it has launched a military strike on Cuba",
+  "Skin-inspired coating repels water and slows fires",
+  "Beaver family creates new wetland habitat in Lincolnshire",
+  "Record Himalayan snow and rain raise avalanche and landslide risks"
  ],
  "poems_tried": [
   "Emily Dickinson | Hope is the thing with feathers",
@@ -149,11 +156,20 @@
   "Thomas Hardy | Proud Songsters",
   "Charlotte Mew | Sea Love",
   "Elinor Wylie | Velvet Shoes",
-  "Carl Sandburg | Under the Harvest Moon"
+  "Carl Sandburg | Under the Harvest Moon",
+  "W. H. Davies | Leisure",
+  "Robert Frost | The Pasture",
+  "William Blake | Laughing Song",
+  "John Clare | Little Trotty Wagtail",
+  "Edna St. Vincent Millay | Travel",
+  "Ralph Waldo Emerson | Fable",
+  "John Masefield | Laugh and Be Merry",
+  "Edward Thomas | The Manor Farm"
  ],
  "dev_days": [],
  "story_kinds": [
   "day"
  ],
- "tale_day": "2026-12-26"
+ "tale_day": "2026-12-26",
+ "poems_unfit": []
 }
