@@ -59,6 +59,14 @@
   ]
  },
  {
+  "author": "Robert Louis Stevenson",
+  "title": "Happy Thought",
+  "lines": [
+   "The world is so full of a number of things,",
+   "I'm sure we should all be as happy as kings."
+  ]
+ },
+ {
   "author": "William Butler Yeats",
   "title": "When You Are Old",
   "lines": [
@@ -102,6 +110,16 @@
    "",
    "A poor life this if, full of care,",
    "We have no time to stand and stare."
+  ]
+ },
+ {
+  "author": "Robert Herrick",
+  "title": "The Coming of Good Luck",
+  "lines": [
+   "So good luck came, and on my roof did light,",
+   "Like noiseless snow, or as the dew of night:",
+   "Not all at once, but gently, as the trees",
+   "Are by the sunbeams tickled by degrees."
   ]
  },
  {
@@ -1007,6 +1025,42 @@
   ]
  },
  {
+  "author": "Edward Lear",
+  "title": "The Owl and the Pussy-Cat",
+  "lines": [
+   "The Owl and the Pussy-Cat went to sea",
+   "In a beautiful pea-green boat;",
+   "They took some honey, and plenty of money",
+   "Wrapped up in a five-pound note.",
+   "The Owl looked up to the moon above,",
+   "And sang to a small guitar,",
+   "\"O lovely Pussy! O Pussy, my love!",
+   "What a beautiful Pussy you are,—",
+   "You are,",
+   "What a beautiful Pussy you are!\"",
+   "Pussy said to the Owl, \"You elegant fowl!",
+   "How wonderful sweet you sing!",
+   "Oh, let us be married,—too long we have tarried,—",
+   "But what shall we do for a ring?\"",
+   "They sailed away for a year and a day",
+   "To the land where the Bong-tree grows,",
+   "And there in a wood a piggy-wig stood",
+   "With a ring in the end of his nose,—",
+   "His nose,",
+   "With a ring in the end of his nose.",
+   "\"Dear Pig, are you willing to sell for one shilling",
+   "Your ring?\" Said the piggy, \"I will.\"",
+   "So they took it away, and were married next day",
+   "By the turkey who lives on the hill.",
+   "They dined upon mince and slices of quince,",
+   "Which they ate with a runcible spoon,",
+   "And hand in hand on the edge of the sand",
+   "They danced by the light of the moon,—",
+   "The moon,",
+   "They danced by the light of the moon."
+  ]
+ },
+ {
   "author": "William Shakespeare",
   "title": "Sonnet 12: When I do count the clock that tells the time",
   "lines": [
@@ -1267,6 +1321,24 @@
   ]
  },
  {
+  "author": "Paul Laurence Dunbar",
+  "title": "Summer in the South",
+  "lines": [
+   "The Oriole sings in the greening grove",
+   "As if he were half-way waiting,",
+   "The rosebuds peep from their hoods of green,",
+   "Timid, and hesitating.",
+   "The rain comes down in a torrent sweep",
+   "And the nights smell warm and pinety,",
+   "The garden thrives, but the tender shoots",
+   "Are yellow-green and tiny.",
+   "Then a flash of sun on a waiting hill,",
+   "Streams laugh that erst were quiet,",
+   "The sky smiles down with a dazzling blue",
+   "And the woods run mad with riot."
+  ]
+ },
+ {
   "author": "William Shakespeare",
   "title": "Sonnet 76: Why is my verse so barren of new pride",
   "lines": [
@@ -1311,6 +1383,75 @@
    "A dominie in gray",
    "Put gently up the evening bars,",
    "And led the flock away."
+  ]
+ },
+ {
+  "author": "W. H. Davies",
+  "title": "The Kingfisher",
+  "lines": [
+   "It was the Rainbow gave thee birth,",
+   "And left thee all her lovely hues;",
+   "And, as her mother’s name was Tears,",
+   "So runs it in thy blood to choose",
+   "For haunts the lonely pools, and keep",
+   "In company with trees that weep.",
+   "Go you and, with such glorious hues,",
+   "Live with proud Peacocks in green parks;",
+   "On lawns as smooth as shining glass,",
+   "Let every feather show its mark;",
+   "Get thee on boughs and clap thy wings",
+   "Before the windows of proud kings.",
+   "Nay, lovely Bird, thou art not vain;",
+   "Thou hast no proud ambitious mind;",
+   "I also love a quiet place",
+   "That’s green, away from all mankind;",
+   "A lonely pool, and let a tree",
+   "Sigh with her bosom over me."
+  ]
+ },
+ {
+  "author": "Walt Whitman",
+  "title": "Miracles",
+  "lines": [
+   "Why! who makes much of a miracle?",
+   "As to me, I know of nothing else but miracles,",
+   "Whether I walk the streets of Manhattan,",
+   "Or dart my sight over the roofs of houses toward the sky,",
+   "Or wade with naked feet along the beach, just in the edge of the water,",
+   "Or stand under trees in the woods,",
+   "Or talk by day with any one I love—or sleep in the bed at night with any one I love,",
+   "Or sit at table at dinner with my mother,",
+   "Or look at strangers opposite me riding in the car,",
+   "Or watch honey-bees busy around the hive, of a summer forenoon,",
+   "Or animals feeding in the fields,",
+   "Or birds—or the wonderfulness of insects in the air,",
+   "Or the wonderfulness of the sun-down—or of stars shining so quiet and bright,",
+   "Or the exquisite, delicate, thin curve of the new moon in spring;",
+   "Or whether I go among those I like best, and that like me best—mechanics, boatmen,",
+   "farmers,",
+   "Or among the savans—or to the soiree—or to the opera,",
+   "Or stand a long while looking at the movements of machinery,",
+   "Or behold children at their sports,",
+   "Or the admirable sight of the perfect old man, or the perfect old woman,",
+   "Or the sick in hospitals, or the dead carried to burial,",
+   "Or my own eyes and figure in the glass;",
+   "These, with the rest, one and all, are to me miracles,",
+   "The whole referring—yet each distinct, and in its place.",
+   "",
+   "To me, every hour of the light and dark is a miracle,",
+   "Every cubic inch of space is a miracle,",
+   "Every square yard of the surface of the earth is spread with the same,",
+   "Every foot of the interior swarms with the same;",
+   "Every spear of grass—the frames, limbs, organs, of men and women, and all that",
+   "concerns",
+   "them,",
+   "All these to me are unspeakably perfect miracles.",
+   "",
+   "To me the sea is a continual miracle;",
+   "The fishes that swim—the rocks—the motion of the waves—the ships, with men",
+   "in",
+   "them,",
+   "What stranger miracles are there?"
   ]
  },
  {
@@ -1562,6 +1703,27 @@
    "Salted and sobered, too, by the bird's voice",
    "Speaking for all who lay under the stars,",
    "Soldiers and poor, unable to rejoice."
+  ]
+ },
+ {
+  "author": "Carl Sandburg",
+  "title": "Theme in Yellow",
+  "lines": [
+   "I spot the hills",
+   "With yellow balls in autumn.",
+   "I light the prairie cornfields",
+   "Orange and tawny gold clusters",
+   "And I am called pumpkins.",
+   "On the last of October",
+   "When dusk is fallen",
+   "Children join hands",
+   "And circle round me",
+   "Singing ghost songs",
+   "And love to the harvest moon;",
+   "I am a jack-o'-lantern",
+   "With terrible teeth",
+   "And the children know",
+   "I am fooling."
   ]
  },
  {

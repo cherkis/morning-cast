@@ -13,7 +13,9 @@
   "Fanny Cradock",
   "Second voyage of HMS Beagle",
   "Antoine Furetière",
-  "Wilhelm Röntgen"
+  "Wilhelm Röntgen",
+  "Pablo Casals",
+  "HMS Warrior (1860)"
  ],
  "poems": [
   "The Oxen",
@@ -24,7 +26,8 @@
   "I'm nobody!  Who are you?",
   "The Lamb",
   "Velvet Shoes",
-  "The Scribe"
+  "The Scribe",
+  "A Birthday"
  ],
  "headlines": [
   "Attacks spread across Persian Gulf, raising oil and shipping risks",
@@ -50,7 +53,12 @@
   "US says it has launched a military strike on Cuba",
   "Skin-inspired coating repels water and slows fires",
   "Beaver family creates new wetland habitat in Lincolnshire",
-  "Record Himalayan snow and rain raise avalanche and landslide risks"
+  "Record Himalayan snow and rain raise avalanche and landslide risks",
+  "Denisovan forearm bone found in Chinese cave",
+  "Eye-health nutrient shows promise in early cancer experiments",
+  "Texas space lab opens with Moon and Mars simulators",
+  "Oil companies emerge as buyers of carbon removal",
+  "Major breach of Ansible's official registry"
  ],
  "poems_tried": [
   "Emily Dickinson | Hope is the thing with feathers",
@@ -164,9 +172,19 @@
   "Edna St. Vincent Millay | Travel",
   "Ralph Waldo Emerson | Fable",
   "John Masefield | Laugh and Be Merry",
-  "Edward Thomas | The Manor Farm"
+  "Edward Thomas | The Manor Farm",
+  "Paul Laurence Dunbar | Summer in the South",
+  "Walt Whitman | Miracles",
+  "W. H. Davies | The Kingfisher",
+  "Robert Herrick | The Coming of Good Luck",
+  "Edward Lear | The Owl and the Pussy-Cat",
+  "James Stephens | The Rivals",
+  "Carl Sandburg | Theme in Yellow",
+  "Robert Louis Stevenson | Happy Thought"
  ],
- "dev_days": [],
+ "dev_days": [
+  "2026-12-29"
+ ],
  "story_kinds": [
   "day"
  ],
