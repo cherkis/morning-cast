@@ -12,6 +12,9 @@ on:
       names:
         description: Text whose names should be looked up, to see how they would be said
         default: ""
+      day:
+        description: A date such as 2027-01-15, to see which stories would be told on it
+        default: ""
 permissions:
   contents: read
 jobs:
@@ -24,7 +27,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -q requests feedparser beautifulsoup4
-      - if: ${{ !inputs.script && inputs.names == '' }}
+      - if: ${{ !inputs.script && inputs.names == '' && inputs.day == '' }}
         run: python -u check.py "$FIRST"
         env:
           FIRST: ${{ inputs.first }}
@@ -38,3 +41,9 @@ jobs:
         env:
           NAMES: ${{ inputs.names }}
           COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN }}
+      - if: inputs.day != ''
+        run: npm install -g @github/copilot@1.0.129 && python -u cast.py --stories "$DAY" || echo "::warning::the stories could not be written"
+        env:
+          DAY: ${{ inputs.day }}
+          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN }}
+          LISTENER_NOTES: ${{ secrets.LISTENER_NOTES }}

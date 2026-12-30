@@ -1,14 +1,11 @@
 # Koans, fables and old tales with a point, for a short extra piece every few days. Same format as topics.txt.
 the koan of Joshu's dog | The Gateless Gate/Joshu's Dog
 the koan of Hyakujo's fox | The Gateless Gate/Hyakujo's Fox
-How Much Land Does a Man Need?
 the Japanese ghost story Mujina | Kwaidan: Stories and Studies of Strange Things/Mujina
 the koan of Gutei's finger | The Gateless Gate/Gutei's Finger
 The Farmer and his Sons
 the koan called Bells and Robes | The Gateless Gate/Bells And Robes
 The Foolish Old Man Removes the Mountains
-the Japanese legend Yuki-Onna, the Snow Woman | Kwaidan: Stories and Studies of Strange Things/Yuki-Onna
-Appointment in Samarra
 Aesop's fable The Fox and the Grapes | The Fables of Æsop (Jacobs)/The Fox and the Grapes
 Androcles
 Baucis and Philemon
@@ -16,12 +13,10 @@ The old man lost his horse
 the koan Tozan's Three Pounds | The Gateless Gate/Tozan's Three Pounds
 the koan Not the Wind, Not the Flag | The Gateless Gate/Not The Wind, Not The Flag
 Sword of Damocles
-the Japanese story of Oshidori, the mandarin ducks | Kwaidan: Stories and Studies of Strange Things/Oshidori
 the koan Zuigan Calls His Own Master | The Gateless Gate/Zuigan Calls His Own Master
 The Emperor's New Clothes
 the koan Without Words, Without Silence | The Gateless Gate/Without Words, Without Silence
 Stone Soup
-the Japanese story Diplomacy | Kwaidan: Stories and Studies of Strange Things/Diplomacy
 the koan Everyday Life Is the Path | The Gateless Gate/Everyday Life Is The Path
 Blind men and an elephant
 Nasreddin
@@ -30,13 +25,10 @@ The Frogs Who Desired a King
 the koan Meeting a Zen Master on the Road | The Gateless Gate/Meeting A Zen Master On The Road
 the koan Joshu Investigates | The Gateless Gate/Joshu Investigates
 The milkmaid and her pail
-the Japanese story A Dead Secret | Kwaidan: Stories and Studies of Strange Things/A Dead Secret
 the koan Tipping Over a Water Vase | The Gateless Gate/Tipping Over A Water Vase
-Aesop's fable The Old Man and Death | The Fables of Æsop (Jacobs)/The Old Man and Death
 the koan of the buffalo and the enclosure | The Gateless Gate/A Buffalo Passes Through The Enclosure
 the koan Bodhidharma Pacifies the Mind | The Gateless Gate/Bodhidharma Pacifies The Mind
 The Miser and his Gold
-the cherry tree of the sixteenth day, a Japanese legend | Kwaidan: Stories and Studies of Strange Things/Jiu-Roku-Zakura
 the koan Proceed from the Top of the Pole | The Gateless Gate/Proceed From The Top Of The Pole
 Aesop's fable Belling the Cat | The Fables of Æsop (Jacobs)/Belling the Cat
 the koan Keichu's Wheel | The Gateless Gate/Keichu's Wheel

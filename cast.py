@@ -345,48 +345,109 @@ def library(topic):
     return out
 
 
+MOOD = """It is the start of the listener's day. Nothing bleak: no story that turns on a death, a killing, a suicide, an execution, cruelty, madness, ruin or despair, or that ends badly for the people we have come to like. Danger that is survived, a rogue who is found out, and a quiet or wistful note are all fine, and so is serious matter that ends well or leaves the listener with wonder."""
+
+STORY = """A story follows one thread: a person, a scene, a chance, an obsession, a joke, a discovery, a journey. It needs no problem and no set plot, only something that happens and that one would like to tell a friend. Each sentence leads to the next, and we see people do and say things. It is not a chronicle, in which fact follows fact: dates, stages, sums, offices, achievements, or what became of a company, a building or a railway afterwards.
+Its length follows how much story there is. A small one, with one lovely detail in it, is told in half a minute and is as welcome as a long one. It is never filled up with facts."""
+
+
 def stories(used, day):
     """Two stories tied to the date: ([paragraphs, paragraphs], sources, what the day is about)."""
     cs = candidates(used, day)
     listing = "\n".join(f"{i}. {c['text']}" + (f" {{articles: {'; '.join(c['pages'])}}}" if len(c.get("pages", [])) > 1 else "") for i, c in enumerate(cs))
-    question = f"""A morning radio show in the spirit of an old-fashioned literary almanac tells two true stories or legends a day, both tied to the date, chosen so that the listener can retell them at lunch or at work. Today is {day:%B} {day.day}.
-Choose three candidates for the first story: an odd, funny or dramatic episode that happened on this day, or a scene from the life of someone born or gone on this day.
-Choose three candidates for the second story: an invention, a discovery, an exploration or another historic event tied to this day, best of all one with obstacles, rivals or luck in it.
-Take them from the list of today's anniversaries below. You may also name English Wikipedia articles that are not on the list, if you are sure that the article itself gives {day:%B} {day.day} as the date of what happened. Among equally good tales prefer round anniversaries, such as 50, 100 or 200 years.
-Each must hold a juicy tale with enough in it for two or three minutes: people who want something, trouble, a turn nobody expects, and a line or a number that is easy to remember. A mere first, launch, premiere or birth is not a story, and neither is the plot of an opera, a novel or a film.
+    seen = {plain(x) for x in used["stories"]}
+
+    def choose(refused):
+        """The writer's candidates for both stories, best first."""
+        again = f"\nThese were looked at and hold no good tale, so choose others: {refused}" if refused else ""
+        for _ in range(2):
+            try:
+                picks = [p for p in ask(f"""A morning radio show in the spirit of an old-fashioned literary almanac tells two true stories or legends a day, both tied to the date, chosen so that the listener can retell them at lunch or at work. Today is {day:%B} {day.day}.
+{STORY}
+{MOOD}
+Choose five candidates for the first story: an odd, funny or dramatic episode that happened on this day, or one from the life of someone born or gone on this day.
+Choose five candidates for the second story: the tale behind an invention, a discovery, an exploration or another historic event of this day, or one from the life of a scientist, inventor or explorer born or gone on this day.
+The date is only the peg. What counts is the tale, and it may be any episode in the life of the person or in the making of the thing, at any time. If the best tale is told in the article about a person, name that article and not the one about the event.
+Before you list a candidate, tell yourself its tale. Put those with a rich tale first; one with a small but charming tale may follow. If you know none, leave the candidate out, however famous or round the anniversary is. The plot of an opera, a novel or a film does not count.
+Take them from the list of today's anniversaries below. You may also name English Wikipedia articles that are not on the list, if you are sure that the article itself gives {day:%B} {day.day} as a date.
 Welcome are writers, artists, composers, philosophers, scientists, inventors, explorers, impostors, legends and odd episodes of history. The two stories should come from different fields.
 No politics of today, no sports, no celebrities of today, no atrocities, disasters or murders, and nothing that would put a listener off breakfast.
-Told lately: {used['stories'][-16:]}
-{wishes()}Answer as JSON, best first in each group. "article" is the exact title of the Wikipedia article the tale is in. Leave out "entry" for an article that is not on the list:
-[{{"use": "first", "entry": 12, "article": "..."}}, {{"use": "second", "entry": 40}}, {{"use": "second", "article": "..."}}]
+Told lately: {used['stories'][-16:]}{again}
+{wishes()}Answer as JSON, best first in each group. "article" is the exact title of the Wikipedia article the tale is in. Leave out "entry" for an article that is not on the list. "tale" is the tale in one sentence:
+[{{"use": "first", "entry": 12, "article": "...", "tale": "..."}}, {{"use": "second", "article": "...", "tale": "..."}}]
 
-{listing}"""
-    picks = []
-    for _ in range(2):
-        try: picks = [p for p in ask(question, best=True) if isinstance(p, dict)]
-        except (RuntimeError, ValueError) as x: print("  no choice of story:", x)
-        if any(p.get("use") == "first" for p in picks): break
-    told, sources, about = [], [], []
-    for use in ("first", "second"):
+{listing}""", best=True) if isinstance(p, dict)]
+                if picks: return picks
+            except (RuntimeError, ValueError) as x: print("  no choice of story:", x)
+        return []
+
+    def fetch(picks, use, most=4):
+        """What there is to read about the candidates: [(name, candidate, sources and texts)]."""
         shelves = []
         for p in [p for p in picks if p.get("use") == use]:
             try:
-                n, page = p.get("entry"), str(p.get("article", ""))
-                c = cs[n] if isinstance(n, int) and 0 <= n < len(cs) else {"kind": "article", "pages": [page], "text": ""}
+                n, page = p.get("entry"), str(p.get("article") or "")
+                c = dict(cs[n]) if isinstance(n, int) and 0 <= n < len(cs) else {"kind": "article", "pages": [page], "text": ""}
+                if page and page not in c["pages"]: c["pages"] = [page] + c["pages"]
                 name, shelf = gather(c, page)
                 if c["kind"] == "article" and not re.search(rf"{day:%B} {day.day}\b|\b{day.day} {day:%B}", shelf[0][1]): raise ValueError("its article does not mention the date")
-                if plain(name) in {plain(x) for x in used["stories"]}: continue
+                if plain(name) in seen or name in [x[0] for x in shelves]: continue
                 shelves.append((name, c, shelf)); print(f"  {use} story, candidate: {name} ({c['kind']})")
             except Exception as x: print("  candidate skipped:", p, x)
-            if len(shelves) == 2: break
-        if not shelves:
-            t = next((t for t in topics() if t[0] not in used["stories"]), topics()[0])  # nothing from today: the next subject on our own list
-            shelves = [(t[0], {"kind": "ours", "text": ""}, library(t))]
-        try: name, c, shelf, paras = tell(shelves, day, use == "second")
-        except Exception as x: print(f"  no {use} story:", type(x).__name__, x); continue
-        told.append(paras); sources += [s for s, _ in shelf]; about.append(name); used["stories"].append(name)
+            if len(shelves) == most: break
+        return shelves
+
+    told, sources, about, picks, refused = [], [], [], choose([]), []
+    for use in ("first", "second"):
+        best = weigh(fetch(picks, use))
+        if not best or best[0][0] < 6:
+            refused += [b[1] for b in best]; print(f"  no good {use} story yet, looking again")
+            best = sorted(best + weigh(fetch(choose(refused), use)), key=lambda b: -b[0])
+        if not best:  # nothing from today: the next subjects on our own list
+            shelves = []
+            for t in [t for t in topics() if t[0] not in used["stories"]][:3]:
+                try: shelves.append((t[0], {"kind": "ours", "text": ""}, library(t)))
+                except Exception as x: print("  subject skipped:", t[0], x)
+            best = sorted(best + weigh(shelves), key=lambda b: -b[0])
+        spare = None
+        for score, name, c, shelf, plot, words in best[:3]:
+            try: paras, good = tell(name, c, shelf, plot, words, day, use == "second")
+            except Exception as x: print(f"  {name} could not be told:", type(x).__name__, x); continue
+            print(f"  {use} story: {name}, {sum(len(p.split()) for p in paras)} words, {'passed' if good else 'not good enough'}")
+            if good: spare = (name, shelf, paras); break
+            spare = spare or (name, shelf, paras)
+        if not spare: print(f"  no {use} story"); continue
+        name, shelf, paras = spare
+        told.append(paras); sources += [s for s, _ in shelf]; about.append(name); used["stories"].append(name); seen.add(plain(name))
     if not told: raise RuntimeError("no story could be written")
     return told, sources, [" and ".join(about)] + [c["text"] for c in cs if c["kind"] == "day" and "event" not in c["text"][:6]]
+
+
+def weigh(shelves):
+    """Reads the material of each candidate for the tale in it: [(score, name, candidate, sources and texts, the tale's outline, the words it deserves)], best first, without the bleak ones."""
+    if not shelves: return []
+    material = "\n\n".join(f"##### CANDIDATE {i}: {name}. {c['text']}\n" + "\n\n".join(f"### {s['title']}\n{t[:11000 if k == 0 else 3000]}" for k, (s, t) in enumerate(shelf))
+                           for i, (name, c, shelf) in enumerate(shelves))
+    try: found = ask(f"""You choose stories for a morning radio show. For each candidate below, look in its material, and nowhere else, for the one episode most worth telling.
+{STORY}
+{MOOD}
+Give "thread": what we follow, in one or two sentences; "details": the three to eight details of the material that bring it to life, and no others; "end": the detail to stop on.
+"words" is the length it deserves: 280 to 400 if there is a rich story with scenes in the material, 130 to 270 if there is a modest one, 60 to 120 if there is one charming thing to tell and the rest is facts. Do not be generous: count only the story, not the facts around it.
+"score" from 1 to 10 says how gladly a listener would retell it at lunch, told at that length. "grim" is true if it goes against the paragraph above that begins "It is the start of the listener's day".
+Answer as JSON, one for each candidate: [{{"candidate": 0, "thread": "...", "details": ["...", "..."], "end": "...", "words": 300, "score": 7, "grim": false}}]
+
+{material}""", best=True)
+    except (RuntimeError, ValueError) as x:
+        print("  candidates not weighed:", x); return [(7, *shelf, "", 250) for shelf in shelves]
+    out = []
+    for f in found:
+        try:
+            name, c, shelf = shelves[int(f["candidate"])]; score, words = float(f["score"]), min(400, max(60, int(f["words"])))
+            print(f"  weighed: {name}, {score:g}, {words} words{', grim' if f.get('grim') else ''}: {f['thread']}")
+            plot = "\n".join([f["thread"]] + [f"- {d}" for d in f["details"]] + [f"It ends on: {f['end']}"])
+            if not f.get("grim"): out.append((score, name, c, shelf, plot, words))
+        except (KeyError, IndexError, TypeError, ValueError) as x: print("  candidate not weighed:", type(x).__name__)
+    return sorted(out, key=lambda b: (-b[0], -b[5]))
 
 
 def tale(used, day):
@@ -403,51 +464,54 @@ def tale(used, day):
 Tell it as a scene, with the words people speak in it, plainly and with a dry smile. If the material holds several versions or tales, tell only the best one.
 If it is a koan, end with its last line or gesture, and do not explain it. If it has a moral, end on the moral in one short, fresh sentence, without preaching.
 Leave out commentary, scholarship and anything cruel that the tale does not need.
+{MOOD}
 {VOICE_RULES}
 Answer as JSON, a list of paragraphs: ["first", "second"]
 
 {material}""", best=True)
         paras = [p.strip() for p in paras if isinstance(p, str) and p.strip()]
         if not paras: raise ValueError("empty tale")
-        used["tale_day"] = day.isoformat(); used["stories"].append(t[0])
+        used["stories"].append(t[0])
+        if not review(paras)[0]: continue
+        used["tale_day"] = day.isoformat()
         return paras, [s for s, _ in shelf]
     return None, []
 
 
-def tell(shelves, day, second):
-    """Writes the better of the candidates as a story and checks it: (name, candidate, sources and texts, paragraphs)."""
-    material = "\n\n".join(f"##### CANDIDATE {i}: {name}. {c['text'] if c['kind'] == 'day' else ''}\n" + "\n\n".join(f"### {s['source']}: {s['title']}\n{t}" for s, t in shelf)
-                           for i, (name, c, shelf) in enumerate(shelves))
+def tell(name, c, shelf, plot, words, day, second):
+    """Writes a story, checks it against its sources, and has it read by a critic: (paragraphs, whether it is good)."""
+    sources = "\n\n".join(f"### {s['source']}: {s['title']}\n{t}" for s, t in shelf)
     opening = ("This is the second story of the show: glide into it with a few words, such as \"On this same day in 1893\"." if second else "This is the first story of the show.") + \
-              " Unless the story is a legend with no date, make clear within the first two sentences how it is tied to today, with the number of years if it is a round one."
-    question = f"""Write a story for a morning radio show in the spirit of an old-fashioned literary almanac. Today is {day:%B} {day.day}, {day.year}. {opening}
-Of the candidates below, take the one whose material holds the best tale to retell at lunch. Tell only that one, as a single continuous story of 280 to 380 words. Only if the material is truly short, such as a koan, may it be 130 to 220 words; so prefer a candidate with enough telling detail.
-Do not summarise a life, a book or the plot of a work, and do not wander to side facts. Open with something that makes the listener want to know what happens. Say who the people are and what they want, follow the trouble step by step with its telling details, so that each paragraph leads to the next, let the surprise land, and say how it ended for the people in it. Keep the best fact or line for the end, and stop there: no moral, no reflection, no summing up. The last sentence must be a concrete fact, an action or a quotation from the material.
-If it is a legend, or historians doubt it, say so gracefully. If it is a Zen koan, retell it, say a little about the teacher if the material does, and do not explain it.
-No padding: every sentence tells something. Never comment on what the record leaves out, and use at most one simile.
+              " Unless the story is a legend with no date, make clear within the first two sentences, in a few words, how it is tied to today, with the number of years if it is a round one."
+    notes, paras, good = "", [], False
+    for attempt in range(2):
+        r = ask(f"""Write a story for a morning radio show in the spirit of an old-fashioned literary almanac. Today is {day:%B} {day.day}, {day.year}. {opening}
+The story is in the material about {name}. {c['text']}
+{STORY}
+{MOOD}
+This is the story to tell:
+{plot or 'the best single episode in the material'}
+Tell only that, as one continuous story of about {words} words. If the story is told sooner, stop sooner; never fill it up.
+Draw the listener in with the first sentence. Stay on the one thread and tell it as it happened, with what was done, said and seen, so that each sentence makes one want the next.
+A fact is allowed only if the story needs it. At most {4 if words > 270 else 2} dates and {4 if words > 270 else 2} other numbers in all. No list of achievements, offices, works or stages, and nothing about what became of the institution, the building or the company afterwards.
+End on the best concrete detail, an action or a quotation from the material: no moral, no reflection, no summing up.
+If it is a legend, or historians doubt it, say so gracefully. If it is a Zen koan, retell it, and do not explain it.
+Never comment on what the record leaves out, and use at most one simile.
 Old books can be out of date or unkind: where the material disagrees, trust the newer source, and leave out prejudice.
 Classy, dry humor is welcome in two places, never at the expense of someone's suffering. Say in your own words what the material says.
 {wishes()}
 {VOICE_RULES}
-Answer as JSON: [{{"candidate": 0, "paragraphs": ["first", "second"]}}]
+{notes}Answer as JSON, a list of paragraphs: ["first", "second"]
 
 STYLE SAMPLE, for tone only; do not reuse its content or jokes
 {(DATA / 'style.txt').read_text()}
 
 MATERIAL
-{material}"""
-    for last in (False, True):
+{sources}""", best=True)
+        paras = [p.strip() for p in r if isinstance(p, str) and p.strip()]
+        if not paras: raise ValueError("empty story")
         try:
-            r = ask(question, best=True)[0]
-            name, c, shelf = shelves[int(r["candidate"])]
-            paras = [p.strip() for p in r["paragraphs"] if isinstance(p, str) and p.strip()]
-            if paras: break
-            raise ValueError("empty story")
-        except (ValueError, KeyError, IndexError, TypeError, AttributeError) as x:
-            print("  answer not in the form asked for:", type(x).__name__, x)
-            if last: raise
-    try:
-        checked = ask(f"""Check this radio story against its sources. Correct any statement the sources do not support, or remove it, and remove a closing sentence that only reflects or sums up. Change nothing else.
+            checked = ask(f"""Check this radio story against its sources. Correct any statement the sources do not support, or remove it, and remove a closing sentence that only reflects or sums up. Change nothing else.
 Answer as JSON, a list of paragraphs: ["first", "second"]
 
 STORY
@@ -455,11 +519,30 @@ STORY
 
 SOURCES
 {c['text']}
-{chr(10).join(t for _, t in shelf)}""")
-        checked = [p.strip() for p in checked if isinstance(p, str) and p.strip()]
-        if sum(map(len, checked)) > .6 * sum(map(len, paras)): paras = checked
-    except Exception as x: print("  story not checked:", x)
-    return name, c, shelf, paras
+{sources}""")
+            checked = [p.strip() for p in checked if isinstance(p, str) and p.strip()]
+            if sum(map(len, checked)) > .6 * sum(map(len, paras)): paras = checked
+        except Exception as x: print("  story not checked:", x)
+        good, why = review(paras)
+        if good: break
+        notes = f"An earlier version was turned down by the editor, who said: {why}\nWrite it anew so that this no longer holds.\n"
+    return paras, good
+
+
+def review(paras):
+    """A critic's verdict on a finished story: (good, reason)."""
+    try:
+        v = ask(f"""You are the editor of a morning radio show, and strict. Read this piece as a listener who is making coffee.
+{STORY}
+{MOOD}
+Is it a story in this sense, however small, or mostly facts one after another? Does it go on longer than its story does? Is it bleak in this sense? Do not ask for a conflict or a turn. "story" is false only if it reads as a list of facts or is padded with them.
+Answer as JSON: [{{"story": true, "bleak": false, "why": "one sentence on what is wrong, or empty"}}]
+
+{chr(10).join(paras)}""", best=True)[0]
+        good = bool(v["story"]) and not v["bleak"]
+        if not good: print("  the editor says:", v.get("why"))
+        return good, str(v.get("why", ""))
+    except (RuntimeError, ValueError, KeyError, TypeError) as x: print("  not reviewed:", type(x).__name__); return True, ""
 
 
 # ---------- the poem ----------
@@ -641,8 +724,8 @@ def feed(eps):
     print("feed:", f"{base}/feed.xml")
 
 
-def main(trial=False):
-    now = dt.datetime.now(ZoneInfo(CFG["timezone"])); day = now.date()
+def main(trial=False, day=None):
+    now = dt.datetime.now(ZoneInfo(CFG["timezone"])); day = day or now.date()
     used = load("used.json")
     SITE.mkdir(exist_ok=True)
     spoken = f"{day:%A}, {day:%B} {day.day}"
@@ -698,5 +781,9 @@ def main(trial=False):
 
 
 if __name__ == "__main__":
-    if "--names" in sys.argv: pronounce(sys.argv[-1])  # a test: how would the names in this text be said?
+    if "--stories" in sys.argv:  # a test: which stories would be told on this day?
+        when = dt.date.fromisoformat(sys.argv[-1])
+        for paras in stories(load("used.json"), when)[0]: print("\n=== STORY\n" + "\n\n".join(paras))
+        print(f"Copilot AI credits used: {sum(CREDITS):.1f}")
+    elif "--names" in sys.argv: pronounce(sys.argv[-1])  # a test: how would the names in this text be said?
     else: main(trial="--trial" in sys.argv)
