@@ -390,7 +390,7 @@ Told lately: {used['stories'][-16:]}{again}
                 c = dict(cs[n]) if isinstance(n, int) and 0 <= n < len(cs) else {"kind": "article", "pages": [page], "text": ""}
                 if page and page not in c["pages"]: c["pages"] = [page] + c["pages"]
                 name, shelf = gather(c, page)
-                if c["kind"] == "article" and not re.search(rf"{day:%B} {day.day}\b|\b{day.day} {day:%B}", shelf[0][1]): raise ValueError("its article does not mention the date")
+                if (c["kind"] == "article" or c["text"][:5] in ("birth", "death")) and not re.search(rf"{day:%B} {day.day}\b|\b{day.day} {day:%B}", shelf[0][1]): raise ValueError("its article does not give the date")
                 if plain(name) in seen or name in [x[0] for x in shelves]: continue
                 more = str(p.get("also") or "")
                 if more and plain(more) != plain(name):
