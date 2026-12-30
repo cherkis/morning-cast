@@ -368,13 +368,13 @@ def stories(used, day):
 Choose five candidates for the first story: an odd, funny or dramatic episode that happened on this day, or one from the life of someone born or gone on this day.
 Choose five candidates for the second story: the tale behind an invention, a discovery, an exploration or another historic event of this day, or one from the life of a scientist, inventor or explorer born or gone on this day.
 The date is only the peg. What counts is the tale, and it may be any episode in the life of the person or in the making of the thing, at any time. If the best tale is told in the article about a person, name that article and not the one about the event.
-Before you list a candidate, tell yourself its tale. Put those with a rich tale first; one with a small but charming tale may follow. If you know none, leave the candidate out, however famous or round the anniversary is. The plot of an opera, a novel or a film does not count.
+Before you list a candidate, tell yourself its tale. Put first those with a rich tale, one with people, scenes and surprises that can hold a listener for two or three minutes; one with a small but charming tale may follow. If you know none, leave the candidate out, however famous or round the anniversary is. The plot of an opera, a novel or a film does not count.
 Take them from the list of today's anniversaries below. You may also name English Wikipedia articles that are not on the list, if you are sure that the article itself gives {day:%B} {day.day} as a date.
 Welcome are writers, artists, composers, philosophers, scientists, inventors, explorers, impostors, legends and odd episodes of history. The two stories should come from different fields.
 No politics of today, no sports, no celebrities of today, no atrocities, disasters or murders, and nothing that would put a listener off breakfast.
 Told lately: {used['stories'][-16:]}{again}
-{wishes()}Answer as JSON, best first in each group. "article" is the exact title of the Wikipedia article the tale is in. Leave out "entry" for an article that is not on the list. "tale" is the tale in one sentence:
-[{{"use": "first", "entry": 12, "article": "...", "tale": "..."}}, {{"use": "second", "article": "...", "tale": "..."}}]
+{wishes()}Answer as JSON, best first in each group. "article" is the exact title of the Wikipedia article the tale is in, and "also" is a second article, if there is one, that tells more of the same tale: about the event, the thing or the other person in it. Leave out "entry" for an article that is not on the list. "tale" is the tale in one sentence:
+[{{"use": "first", "entry": 12, "article": "...", "also": "...", "tale": "..."}}, {{"use": "second", "article": "...", "also": "...", "tale": "..."}}]
 
 {listing}""", best=True) if isinstance(p, dict)]
                 if picks: return picks
@@ -392,6 +392,10 @@ Told lately: {used['stories'][-16:]}{again}
                 name, shelf = gather(c, page)
                 if c["kind"] == "article" and not re.search(rf"{day:%B} {day.day}\b|\b{day.day} {day:%B}", shelf[0][1]): raise ValueError("its article does not mention the date")
                 if plain(name) in seen or name in [x[0] for x in shelves]: continue
+                more = str(p.get("also") or "")
+                if more and plain(more) != plain(name):
+                    try: shelf = shelf + library([more, "", ""])[:1]
+                    except Exception as x: print("  no second article:", more, type(x).__name__)
                 shelves.append((name, c, shelf)); print(f"  {use} story, candidate: {name} ({c['kind']})")
             except Exception as x: print("  candidate skipped:", p, x)
             if len(shelves) == most: break
@@ -426,14 +430,14 @@ Told lately: {used['stories'][-16:]}{again}
 def weigh(shelves):
     """Reads the material of each candidate for the tale in it: [(score, name, candidate, sources and texts, the tale's outline, the words it deserves)], best first, without the bleak ones."""
     if not shelves: return []
-    material = "\n\n".join(f"##### CANDIDATE {i}: {name}. {c['text']}\n" + "\n\n".join(f"### {s['title']}\n{t[:11000 if k == 0 else 3000]}" for k, (s, t) in enumerate(shelf))
+    material = "\n\n".join(f"##### CANDIDATE {i}: {name}. {c['text']}\n" + "\n\n".join(f"### {s['title']}\n{t[:13000 if k == 0 else 7000]}" for k, (s, t) in enumerate(shelf))
                            for i, (name, c, shelf) in enumerate(shelves))
     try: found = ask(f"""You choose stories for a morning radio show. For each candidate below, look in its material, and nowhere else, for the one episode most worth telling.
 {STORY}
 {MOOD}
-Give "thread": what we follow, in one or two sentences; "details": the three to eight details of the material that bring it to life, and no others; "end": the detail to stop on.
-"words" is the length it deserves: 280 to 400 if there is a rich story with scenes in the material, 130 to 270 if there is a modest one, 60 to 120 if there is one charming thing to tell and the rest is facts. Do not be generous: count only the story, not the facts around it.
-"score" from 1 to 10 says how gladly a listener would retell it at lunch, told at that length. "grim" is true if it goes against the paragraph above that begins "It is the start of the listener's day".
+Give "thread": what we follow, in one or two sentences; "details": all the details of the material that belong to this episode and bring it to life, up to twelve: how it began, what people did, said, tried and got wrong, how it looked, what surprised them; "end": the detail to stop on.
+"words" is the length it deserves when told with relish: 300 to 400 if the episode has several scenes or steps, such as a journey, a hoax, a quest or a long experiment; 160 to 280 if it is one good scene with some detail around it; 70 to 130 only if there is a single charming thing to tell and the rest is facts.
+"score" from 1 to 10 says how gladly a listener would retell it at lunch. A rich story with people in it gets 8 or more, a small one 7 at most, and dry facts 4 at most. "grim" is true if it goes against the paragraph above that begins "It is the start of the listener's day".
 Answer as JSON, one for each candidate: [{{"candidate": 0, "thread": "...", "details": ["...", "..."], "end": "...", "words": 300, "score": 7, "grim": false}}]
 
 {material}""", best=True)
@@ -491,10 +495,10 @@ The story is in the material about {name}. {c['text']}
 {MOOD}
 This is the story to tell:
 {plot or 'the best single episode in the material'}
-Tell only that, as one continuous story of about {words} words. If the story is told sooner, stop sooner; never fill it up.
+Tell only that, as one continuous story of about {words} words. Take your time over the scenes: say who these people are, where we are, what they tried, how it looked and what they said, so that the listener is there. Use every detail above that helps. But never fill it up with facts beside the story.
 Draw the listener in with the first sentence. Stay on the one thread and tell it as it happened, with what was done, said and seen, so that each sentence makes one want the next.
-A fact is allowed only if the story needs it. At most {4 if words > 270 else 2} dates and {4 if words > 270 else 2} other numbers in all. No list of achievements, offices, works or stages, and nothing about what became of the institution, the building or the company afterwards.
-End on the best concrete detail, an action or a quotation from the material: no moral, no reflection, no summing up.
+Facts serve the story: explain what the listener must know to enjoy it, and leave out the rest. At most {4 if words > 270 else 2} dates and {4 if words > 270 else 2} other numbers in all. No list of achievements, offices, works or stages, and nothing about what became of the institution, the building or the company afterwards.
+The end must feel like one: stop on the best concrete detail, the one the whole story was leading to, an action or a quotation from the material: no moral, no reflection, no summing up.
 If it is a legend, or historians doubt it, say so gracefully. If it is a Zen koan, retell it, and do not explain it.
 Never comment on what the record leaves out, and use at most one simile.
 Old books can be out of date or unkind: where the material disagrees, trust the newer source, and leave out prejudice.
@@ -511,7 +515,7 @@ MATERIAL
         paras = [p.strip() for p in r if isinstance(p, str) and p.strip()]
         if not paras: raise ValueError("empty story")
         try:
-            checked = ask(f"""Check this radio story against its sources. Correct any statement the sources do not support, or remove it, and remove a closing sentence that only reflects or sums up. Change nothing else.
+            checked = ask(f"""Check this radio story against its sources. Correct any statement that the sources contradict or do not support, with as small a change as possible, and cut a sentence only if it cannot be corrected. Remove a closing sentence that only reflects or sums up. Keep the wording, the humor and the length of everything else.
 Answer as JSON, a list of paragraphs: ["first", "second"]
 
 STORY
@@ -521,7 +525,7 @@ SOURCES
 {c['text']}
 {sources}""")
             checked = [p.strip() for p in checked if isinstance(p, str) and p.strip()]
-            if sum(map(len, checked)) > .6 * sum(map(len, paras)): paras = checked
+            if sum(map(len, checked)) > .75 * sum(map(len, paras)): paras = checked
         except Exception as x: print("  story not checked:", x)
         good, why = review(paras)
         if good: break
