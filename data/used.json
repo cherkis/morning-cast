@@ -15,7 +15,10 @@
   "Antoine Furetière",
   "Wilhelm Röntgen",
   "Pablo Casals",
-  "HMS Warrior (1860)"
+  "HMS Warrior (1860)",
+  "Han van Meegeren",
+  "Ginza Line",
+  "How Much Land Does a Man Need?"
  ],
  "poems": [
   "The Oxen",
@@ -27,7 +30,8 @@
   "The Lamb",
   "Velvet Shoes",
   "The Scribe",
-  "A Birthday"
+  "A Birthday",
+  "Adlestrop"
  ],
  "headlines": [
   "Attacks spread across Persian Gulf, raising oil and shipping risks",
@@ -58,7 +62,12 @@
   "Eye-health nutrient shows promise in early cancer experiments",
   "Texas space lab opens with Moon and Mars simulators",
   "Oil companies emerge as buyers of carbon removal",
-  "Major breach of Ansible's official registry"
+  "Major breach of Ansible's official registry",
+  "Earthquake footage reveals fault slipping along a curved path",
+  "Fossils classified as Velociraptor may represent four species",
+  "World’s largest known chimpanzee community splits into rival groups",
+  "Lab study raises questions about erythritol’s effects on blood vessels and clotting",
+  "A 26-year-old glibc bug that gives you root without a password"
  ],
  "poems_tried": [
   "Emily Dickinson | Hope is the thing with feathers",
@@ -180,14 +189,23 @@
   "Edward Lear | The Owl and the Pussy-Cat",
   "James Stephens | The Rivals",
   "Carl Sandburg | Theme in Yellow",
-  "Robert Louis Stevenson | Happy Thought"
+  "Robert Louis Stevenson | Happy Thought",
+  "Ralph Waldo Emerson | The Rhodora",
+  "Walter de la Mare | Tired Tim",
+  "Christopher Marlowe | The Passionate Shepherd to His Love",
+  "Paul Laurence Dunbar | Invitation to Love",
+  "Lewis Carroll | How Doth the Little Crocodile",
+  "Walt Whitman | I Hear America Singing",
+  "Oliver Herford | I Heard a Bird Sing",
+  "G. K. Chesterton | The Donkey"
  ],
  "dev_days": [
-  "2026-12-29"
+  "2026-12-29",
+  "2026-12-30"
  ],
  "story_kinds": [
   "day"
  ],
- "tale_day": "2026-12-26",
+ "tale_day": "2026-12-30",
  "poems_unfit": []
 }

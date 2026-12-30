@@ -1,5 +1,40 @@
 [
  {
+  "author": "Christopher Marlowe",
+  "title": "The Passionate Shepherd to His Love",
+  "lines": [
+   "Come live with me, and be my love,",
+   "And we will all the pleasures prove,",
+   "That hills and valleys, dales and fields,",
+   "And all the craggy mountain yields.",
+   "",
+   "There we will sit upon the rocks,",
+   "And see the shepherds feed their flocks",
+   "By shallow rivers, to whose falls",
+   "Melodious birds sing madrigals.",
+   "",
+   "And I will make thee beds of roses,",
+   "With a thousand fragrant posies,",
+   "A cap of flowers and a kirtle",
+   "Embroidered all with leaves of myrtle;",
+   "",
+   "A gown made of the finest wool,",
+   "Which from our pretty lambs we pull;",
+   "Fair lined slippers for the cold,",
+   "With buckles of the purest gold;",
+   "",
+   "A belt of straw and ivy buds,",
+   "With coral clasps and amber studs;",
+   "And if these pleasures may thee move,",
+   "Come live with me, and be my love.",
+   "",
+   "The shepherd swains shall dance and sing",
+   "For thy delight each May morning:",
+   "If these delights thy mind may move,",
+   "Then live with me, and be my love."
+  ]
+ },
+ {
   "author": "Thomas Hardy",
   "title": "The Oxen",
   "lines": [
@@ -84,6 +119,20 @@
    "Murmur, a little sadly, how Love fled",
    "And paced upon the mountains overhead",
    "And hid his face amid a crowd of stars."
+  ]
+ },
+ {
+  "author": "Walter de la Mare",
+  "title": "Tired Tim",
+  "lines": [
+   "Poor tired Tim! It's sad for him.",
+   "He lags the long bright morning through,",
+   "Ever so tired of nothing to do;",
+   "He moons and mopes the livelong day,",
+   "Nothing to think about, nothing to say;",
+   "Up to bed with his candle to creep,",
+   "Too tired to yawn, too tired to sleep:",
+   "Poor tired Tim! It's sad for him."
   ]
  },
  {
@@ -914,6 +963,34 @@
   ]
  },
  {
+  "author": "Paul Laurence Dunbar",
+  "title": "Invitation to Love",
+  "lines": [
+   "Come when the nights are bright with stars",
+   "Or when the moon is mellow;",
+   "Come when the sun his golden bars",
+   "Drops on the hay-field yellow.",
+   "Come in the twilight soft and gray,",
+   "Come in the night or come in the day,",
+   "Come, O love, whene'er you may,",
+   "And you are welcome, welcome.",
+   "",
+   "You are sweet, O Love, dear Love,",
+   "You are soft as the nesting dove.",
+   "Come to my heart and bring it rest",
+   "As the bird flies home to its welcome nest.",
+   "",
+   "Come when my heart is full of grief",
+   "Or when my heart is merry;",
+   "Come with the falling of the leaf",
+   "Or with the redd'ning cherry.",
+   "Come when the year's first blossom blows,",
+   "Come when the summer gleams and glows,",
+   "Come with the winter's drifting snows,",
+   "And you are welcome, welcome."
+  ]
+ },
+ {
   "author": "Percy Bysshe Shelley",
   "title": "To the Moon",
   "lines": [
@@ -1078,6 +1155,23 @@
    "And die as fast as they see others grow;",
    "And nothing 'gainst Time's scythe can make defence",
    "Save breed, to brave him when he takes thee hence."
+  ]
+ },
+ {
+  "author": "Walt Whitman",
+  "title": "I Hear America Singing",
+  "lines": [
+   "I hear America singing, the varied carols I hear,",
+   "Those of mechanics, each one singing his as it should be blithe and strong,",
+   "The carpenter singing his as he measures his plank or beam,",
+   "The mason singing his as he makes ready for work, or leaves off work,",
+   "The boatman singing what belongs to him in his boat, the deckhand singing on the steamboat deck,",
+   "The shoemaker singing as he sits on his bench, the hatter singing as he stands,",
+   "The wood-cutter's song, the ploughboy's on his way in the morning, or at noon intermission or at sundown,",
+   "The delicious singing of the mother, or of the young wife at work, or of the girl sewing or washing,",
+   "Each singing what belongs to him or her and to none else",
+   "The day what belongs to the day—at night the party of young fellows, robust, friendly,",
+   "Singing with open mouths their strong melodious songs."
   ]
  },
  {
@@ -1318,6 +1412,31 @@
    "And dream the days away, --",
    "The grass so little has to do,",
    "I wish I were the hay!"
+  ]
+ },
+ {
+  "author": "G. K. Chesterton",
+  "title": "The Donkey",
+  "lines": [
+   "When fishes flew and forests walked",
+   "And figs grew upon thorn,",
+   "Some moment when the moon was blood",
+   "Then surely I was born;",
+   "",
+   "With monstrous head and sickening cry",
+   "And ears like errant wings,",
+   "The devil's walking parody",
+   "On all four-footed things.",
+   "",
+   "The tattered outlaw of the earth,",
+   "Of ancient crooked will;",
+   "Starve, scourge, deride me: I am dumb,",
+   "I keep my secret still.",
+   "",
+   "Fools! For I also had my hour;",
+   "One far fierce hour and sweet:",
+   "There was a shout about my ears,",
+   "And palms before my feet."
   ]
  },
  {
@@ -1611,6 +1730,28 @@
    "The river glideth at his own sweet will:",
    "Dear God! the very houses seem asleep;",
    "And all that mighty heart is lying still!"
+  ]
+ },
+ {
+  "author": "Ralph Waldo Emerson",
+  "title": "The Rhodora",
+  "lines": [
+   "In May, when sea-winds pierced our solitudes,",
+   "I found the fresh Rhodora in the woods,",
+   "Spreading its leafless blooms in a damp nook,",
+   "To please the desert and the sluggish brook.",
+   "The purple petals, fallen in the pool,",
+   "Made the black water with their beauty gay;",
+   "Here might the red-bird come his plumes to cool,",
+   "And court the flower that cheapens his array.",
+   "Rhodora! if the sages ask thee why",
+   "This charm is wasted on the earth and sky,",
+   "Tell them, dear, that if eyes were made for seeing,",
+   "Then Beauty is its own excuse for being:",
+   "Why thou wert there, O rival of the rose!",
+   "I never thought to ask, I never knew;",
+   "But, in my simple ignorance, suppose",
+   "The self-same Power that brought me there brought you."
   ]
  },
  {
