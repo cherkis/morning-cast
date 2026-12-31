@@ -18,7 +18,9 @@
   "HMS Warrior (1860)",
   "Han van Meegeren",
   "Ginza Line",
-  "How Much Land Does a Man Need?"
+  "How Much Land Does a Man Need?",
+  "Daphne Oram",
+  "Carl Benz"
  ],
  "poems": [
   "The Oxen",
@@ -31,7 +33,8 @@
   "Velvet Shoes",
   "The Scribe",
   "A Birthday",
-  "Adlestrop"
+  "Adlestrop",
+  "The Coming of Good Luck"
  ],
  "headlines": [
   "Attacks spread across Persian Gulf, raising oil and shipping risks",
@@ -67,7 +70,11 @@
   "Fossils classified as Velociraptor may represent four species",
   "World’s largest known chimpanzee community splits into rival groups",
   "Lab study raises questions about erythritol’s effects on blood vessels and clotting",
-  "A 26-year-old glibc bug that gives you root without a password"
+  "A 26-year-old glibc bug that gives you root without a password",
+  "Zombie fungus leaves infected ants clinging to plants for months",
+  "Strawberry leaf extract shows promise in early Parkinson’s research",
+  "Butterfly numbers rise 60% in a long-monitored area",
+  "NASA explains countdown for Artemis III rocket tanking test"
  ],
  "poems_tried": [
   "Emily Dickinson | Hope is the thing with feathers",
@@ -197,7 +204,15 @@
   "Lewis Carroll | How Doth the Little Crocodile",
   "Walt Whitman | I Hear America Singing",
   "Oliver Herford | I Heard a Bird Sing",
-  "G. K. Chesterton | The Donkey"
+  "G. K. Chesterton | The Donkey",
+  "William Blake | Spring",
+  "H. D. | Oread",
+  "Robert Herrick | Dreams",
+  "John Clare | The Yellowhammer's Nest",
+  "Sara Teasdale | February Twilight",
+  "Stephen Crane | A man saw a ball of gold in the sky",
+  "Walter de la Mare | Silver",
+  "Alice Meynell | A Letter from a Girl to Her Own Old Age"
  ],
  "dev_days": [
   "2026-12-29",
