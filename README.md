@@ -31,4 +31,4 @@ A scheduled job in this repository gathers the material, an AI model (GitHub Cop
 
 Once a month another job looks for new sources, tests them, and lists them under Issues. Nothing on the list is used until the owner adds it.
 
-The music is real shakuhachi, played by Todd Barton: three phrases from the [samples of the album *Ro*](https://freesound.org/people/makenoisemusic/sounds/470651/) (public domain dedication, CC0).
+The music is real shakuhachi, played by Michael McInerney: a snippet from [*extended shakuhachi*](https://archive.org/details/ExtendedShakuhachi) (public domain).

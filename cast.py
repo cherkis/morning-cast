@@ -735,7 +735,7 @@ def main(trial=False, day=None):
     spoken = f"{day:%A}, {day:%B} {day.day}"
     H, P = CFG["host_voice"], CFG["poem_voice"]
     print("news"); items, sources = news(used)
-    seq = [("music", "intro"), ("say", H, f"Good morning. It is {spoken}, and this is your {CFG['title']}."), ("pause", .6)]
+    seq = [("music", "flute"), ("say", H, f"Good morning. It is {spoken}, and this is your {CFG['title']}."), ("pause", .6)]
     for i in items: seq += [("say", H, i), ("pause", .9)]
     print("software news")
     try:
@@ -745,9 +745,9 @@ def main(trial=False, day=None):
     print("stories"); about = []
     try:
         told, src, about = stories(used, day)
-        seq += [("say", H, "That is the news. Let us go somewhere quieter."), ("music", "mid")]
+        seq += [("say", H, "That is the news. Let us go somewhere quieter."), ("music", "flute")]
         for n, paras in enumerate(told):
-            if n: seq += [("pause", .3), ("music", "short")]
+            if n: seq += [("pause", .3), ("music", "flute")]
             seq += [("say", H, p) for p in paras]
         sources += src
     except Exception as x: 
@@ -756,13 +756,13 @@ def main(trial=False, day=None):
     print("tale")
     try:
         paras, src = tale(used, day)
-        if paras: seq += [("pause", .3), ("music", "short")] + [("say", H, p) for p in paras]; sources += src
+        if paras: seq += [("pause", .3), ("music", "flute")] + [("say", H, p) for p in paras]; sources += src
     except Exception as x: print("  tale skipped:", type(x).__name__, x)
     print("poem"); intro, p = poem(used, day, about)
     seq += [("pause", 1.5), ("say", H, intro), ("pause", 1)]
     for stanza in "\n".join(p["lines"]).split("\n\n"):  # whole stanzas, so that the voice carries on from line to line
         if stanza.strip(): seq += [("verse", P, stanza.strip()), ("pause", .75)]
-    seq += [("pause", 1.8), ("say", H, f"{p['author']}. That is your morning. Go gently."), ("music", "short")]
+    seq += [("pause", 1.8), ("say", H, f"{p['author']}. That is your morning. Go gently."), ("music", "flute")]
     print("names"); names = pronounce("\n".join(s[2] for s in seq if s[0] in ("say", "verse")))
     if trial:
         print("\n\n".join(["=== SCRIPT"] + [s[2] for s in seq if s[0] in ("say", "verse")] + ["=== SOURCES"] + [f"{s['source']}: {s['title']} {s['url']}" for s in sources]))

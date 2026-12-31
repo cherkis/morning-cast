@@ -7,7 +7,7 @@ import numpy as np, onnxruntime as ort, soundfile as sf
 from kokoro_onnx import Kokoro
 
 SR = 24000
-MUSIC = Path(__file__).with_name("assets")  # intro, mid and short: three phrases of solo shakuhachi, played by Todd Barton
+MUSIC = Path(__file__).with_name("assets")  # a snippet of solo shakuhachi, played by Michael McInerney
 
 
 def music(name):
