@@ -20,7 +20,9 @@
   "Ginza Line",
   "How Much Land Does a Man Need?",
   "Daphne Oram",
-  "Carl Benz"
+  "Carl Benz",
+  "Loie Fuller",
+  "Alfred Ely Beach"
  ],
  "poems": [
   "The Oxen",
@@ -34,7 +36,8 @@
   "The Scribe",
   "A Birthday",
   "Adlestrop",
-  "The Coming of Good Luck"
+  "The Coming of Good Luck",
+  "Travel"
  ],
  "headlines": [
   "Attacks spread across Persian Gulf, raising oil and shipping risks",
@@ -74,7 +77,11 @@
   "Zombie fungus leaves infected ants clinging to plants for months",
   "Strawberry leaf extract shows promise in early Parkinson’s research",
   "Butterfly numbers rise 60% in a long-monitored area",
-  "NASA explains countdown for Artemis III rocket tanking test"
+  "NASA explains countdown for Artemis III rocket tanking test",
+  "DNA molecules identify aging-related cells in mouse research",
+  "Wildcats breed in England for first time in a century",
+  "El Niño could drive up food and shipping costs in 2027",
+  "Scientists uncover how plants make a promising medicinal compound"
  ],
  "poems_tried": [
   "Emily Dickinson | Hope is the thing with feathers",
@@ -212,7 +219,15 @@
   "Sara Teasdale | February Twilight",
   "Stephen Crane | A man saw a ball of gold in the sky",
   "Walter de la Mare | Silver",
-  "Alice Meynell | A Letter from a Girl to Her Own Old Age"
+  "Alice Meynell | A Letter from a Girl to Her Own Old Age",
+  "Robert Bridges | London Snow",
+  "D. H. Lawrence | Piano",
+  "Amy Lowell | The Taxi",
+  "Edward Thomas | Like the Touch of Rain",
+  "Claude McKay | The Tropics in New York",
+  "William Butler Yeats | The Cat and the Moon",
+  "Emily Bronte | Fall, leaves, fall",
+  "Thomas Hardy | Weathers"
  ],
  "dev_days": [
   "2026-12-29",
