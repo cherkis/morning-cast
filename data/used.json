@@ -22,7 +22,9 @@
   "Daphne Oram",
   "Carl Benz",
   "Loie Fuller",
-  "Alfred Ely Beach"
+  "Alfred Ely Beach",
+  "Karel Čapek",
+  "Apsley Cherry-Garrard"
  ],
  "poems": [
   "The Oxen",
@@ -37,7 +39,8 @@
   "A Birthday",
   "Adlestrop",
   "The Coming of Good Luck",
-  "Travel"
+  "Travel",
+  "Happy Thought"
  ],
  "headlines": [
   "Attacks spread across Persian Gulf, raising oil and shipping risks",
@@ -81,7 +84,11 @@
   "DNA molecules identify aging-related cells in mouse research",
   "Wildcats breed in England for first time in a century",
   "El Niño could drive up food and shipping costs in 2027",
-  "Scientists uncover how plants make a promising medicinal compound"
+  "Scientists uncover how plants make a promising medicinal compound",
+  "Two brain cell types show altered gene activity in people with depression",
+  "Avalanches kill at least 72 people in Kashmir",
+  "A solar eclipse and other celestial highlights to watch for in 2027",
+  "US and Israel strike Iran as wider fighting reignites"
  ],
  "poems_tried": [
   "Emily Dickinson | Hope is the thing with feathers",
@@ -227,7 +234,15 @@
   "Claude McKay | The Tropics in New York",
   "William Butler Yeats | The Cat and the Moon",
   "Emily Bronte | Fall, leaves, fall",
-  "Thomas Hardy | Weathers"
+  "Thomas Hardy | Weathers",
+  "Edna St. Vincent Millay | Afternoon on a Hill",
+  "A. E. Housman | Into my heart an air that kills",
+  "Sara Teasdale | Stars",
+  "Robert Louis Stevenson | Windy Nights",
+  "Alice Meynell | Renouncement",
+  "John Clare | Autumn",
+  "Langston Hughes | Mother to Son",
+  "Gerard Manley Hopkins | Inversnaid"
  ],
  "dev_days": [
   "2026-12-29",
